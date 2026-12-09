@@ -1,0 +1,32 @@
+name: Publicar wiki
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+env:
+  PF2E_REF: v14-dev   # rama o etiqueta de foundryvtt/pf2e
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Descargar el sistema pf2e
+        run: git clone --depth 1 --branch "$PF2E_REF" --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git pf2e && cd pf2e && git sparse-checkout set packs/pf2e static/lang static/licenses
+      - name: Generar el sitio
+        run: python3 build.py --src pf2e --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
