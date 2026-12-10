@@ -4,6 +4,15 @@ Wiki estático con todo el contenido del sistema [pf2e para Foundry VTT](https:/
 
 Cada página muestra el nombre original en inglés bajo el título, y el buscador acepta ambos idiomas, para que puedas cruzarlo con Foundry o con los libros.
 
+## Funciones del wiki
+
+- Buscador general (página **Buscar** y barra lateral) en español e inglés, ordenado por relevancia, con filtros de sección, rareza, rasgos y nivel.
+- Buscador con filtros en cada lista (ascendencias, herencias versátiles, clases, dotes, compañeros, conjuros, equipo…).
+- Ascendencias, clases y herencias versátiles agrupadas por rareza, con sus rasgos visibles en cada tarjeta.
+- Lo que aún no tiene traducción va siempre al final, bajo «Por traducir», y se muestra en inglés.
+- Modo oscuro (por defecto) y claro; la elección se guarda en el dispositivo.
+- Se incluye todo el contenido, también el de Pathfinder Society; solo se omiten las notas de legalidad del juego organizado («PFS Note»).
+
 ## Estructura
 
 | Ruta | Qué es |
@@ -29,23 +38,31 @@ python3 build.py --src ruta/a/pf2e --out docs
 python3 -m http.server -d docs 8000     # abre http://localhost:8000
 ```
 
-## Traducir el contenido
+## De dónde sale el texto en español
 
-El repositorio pf2e solo trae el texto en inglés (≈ 26 000 entradas, más de 4 millones de palabras). El wiki muestra la interfaz, los datos de reglas (nivel, rango, rasgos, tiradas, CD, daño, áreas…) y los nombres del glosario en español desde el primer momento; las descripciones aparecen en inglés, marcadas como «pendiente de traducción», hasta que se traducen.
+El texto en español procede del proyecto comunitario [pf2e-esp-translation](https://github.com/allnnde/pf2e-esp-translation) (licencia ORC), que traduce todos los compendios del sistema pf2e para Foundry. `build.py` descarga su última versión automáticamente en cada compilación, así que el wiki se actualiza solo cuando ellos publican cambios. Su glosario de unos 4500 términos aparece en la página **Glosario** junto con los términos de reglas de `i18n/es/glossary.json`.
+
+Opciones de `build.py`:
+
+- `--es auto` (por defecto): descarga la traducción.
+- `--es ruta/a/pf2e-esp-translation`: usa una copia local.
+- `--es none`: genera el wiki solo con el texto en inglés.
+
+### Lo que falta por traducir
+
+Queda en inglés sobre todo el texto de algunas criaturas propias de sendas de aventuras que la comunidad aún no ha traducido (alrededor de un 6 % del total). Esas partes llevan el aviso «pendiente de traducción». Hay dos formas de completarlas:
+
+1. Esperar a que la comunidad las traduzca (el wiki las incorporará en la siguiente compilación), o colaborar con ese proyecto.
+2. Traducirlas con `translate.py`, que usa la API de Claude (de pago) y solo procesa lo que falta:
 
 ```bash
 export ANTHROPIC_API_KEY=tu_clave
-python3 translate.py --src ruta/a/pf2e --dry-run                    # volumen pendiente por compendio
-python3 translate.py --src ruta/a/pf2e --only traits                # 1.º rasgos (alimentan el glosario)
-python3 translate.py --src ruta/a/pf2e --only conditionitems,actionspf2e,classes,ancestries,heritages
-python3 translate.py --src ruta/a/pf2e                               # el resto, por orden de prioridad
+python3 translate.py --src ruta/a/pf2e --dry-run      # cuánto falta, por compendio
+python3 translate.py --src ruta/a/pf2e --only strength-of-thousands-bestiary
 ```
 
-- El glosario se inyecta en cada petición, así que «Off-Guard» siempre será «Desprevenido», etc. Si cambias un término, borra las entradas afectadas de `i18n/es/content/` y vuelve a ejecutar.
-- Es reanudable: si lo cortas, continúa donde lo dejó. Cuando pf2e actualiza un texto, solo se retraduce ese.
-- Modelo configurable con `CLAUDE_MODEL`. Revisa el coste con `--dry-run` y `--limit` antes de lanzar todo; el contenido completo es un volumen grande.
-- Haz commit de `i18n/` para que GitHub Actions publique las traducciones.
+Las traducciones propias se guardan en `i18n/es/content/` y tienen prioridad sobre las de la comunidad. Súbelas al repositorio para que se publiquen.
 
 ## Licencias
 
-El contenido de juego es de Paizo Inc. y se publica bajo ORC u OGL 1.0a según la obra; el texto de las licencias se copia a `licencias/` en el sitio. El código del sistema pf2e es Apache 2.0. Este es un proyecto de fans no oficial.
+El contenido de juego es de Paizo Inc. y se publica bajo ORC u OGL 1.0a según la obra; el texto de las licencias se copia a `licencias/` en el sitio. El código del sistema pf2e es Apache 2.0. La traducción al español es del proyecto pf2e-esp-translation (ORC). Este es un proyecto de fans no oficial.
