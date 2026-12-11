@@ -1248,11 +1248,13 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         return self.page("Licencias", "<p>Este wiki reproduce contenido publicado por Paizo bajo las siguientes licencias.</p>" + body, 1)
 
     def home(self, by_sec):
-        cards = "".join(f'<li><a href="{s}/index.html">{esc(t)}<small lang="en">({esc(self.section_en(s))})</small><small>{len(by_sec.get(s, []))} entradas</small></a></li>' for s, t in self.nav if s in by_sec)
+        cards = "".join(f'<li><a href="{s}/index.html">{esc(t)}</a><small><span lang="en">{esc(self.section_en(s))}</span>'
+                        f'{" · " + str(len(by_sec[s])) + " entradas" if s in by_sec else ""}</small></li>'
+                        for s, t in self.nav if s in by_sec or s in ("rasgos", "glosario"))
         body = ('<form class="finderbar big" action="buscar/index.html"><input name="q" type="search" placeholder="Busca en todo el wiki, en español o inglés…">'
                 '<button type="submit">Buscar</button></form><p class="lede">Referencia completa de reglas de Pathfinder Segunda Edición (Remaster): clases, ascendencias, dotes, conjuros, '
                 'equipo, criaturas y reglas, con los términos en inglés siempre a mano.</p>'
-                f'<ul class="home">{cards}<li><a href="rasgos/index.html">Rasgos</a></li><li><a href="glosario/index.html">Glosario</a></li></ul>')
+                f'<ul class="home">{cards}</ul>')
         return self.page("Pathfinder 2e", body, 0)
 
 

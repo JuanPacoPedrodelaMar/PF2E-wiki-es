@@ -63,7 +63,7 @@ tbody tr:nth-child(odd){background:var(--row1)}tbody tr:nth-child(even){backgrou
 td small{display:block;color:var(--muted)}
 .filters{display:flex;gap:.5rem;margin:.75rem 0}.filters select{width:auto}
 .home{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:6px}
-.home a{display:block;padding:.8rem 1rem;border-radius:6px;background:var(--sub);color:var(--sub-ink);font:800 1.2rem var(--sans);font-variant:small-caps;text-decoration:none}.home small{font-weight:400;margin-left:.3rem}
+.home a{display:block;padding:.8rem 1rem;border-radius:6px;background:var(--sub);color:var(--sub-ink);font:800 1.2rem var(--sans);font-variant:small-caps;text-decoration:none}.home small{display:block;margin:.25rem .2rem .4rem;font:400 .85rem var(--sans);color:var(--muted)}
 .lede{font-size:1.2rem}
 .lic{white-space:pre-wrap;font-size:.85rem;max-height:30rem;overflow:auto;background:var(--panel);padding:1rem}
 footer{max-width:52rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
@@ -105,5 +105,4 @@ img{max-width:100%;height:auto}
 [hidden]{display:none!important}
 .finderbar select{flex:1 1 9rem}
 .nav a small{display:block;font-weight:400;font-variant:normal;font-size:.8rem;opacity:.75;letter-spacing:0}
-.home a small{display:block;margin:0;font-weight:400;font-variant:normal;font-size:.9rem}
 .none{color:var(--muted)}
