@@ -38,6 +38,11 @@ JOURNAL_SECTIONS = {  # archivo de journal -> (slug, título)
     "hero-point-deck": ("mazo-de-heroe", "Mazo de puntos de héroe"),
     "domains": ("dominios", "Dominios"), "archetypes": ("arquetipos", "Arquetipos"),
 }
+SECTION_EN = {"clases": "Classes", "rasgos-de-clase": "Class Features", "ascendencias": "Ancestries", "herencias": "Heritages",
+              "herencias-versatiles": "Versatile Heritages", "rasgos-de-ascendencia": "Ancestry Features", "trasfondos": "Backgrounds",
+              "dotes": "Feats", "conjuros": "Spells", "equipo": "Equipment", "acciones": "Actions", "condiciones": "Conditions",
+              "deidades": "Deities", "peligros": "Hazards",
+              "reglas": "Rules", "dominios": "Domains", "arquetipos": "Archetypes", "mazo-de-heroe": "Hero Point Deck"}
 GROUP_LABEL = {"feat": "category", "equipment": "type", "npc": "pack"}
 
 # ---------------------------------------------------------------- utilidades
@@ -128,16 +133,16 @@ def load_json(path, default=None):
         return default
 
 class I18n:
-    def __init__(self, es_dir=None):
-        g = load_json(os.path.join(I18N, "glossary.json"), {})
-        self.glossary = g
-        self.terms = {en.lower(): es for cat in g.values() for en, es in cat.items()}
+    def __init__(self, es_dir=None, en_lang=None):
+        # Única fuente de términos: el proyecto de traducción de la comunidad
+        self.variants = defaultdict(lambda: defaultdict(float))   # inglés (minúsculas) -> {variante española: peso}
+        self.en_display, self.cats, self.used = {}, defaultdict(set), set()
         self.traits = load_json(os.path.join(I18N, "traits.json"), {})
         self.content = {}
         for f in glob.glob(os.path.join(I18N, "content", "*.json")):
             self.content[os.path.basename(f)[:-5]] = load_json(f, {})
         # Traducción de la comunidad (github.com/allnnde/pf2e-esp-translation, licencia ORC)
-        self.babele, self.lang_es, self.dictionary, self.community = {}, {}, {}, []
+        self.babele, self.lang_es, self.dictionary, self.community, self.pack_label = {}, {}, {}, [], {}
         if es_dir:
             base = os.path.join(es_dir, "translation", "es")
             for f in glob.glob(os.path.join(base, "compendium", "*.json")) + glob.glob(os.path.join(base, "modules", "compendium", "*.json")):
@@ -146,6 +151,11 @@ class I18n:
                 self.babele.setdefault(pack, {}).update((load_json(f, {}) or {}).get("entries", {}))
             for f in ("es.json", "re-es.json", "action-es.json"):
                 _merge(self.lang_es, load_json(os.path.join(base, f), {}))
+            self.pack_label = {}
+            for f in glob.glob(os.path.join(base, "compendium", "*.json")):
+                lab = ((load_json(f, {}) or {}).get("label") or "").strip()
+                if lab:
+                    self.pack_label[os.path.basename(f)[5:-5]] = lab
             self.dictionary = {k: {a.lower(): b for a, b in v.items()} for k, v in (load_json(os.path.join(base, "dictionary.json"), {}) or {}).items()}
             try:
                 for row in read_xlsx(os.path.join(es_dir, "src", "Glosario_Pathfinder.xlsx"))[1:]:
@@ -153,8 +163,76 @@ class I18n:
                         self.community.append((row["A"].strip(), row["B"].strip(), (row.get("D") or "").strip("[]").replace("]|[", ", ")))
             except Exception as ex:
                 print("Glosario de la comunidad no cargado:", ex)
+        self._build_variants(en_lang or {})
         self.trait_es = {k[5:]: v for k, v in (self.lang_es.get("PF2E") or {}).items() if k.startswith("Trait") and isinstance(v, str) and not k.startswith("TraitDescription")}
         self.trait_desc_es = {k[16:]: v for k, v in (self.lang_es.get("PF2E") or {}).items() if k.startswith("TraitDescription") and isinstance(v, str)}
+
+    def _add(self, en, es, weight, cat):
+        en, es = (en or "").strip(), (es or "").strip()
+        if not en or not es or len(en) > 80:
+            return
+        k = en.lower()
+        if k not in self.en_display or (self.en_display[k] == k and en != k):
+            self.en_display[k] = en  # preferimos la forma con mayúsculas
+        self.variants[k][es] += weight
+        if cat:
+            cat = re.split(r"[|/,]", cat)[0].strip(" []")
+            cat = "Otros términos" if not cat or cat.lower() == "sin identificar" else cat[:1].upper() + cat[1:]
+            self.cats[k].add(cat)
+
+    def _build_variants(self, en_lang):
+        # 1) glosario de la comunidad
+        for en, es, cat in self.community:
+            for v in re.split(r"\s*[;|]\s*", es):
+                self._add(en, v, 10, cat or "Glosario de la comunidad")
+        # 2) nombres de los compendios de reglas
+        for pack, cat in (("conditionitems", "Condiciones"), ("actionspf2e", "Acciones"), ("classes", "Clases"), ("ancestries", "Ascendencias"),
+                          ("heritages", "Herencias"), ("bestiary-ability-glossary-srd", "Habilidades de criaturas"), ("classfeatures", None),
+                          ("ancestryfeatures", None), ("familiar-abilities", None)):
+            for en, v in self.babele.get(pack, {}).items():
+                if isinstance(v, dict) and v.get("name") and not v["name"].startswith("<"):
+                    self._add(en, v["name"], 100, cat)
+        # 3) traducción de la interfaz de Foundry (mismas claves en inglés y en español)
+        rules = re.compile(r"^PF2E\.(ProficiencyLevel|Skill|Ability|Attribute|Saves?|ActorSize|Damage|Condition|Rarity|Tradition|MagicTradition|"
+                           r"Weapon|Armor|Sense|Speed|Movement|PreparationType|Item\.Deity|Actions?\b|NPC\.(Attack|Abilities)|HitPoints|ArmorClass|Perception)")
+        def walk(a, b, path):
+            for k, v in a.items():
+                if k not in b:
+                    continue
+                q = f"{path}.{k}" if path else k
+                if isinstance(v, dict) and isinstance(b[k], dict):
+                    walk(v, b[k], q)
+                elif isinstance(v, str) and isinstance(b[k], str) and len(v.split()) <= 5 and not re.search(r"[{<%\[]", v + b[k]):
+                    self._add(v, b[k], 1, "Términos de reglas de Foundry" if rules.match(q) and v.lower() != b[k].lower() else None)
+        walk(en_lang, self.lang_es, "")
+        # nombres de compendios y de diarios
+        for pack, lab in self.pack_label.items():
+            self._add(pack, lab, 0, None)
+        for en, v in (self.babele.get("journals") or {}).items():
+            if isinstance(v, dict) and v.get("name"):
+                self._add(en, v["name"], 100, None)
+        # expresión que la comunidad usa en sus textos (diario «Ancestries», herencias)
+        if self.babele:
+            self._add("Versatile Heritages", "Herencias versátiles", 1, None)
+
+    def term(self, en, fallback=None):
+        """Traducción preferida de un término de reglas en inglés (de la comunidad)."""
+        if not en:
+            return en
+        k = str(en).strip().lower()
+        v = self.variants.get(k)
+        if not v:
+            return fallback if fallback is not None else en
+        self.used.add(k)
+        best = max(v.items(), key=lambda kv: (kv[1], kv[0][:1].isupper() == str(en)[:1].isupper()))[0]
+        return best[:1].upper() + best[1:] if str(en)[:1].isupper() else best
+
+    def all_variants(self, k):
+        seen, out = set(), []
+        for es, _ in sorted(self.variants[k].items(), key=lambda kv: -kv[1]):
+            if es.lower() not in seen:
+                seen.add(es.lower()); out.append(es)
+        return out
 
     def localize(self, key):
         cur = self.lang_es
@@ -166,13 +244,6 @@ class I18n:
 
     def dict_value(self, cat, v):
         return self.dictionary.get(cat, {}).get(str(v).strip().lower())
-
-    def term(self, en, fallback=None):
-        if not en:
-            return en
-        es = self.terms.get(str(en).lower())
-        # "Rango (distancia)" -> "Rango" al usarlo en línea
-        return re.sub(r" \((?!PG|CA|CD|PX|po|pp|pc|ppt)[^)]*\)$", "", es) if es else (fallback if fallback is not None else en)
 
     def entry(self, pack, _id):
         return self.content.get(pack, {}).get(_id)
@@ -238,6 +309,8 @@ class Data:
         return out
 
 # ---------------------------------------------------------------- wiki
+LABEL_EN = {'Alcance de tiro': 'Range', 'Arma favorita': 'Favored Weapon(s)', 'Ascendencia': 'Ancestry', 'Ataques': 'Attacks', 'Atributo clave': 'Key Attribute', 'Atributos': 'Attribute', 'Bon. CA': 'AC Bonus', 'Categoría': 'Category', 'Conjuros de clérigo': 'Cleric Spells', 'Coste': 'Cost', 'Daño': 'Damage', 'Defectos': 'Flaws', 'Defensa': 'Defense', 'Defensas': 'Defenses', 'Desencadenante': 'Trigger', 'Distancia': 'Range', 'Dominios': 'Domains', 'Dote': 'Feat', 'Duración': 'Duration', 'Dureza': 'Hardness', 'Frecuencia': 'Frequency', 'Fuente divina': 'Divine Font', 'Fuerza': 'Strength', 'Grupo': 'Group', 'Habilidad': 'Skill', 'Habilidades': 'Skills', 'Idiomas': 'Languages', 'Impedimenta': 'Bulk', 'Lanzamiento': 'Cast', 'Mejoras': 'Boosts', 'Nivel': 'Level', 'Objetivos': 'Targets', 'PG por nivel': 'Hit Points', 'PG': 'HP', 'Pen. velocidad': 'Speed Penalty', 'Penalizador': 'Check Penalty', 'Percepción': 'Perception', 'Precio': 'Price', 'Prerrequisitos': 'Prerequisites', 'Rango': 'Rank', 'Requisitos': 'Requirements', 'Salvaciones': 'Saves', 'Tamaño': 'Size', 'Tope Des': 'Dex Modifier Cap', 'Tradiciones': 'Traditions', 'Uso': 'Usage', 'Velocidad': 'Speed', 'Visión': 'Vision', 'Área': 'Area', 'Fuente': 'Publication', 'CA': 'AC', 'Sigilo': 'Stealth', 'Inmunidades': 'Immunities', 'Debilidades': 'Weaknesses', 'Resistencias': 'Resistances', 'Desactivar': 'Disable', 'Rutina': 'Routine', 'Reinicio': 'Reset', 'Cuerpo a cuerpo': 'Melee', 'A distancia': 'Ranged', 'Trucos': 'Cantrips', 'Rasgos': 'Traits'}
+
 class Wiki:
     def __init__(self, data, i18n, out):
         self.d, self.t, self.out = data, i18n, out
@@ -247,6 +320,11 @@ class Wiki:
         self.untranslated = 0
 
     # ---------- traducción
+    def L(self, label_es):
+        """Etiqueta de reglas: se busca su término inglés en las fuentes de la comunidad."""
+        en = LABEL_EN.get(label_es, label_es)
+        return self.t.term(en, label_es)
+
     def bab(self, e, doc=None):
         """Entrada de la traducción de la comunidad, normalizada a {name, description, ...}."""
         doc = doc or e["doc"]
@@ -334,7 +412,7 @@ class Wiki:
     def collect(self):
         sec_titles = {}
         for slug, title, folders, types in SECTIONS:
-            sec_titles[slug] = title
+            sec_titles[slug] = self.section_title(slug, folders, title)
             if folders == "BESTIARY":
                 folders = self.d.bestiary_folders()
             for folder in folders:
@@ -344,7 +422,7 @@ class Wiki:
                         continue
                     sec = "herencias-versatiles" if folder == "heritages" and not (doc.get("system") or {}).get("ancestry") else slug
                     self.add(sec, doc, pack, folder)
-        sec_titles["herencias-versatiles"] = "Herencias versátiles"
+        sec_titles["herencias-versatiles"] = self.t.term("Versatile Heritages", "Herencias versátiles")
         jdir = self.d.pack_dir("journals")
         for jf in sorted(glob.glob(os.path.join(jdir, "*.json"))):
             base = os.path.basename(jf)[:-5]
@@ -365,11 +443,20 @@ class Wiki:
                     sec, title = ("reglas", "Reglas")
                 else:
                     sec, title = JOURNAL_SECTIONS.get(base, ("reglas", "Reglas"))
-                sec_titles[sec] = title
+                sec_titles[sec] = self.t.term(SECTION_EN.get(sec, title), title)
                 e = self.add(sec, doc, "journals", "journals")
                 self.journal_pages[f"{j['_id']}:{p['_id']}"] = e
                 self.journal_pages[p["_id"]] = e
         self.sec_titles = sec_titles
+
+    def section_title(self, slug, folders, fallback):
+        if slug == "bestiario":
+            return self.t.term("Bestiaries", fallback)
+        if isinstance(folders, list) and folders:
+            lab = self.t.pack_label.get(self.d.pack_name.get(folders[0], folders[0]))
+            if lab:
+                return lab
+        return self.t.term(SECTION_EN.get(slug, fallback), fallback)
 
     def add(self, section, doc, pack, folder):
         e = {"section": section, "doc": doc, "pack": pack, "folder": folder}
@@ -538,10 +625,10 @@ class Wiki:
         s, typ, rows = e["doc"].get("system", {}), e["doc"].get("type"), []
         def row(k, v):
             if v not in (None, "", [], {}):
-                rows.append((k, v))
+                rows.append((self.L(k), v))
         lvl = (s.get("level") or {}).get("value")
         attr = lambda x: self.t.term({"str": "Strength", "dex": "Dexterity", "con": "Constitution", "int": "Intelligence", "wis": "Wisdom", "cha": "Charisma"}.get(x, x))
-        boosts = lambda b: "; ".join(" o ".join(attr(a) for a in v.get("value", [])) if len(v.get("value", [])) < 6 else "Libre" for v in (b or {}).values() if v.get("value"))
+        boosts = lambda b: "; ".join(" o ".join(attr(a) for a in v.get("value", [])) if len(v.get("value", [])) < 6 else self.t.term("Free") for v in (b or {}).values() if v.get("value"))
         if typ == "feat":
             row("Nivel", lvl); row("Categoría", self.t.term({"ancestry": "Ancestry Feat", "class": "Class Feat", "skill": "Skill Feat", "general": "General Feat"}.get(s.get("category"), str(s.get("category", "")).title())))
             pre = self.bab(e).get("prerequisites") or (s.get("prerequisites") or {}).get("value", [])
@@ -554,7 +641,7 @@ class Wiki:
         if typ == "spell":
             tr = s.get("traits") or {}
             cantrip = "cantrip" in (tr.get("value") or [])
-            row("Rango", f"Truco {lvl}" if cantrip else lvl)
+            row("Rango", f'{self.t.term("Cantrip")} {lvl}' if cantrip else lvl)
             row("Tradiciones", ", ".join(self.t.term(x.title()) for x in tr.get("traditions") or []))
             row("Lanzamiento", self.actions_glyph(s)); bs = self.bab(e)
             row("Distancia", bs.get("range") or self.units((s.get("range") or {}).get("value", ""), "range"))
@@ -598,14 +685,14 @@ class Wiki:
             row("Dote", ", ".join(self.link_by(i) for i in (s.get("items") or {}).values()))
         if typ == "class":
             row("PG por nivel", s.get("hp")); row("Atributo clave", " o ".join(attr(a) for a in (s.get("keyAbility") or {}).get("value", [])))
-            ranks = ["No entrenado", "Entrenado", "Experto", "Maestro", "Legendario"]
+            ranks = [self.t.localize(f"PF2E.ProficiencyLevel{i}") or r for i, r in enumerate(["Untrained", "Trained", "Expert", "Master", "Legendary"])]
             row("Percepción", ranks[s.get("perception", 0)])
             sv = s.get("savingThrows") or {}
             row("Salvaciones", ", ".join(f'{self.t.term(k.title())}: {ranks[v]}' for k, v in sv.items()))
             ts = s.get("trainedSkills") or {}
             row("Habilidades", ", ".join(self.t.term(x.title()) for x in ts.get("value", [])) + f' + {ts.get("additional", 0)} + Int')
-            lab = {"simple": "armas sencillas", "martial": "armas marciales", "advanced": "armas avanzadas", "unarmed": "ataques sin armas",
-                   "unarmored": "sin armadura", "light": "armadura ligera", "medium": "armadura intermedia", "heavy": "armadura pesada"}
+            lab = {k: self.t.term(v).lower() for k, v in {"simple": "Simple Weapons", "martial": "Martial Weapons", "advanced": "Advanced Weapons",
+                   "unarmed": "Unarmed Attacks", "unarmored": "Unarmored Defense", "light": "Light Armor", "medium": "Medium Armor", "heavy": "Heavy Armor"}.items()}
             row("Ataques", ", ".join(f'{lab.get(k, k)}: {ranks[v].lower()}' for k, v in (s.get("attacks") or {}).items() if isinstance(v, int) and v))
             row("Defensas", ", ".join(f'{lab.get(k, k)}: {ranks[v].lower()}' for k, v in (s.get("defenses") or {}).items() if v))
         if typ == "deity":
@@ -614,11 +701,11 @@ class Wiki:
             row("Habilidad", ", ".join(self.t.term(x.title()) for x in s.get("skill") or []))
             row("Arma favorita", ", ".join(s.get("weapons") or []))
             dm = s.get("domains") or {}
-            row("Dominios", ", ".join(x.title() for x in dm.get("primary", [])) + ((" (alternativos: " + ", ".join(x.title() for x in dm.get("alternate", [])) + ")") if dm.get("alternate") else ""))
+            row(self.t.localize("PF2E.Item.Deity.Domains.Primary") or "Dominios", ", ".join(x.title() for x in dm.get("primary", [])) + ((" (alternativos: " + ", ".join(x.title() for x in dm.get("alternate", [])) + ")") if dm.get("alternate") else ""))
             row("Conjuros de clérigo", "; ".join(f"{k}: {self.link_by({'uuid': v})}" for k, v in (s.get("spells") or {}).items()))
         pub = (s.get("publication") or s.get("details", {}).get("publication") or {}).get("title")
         if pub:
-            rows.insert(0, ("Fuente", f'<i class="srcv">{esc(self.t.dict_value("source", pub) or pub)}</i>'))
+            rows.insert(0, (self.L("Fuente"), f'<i class="srcv">{esc(self.t.dict_value("source", pub) or pub)}</i>'))
         if not rows:
             return ""
         return '<dl class="meta">' + "".join(f"<dt>{esc(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
@@ -637,44 +724,44 @@ class Wiki:
         senses = ", ".join(self.t.term(x.get("type", "").replace("-", " ").title()) + (f" ({self.t.term(x['acuity'].title()).lower()}) {x['range']} pies" if x.get("range") else "") for x in per.get("senses") or [])
         if "mod" in per:
             senses = ", ".join(x for x in (senses, bs.get("senses")) if x)
-            L.append(f"<p><b>Percepción</b> {sgn(per['mod'])}{'; ' + esc(senses) if senses else ''}</p>")
+            L.append(f"<p><b>{self.L('Percepción')}</b> {sgn(per['mod'])}{'; ' + esc(senses) if senses else ''}</p>")
         langs = (s.get("details") or {}).get("languages") or {}
         if langs.get("value"):
-            L.append(f"<p><b>Idiomas</b> {esc(', '.join(x.title() for x in langs['value']))}{'; ' + esc(bs.get('languages') or langs.get('details')) if langs.get('details') else ''}</p>")
+            L.append(f"<p><b>{self.L('Idiomas')}</b> {esc(', '.join(x.title() for x in langs['value']))}{'; ' + esc(bs.get('languages') or langs.get('details')) if langs.get('details') else ''}</p>")
         sk = [f"{self.t.term(k.title())} {sgn(v.get('base', 0))}" for k, v in (s.get("skills") or {}).items()]
         sk += [f"{self.item_tr(e, i).get('name') or i['name']} {sgn(i['system'].get('mod', {}).get('value', 0))}" for i in items if i["type"] == "lore"]
         if sk:
-            L.append(f"<p><b>Habilidades</b> {esc(', '.join(sk))}</p>")
+            L.append(f"<p><b>{self.L('Habilidades')}</b> {esc(', '.join(sk))}</p>")
         ab = s.get("abilities") or {}
         if ab:
             L.append("<p>" + ", ".join(f"<b>{self.t.term(k.title())}</b> {sgn(ab[k].get('mod', 0))}" for k in ("str", "dex", "con", "int", "wis", "cha") if k in ab) + "</p>")
         L.append("<hr>")
         sv = s.get("saves") or {}
         if (a.get("ac") or {}).get("value") is not None:
-            L.append(f"<p><b>CA</b> {a['ac']['value']}{' ' + esc(bs['acDetails']) if bs.get('acDetails') else ''}; " + "; ".join(f"<b>{self.t.term(k.title())}</b> {sgn(v.get('value', 0))}" for k, v in sv.items()) +
+            L.append(f"<p><b>{self.L('CA')}</b> {a['ac']['value']}{' ' + esc(bs['acDetails']) if bs.get('acDetails') else ''}; " + "; ".join(f"<b>{self.t.term(k.title())}</b> {sgn(v.get('value', 0))}" for k, v in sv.items()) +
                      (f"; {esc(bs.get('saveDetails') or a['allSaves']['value'])}" if (a.get("allSaves") or {}).get("value") else "") + "</p>")
         hp = a.get("hp") or {}
         iwr = []
-        for key, lab in (("immunities", "Inmunidades"), ("weaknesses", "Debilidades"), ("resistances", "Resistencias")):
+        for key, lab in (("immunities", self.L("Inmunidades")), ("weaknesses", self.L("Debilidades")), ("resistances", self.L("Resistencias"))):
             v = a.get(key) or []
             if v:
                 iwr.append(f"<b>{lab}</b> " + esc(", ".join(self.t.term(x.get("type", "").replace("-", " ").title()).lower() + (f" {x['value']}" if x.get("value") else "") for x in v)))
         if hp.get("max"):
-            L.append(f"<p><b>PG</b> {hp['max']}{(' ' + esc(bs.get('hpDetails') or hp['details'])) if hp.get('details') else ''}{'; ' + '; '.join(iwr) if iwr else ''}</p>")
+            L.append(f"<p><b>{self.L('PG')}</b> {hp['max']}{(' ' + esc(bs.get('hpDetails') or hp['details'])) if hp.get('details') else ''}{'; ' + '; '.join(iwr) if iwr else ''}</p>")
         if (a.get("stealth") or {}).get("value") is not None:
-            L.append(f"<div><b>Sigilo</b> {sgn(a['stealth']['value'])} {self.enrich(bs.get('stealth') or a['stealth'].get('details') or '')}</div>")
+            L.append(f"<div><b>{self.L('Sigilo')}</b> {sgn(a['stealth']['value'])} {self.enrich(bs.get('stealth') or a['stealth'].get('details') or '')}</div>")
         L.append("<hr>")
         sp = a.get("speed") or {}
         if sp.get("value") is not None:
             others = ", ".join(f"{self.t.term(o.get('type', '').title()).lower()} {o.get('value')} pies" for o in sp.get("otherSpeeds") or [])
-            L.append(f"<p><b>Velocidad</b> {sp['value']} pies{', ' + esc(others) if others else ''}{'; ' + esc(bs['speed']) if bs.get('speed') else ''}</p>")
+            L.append(f"<p><b>{self.L('Velocidad')}</b> {sp['value']} pies{', ' + esc(others) if others else ''}{'; ' + esc(bs['speed']) if bs.get('speed') else ''}</p>")
         for i in items:
             si = i.get("system", {})
             if i["type"] == "melee":
-                kind = "A distancia" if any(t.startswith("range") for t in (si.get("traits") or {}).get("value", [])) else "Cuerpo a cuerpo"
+                kind = self.L("A distancia") if any(t.startswith("range") for t in (si.get("traits") or {}).get("value", [])) else self.L("Cuerpo a cuerpo")
                 dmg = ", ".join(f"{r.get('damage')} {self.t.term(str(r.get('damageType', '')).title()).lower()}" for r in (si.get("damageRolls") or {}).values())
                 tr = ", ".join(self.trait(t) for t in (si.get("traits") or {}).get("value", []))
-                L.append(f"<p><b>{kind}</b> ◆ {esc(self.item_tr(e, i).get('name') or i['name'])} {sgn((si.get('bonus') or {}).get('value', 0))}{' (' + esc(tr) + ')' if tr else ''}, <b>Daño</b> {esc(dmg)}</p>")
+                L.append(f"<p><b>{kind}</b> ◆ {esc(self.item_tr(e, i).get('name') or i['name'])} {sgn((si.get('bonus') or {}).get('value', 0))}{' (' + esc(tr) + ')' if tr else ''}, <b>{self.L('Daño')}</b> {esc(dmg)}</p>")
         for i in items:
             si = i.get("system", {})
             if i["type"] == "spellcastingEntry":
@@ -685,10 +772,10 @@ class Wiki:
                         target = self.by_uuid.get(f"*:{sp_['name'].lower()}")
                         rank = (sp_["system"].get("level") or {}).get("value", 0)
                         if "cantrip" in ((sp_["system"].get("traits") or {}).get("value") or []):
-                            rank = "Trucos"
+                            rank = self.L("Trucos")
                         spells[rank].append(self.link(target) if target else esc(self.item_tr(e, sp_).get("name") or sp_["name"]))
-                order = sorted(spells.items(), key=lambda x: (x[0] == "Trucos", 0 if x[0] == "Trucos" else -int(x[0])))
-                body = "; ".join(f"<b>{k if k == 'Trucos' else str(k) + '.º'}</b> {', '.join(v)}" for k, v in order)
+                order = sorted(spells.items(), key=lambda x: (isinstance(x[0], str), 0 if isinstance(x[0], str) else -int(x[0])))
+                body = "; ".join(f"<b>{k if isinstance(k, str) else str(k) + '.º'}</b> {', '.join(v)}" for k, v in order)
                 L.append(f"<p><b>{esc(self.item_tr(e, i).get('name') or i['name'])}</b> CD {dc.get('dc', '?')}, ataque {sgn(dc.get('value', 0))}; {body}</p>")
         for i in items:
             if i["type"] == "action":
@@ -699,7 +786,7 @@ class Wiki:
                 lang = "" if c.get("description") or not re.sub(r"<[^>]+>", "", en_d).strip() else ' lang="en"'
                 L.append(f'<div class="ability"{lang}><b>{esc(c.get("name") or i["name"])}</b> {self.actions_glyph(si)} {self.traits_html(si)}{d}</div>')
         det = s.get("details") or {}
-        for k, lab in (("disable", "Desactivar"), ("routine", "Rutina"), ("reset", "Reinicio")):
+        for k, lab in (("disable", self.L("Desactivar")), ("routine", self.L("Rutina")), ("reset", self.L("Reinicio"))):
             if det.get(k):
                 L.append(f"<p><b>{lab}</b></p>{self.enrich(bs.get(k) or det[k])}")
         return '<section class="statblock">' + "".join(L) + "</section>"
@@ -763,7 +850,9 @@ class Wiki:
         return self.list_block(es, compact=True)
 
     RAR = {"common": 0, "uncommon": 1, "rare": 2, "unique": 3}
-    RAR_ES = ["Común", "Poco común", "Raro", "Único"]
+    @property
+    def RAR_ES(self):
+        return [self.t.term(x) for x in ("Common", "Uncommon", "Rare", "Unique")]
 
     def norm(self, t):
         return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
@@ -850,7 +939,7 @@ class Wiki:
         desc, ok = self.tr_desc(h, (s.get("description") or {}).get("value", ""))
         lang = "" if ok else ' lang="en"'
         pub = (s.get("publication") or {}).get("title")
-        src = f'<p class="src"><b>Fuente</b> <i>{esc(self.t.dict_value("source", pub) or pub)}</i></p>' if pub else ""
+        src = f'<p class="src"><b>{self.L("Fuente")}</b> <i>{esc(self.t.dict_value("source", pub) or pub)}</i></p>' if pub else ""
         req = self.link_list(f"Dotes que requieren {esc(h['name_es'])}…", self.leads.get(id(h), []))
         return (f'<section class="sub"><h3 class="subbar"><a href="{{ROOT}}{h["url"]}">{esc(h["name_es"])}</a></h3>'
                 f'{self.traits_html(s)}{src}<div class="desc"{lang}>{self.enrich(desc)}</div>{req}</section>')
@@ -873,7 +962,7 @@ class Wiki:
                     f'<section id="herencias">{self.bar("Herencias de " + esc(e["name_es"]), "secbar")}{done}'
                     + (f'{self.bar("Por traducir", "pendbar")}{todo}' if todo else "") + "</section>")
         if doc.get("type") == "class":
-            return f'<section id="dotes">{self.bar("Dotes de clase", "secbar")}{self.feat_table(self.cls_feats.get(slug, []))}</section>'
+            return f'<section id="dotes">{self.bar(self.t.term("Class Feats", "Dotes de clase"), "secbar")}{self.feat_table(self.cls_feats.get(slug, []))}</section>'
         lead = self.leads.get(id(e), [])
         if e["section"] == "herencias-versatiles":
             fs = self.anc_feats.get(slugify(doc["name"]), [])
@@ -894,21 +983,22 @@ class Wiki:
             d = t.get("description") or self.t.trait_desc_es.get(key) or self.d.trait_desc.get(key)
             if d:
                 out.append(f'<dt><a href="{{ROOT}}rasgos/index.html#{esc(v)}">{esc(self.trait(v))}</a></dt><dd>{self.enrich(d, 2)}</dd>')
-        return (self.bar("Rasgos") + '<dl class="traitdefs">' + "".join(out) + "</dl>") if out else ""
+        return (self.bar(self.L("Rasgos")) + '<dl class="traitdefs">' + "".join(out) + "</dl>") if out else ""
 
-    KIND = {"feat": "Dote", "spell": "Conjuro", "npc": "Criatura", "hazard": "Peligro", "heritage": "Herencia", "ancestry": "Ascendencia",
-            "class": "Clase", "background": "Trasfondo", "deity": "Deidad", "condition": "Condición", "action": "Acción", "weapon": "Objeto",
-            "armor": "Objeto", "shield": "Objeto", "equipment": "Objeto", "consumable": "Objeto", "treasure": "Objeto", "backpack": "Objeto",
-            "ammo": "Objeto", "kit": "Objeto"}
+    KIND = {"feat": "Feat", "spell": "Spell", "npc": "Creature", "hazard": "Hazard", "heritage": "Heritage", "ancestry": "Ancestry",
+            "class": "Class", "background": "Background", "deity": "Deity", "condition": "Condition", "action": "Action", "weapon": "Item",
+            "armor": "Item", "shield": "Item", "equipment": "Item", "consumable": "Item", "treasure": "Item", "backpack": "Item",
+            "ammo": "Item", "kit": "Item"}
 
     def kind_label(self, e):
         doc, s = e["doc"], e["doc"].get("system", {})
         k = self.KIND.get(doc.get("type"), "")
         if e["section"] == "rasgos-de-clase":
-            k = "Rasgo"
+            k = "Class Feature"
         if doc.get("type") == "spell":
             tr = (s.get("traits") or {}).get("value") or []
-            k = "Truco" if "cantrip" in tr else ("Foco" if "focus" in tr else ("Ritual" if s.get("ritual") else "Conjuro"))
+            k = "Cantrip" if "cantrip" in tr else ("Focus" if "focus" in tr else ("Ritual" if s.get("ritual") else "Spell"))
+        k = self.t.term(k) if k else k
         lvl = self.lvl(e)
         return f"{k} {lvl}" if k and lvl is not None and doc.get("type") not in ("ancestry", "class", "background", "deity", "condition", "heritage") else k
 
@@ -997,7 +1087,7 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         if e["section"] == "bestiario":
             return e["folder"].replace("-", " ").title()
         if e["section"] == "conjuros":
-            return "Truco" if "cantrip" in ((s.get("traits") or {}).get("value") or []) else ("Foco" if e["doc"].get("_path", "").startswith("focus") else ("Ritual" if e["doc"].get("_path", "").startswith("ritual") else "Conjuro"))
+            return self.t.term("Cantrip" if "cantrip" in ((s.get("traits") or {}).get("value") or []) else ("Focus" if e["doc"].get("_path", "").startswith("focus") else ("Ritual" if e["doc"].get("_path", "").startswith("ritual") else "Spell")))
         return ""
 
     def build(self):
@@ -1008,7 +1098,7 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
             e["ok"] = self.tr_desc(e, self.raw_desc(e))[1]
         self.sec_titles["companeros"] = "Compañeros y familiares"
         order = [s[0] for s in SECTIONS] + ["companeros", "arquetipos", "dominios", "reglas", "mazo-de-heroe"]
-        self.nav = [("buscar", "Buscar"), ("reglas", "Reglas")] + [(s, self.sec_titles[s]) for s in order if s in self.sec_titles and s != "reglas"] + [("rasgos", "Rasgos"), ("glosario", "Glosario")]
+        self.nav = [("buscar", "Buscar"), ("reglas", "Reglas")] + [(s, self.sec_titles[s]) for s in order if s in self.sec_titles and s != "reglas"] + [("rasgos", self.L("Rasgos")), ("glosario", "Glosario")]
         if os.path.isdir(self.out):
             shutil.rmtree(self.out)
         search = []
@@ -1033,10 +1123,10 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
                        + "<p>Dotes de ascendencia que no pertenecen a ninguna ascendencia o herencia versátil concreta.</p>" + self.list_block(self.universal, compact=True), 1))
         self.write("buscar/index.html", self.search_page())
         self.write("rasgos/index.html", self.traits_page())
-        self.write("glosario/index.html", self.glossary_page())
         self.write("licencias/index.html", self.licenses_page())
         self.write("index.html", self.home(by_sec))
         self.write("search.json", self.search_index(search))
+        self.write("glosario/index.html", self.glossary_page())
         self.write(".nojekyll", "")
         for f in glob.glob(os.path.join(HERE, "assets", "*")):
             os.makedirs(os.path.join(self.out, "assets"), exist_ok=True)
@@ -1097,20 +1187,28 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         return self.page("Rasgos", body, 1)
 
     def glossary_page(self):
-        parts = ['<p>Términos de reglas en inglés (como aparecen en Foundry y en los libros de Paizo) y la traducción que usa este wiki. '
-                 'Los nombres de rasgos están en la página <a href="../rasgos/index.html">Rasgos</a>.</p>'
-                 '<div class="filters"><input class="tfilter" type="search" placeholder="Filtrar términos…"></div>']
-        for cat, terms in self.t.glossary.items():
-            rows = "".join(f'<tr><td lang="en">{esc(en)}</td><td>{esc(es)}</td></tr>' for en, es in sorted(terms.items(), key=lambda kv: kv[0].lower()))
-            parts.append(f'<h2>{esc(cat)}</h2><div class="scroll"><table class="list gloss"><thead><tr><th>Inglés</th><th>Español</th></tr></thead><tbody>{rows}</tbody></table></div>')
-        if self.t.community:
-            rows = "".join(f'<tr><td lang="en">{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a, b, c in sorted(set(self.t.community), key=lambda x: x[0].lower()))
-            parts.append('<h2>Glosario de la comunidad</h2><p>Glosario del proyecto de traducción <a href="https://github.com/allnnde/pf2e-esp-translation">pf2e-esp-translation</a>, del que procede el texto en español de este wiki.</p>'
-                         f'<div class="scroll"><table class="list gloss"><thead><tr><th>Inglés</th><th>Español</th><th>Categoría</th></tr></thead><tbody>{rows}</tbody></table></div>')
-        tr = [(en, self.trait(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", k).lower())) for k, en in self.d.trait_label.items()]
+        """Glosario: solo términos de la traducción de la comunidad, con todas sus variantes."""
+        keys = {k for k in self.t.variants if self.t.cats.get(k)} | self.t.used
+        groups = defaultdict(list)
+        for k in keys:
+            vs = self.t.all_variants(k)
+            if not vs:
+                continue
+            for cat in sorted(self.t.cats.get(k) or {"Términos usados en el wiki"}):
+                groups[cat].append((self.t.en_display.get(k, k), vs))
+        parts = ['<p>Términos en inglés (como aparecen en Foundry y en los libros de Paizo) y su traducción en el proyecto comunitario '
+                 '<a href="https://github.com/allnnde/pf2e-esp-translation">pf2e-esp-translation</a>, del que procede todo el texto en español del wiki. '
+                 'Cuando un término se traduce de más de una forma, aparecen todas, la más usada primero.</p>'
+                 '<div class="filters"><input class="tfilter" type="search" placeholder="Filtrar términos en español o inglés…"></div>']
+        order = sorted(groups, key=lambda c: (c == "Términos usados en el wiki", self.norm(c)))
+        for cat in order:
+            rows = "".join(f'<tr><td lang="en">{esc(en)}</td><td>{" · ".join(esc(v) for v in vs)}</td></tr>'
+                           for en, vs in sorted(groups[cat], key=lambda x: x[0].lower()))
+            parts.append(f'<h2 class="secbar">{esc(cat)}</h2><div class="scroll"><table class="list gloss"><thead><tr><th>Inglés</th><th>Español</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        tr = [(en, self.trait(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", k).lower())) for k, en in self.d.trait_label.items() if self.t.trait_es.get(k)]
         if tr:
-            rows = "".join(f'<tr><td lang="en">{esc(a)}</td><td>{esc(b)}</td></tr>' for a, b in sorted(tr))
-            parts.append(f'<h2>Rasgos</h2><div class="scroll"><table class="list gloss"><thead><tr><th>Inglés</th><th>Español</th></tr></thead><tbody>{rows}</tbody></table></div>')
+            rows = "".join(f'<tr><td lang="en">{esc(a)}</td><td>{esc(b)}</td></tr>' for a, b in sorted(set(tr)))
+            parts.append(f'<h2 class="secbar">{esc(self.L("Rasgos"))}</h2><div class="scroll"><table class="list gloss"><thead><tr><th>Inglés</th><th>Español</th></tr></thead><tbody>{rows}</tbody></table></div>')
         return self.page("Glosario inglés–español", "".join(parts), 1)
 
     def licenses_page(self):
@@ -1135,7 +1233,8 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "docs"))
     a = ap.parse_args()
     es = None if a.es == "none" else (fetch_es(os.path.join(HERE, ".cache", "pf2e-es")) if a.es == "auto" else a.es)
-    Wiki(Data(a.src), I18n(es), a.out).build()
+    d = Data(a.src)
+    Wiki(d, I18n(es, d.lang), a.out).build()
 
 
 if __name__ == "__main__":

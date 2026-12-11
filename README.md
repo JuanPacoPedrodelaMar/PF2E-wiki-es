@@ -19,8 +19,6 @@ Cada página muestra el nombre original en inglés bajo el título, y el buscado
 |---|---|
 | `build.py` | Genera el sitio desde el repositorio pf2e. Sin dependencias. |
 | `translate.py` | Traduce el contenido con la API de Claude, respetando el glosario. Reanudable. |
-| `i18n/es/glossary.json` | Glosario de términos de reglas (edítalo a tu gusto: el wiki y las traducciones lo usan). |
-| `i18n/es/traits.json` | Traducción de rasgos (la crea `translate.py --only traits`). |
 | `i18n/es/content/*.json` | Traducciones por compendio, con un hash del original para detectar cambios. |
 | `assets/` | CSS y JS del sitio. |
 | `.github/workflows/pages.yml` | Compila y publica en GitHub Pages en cada push. |
@@ -40,7 +38,7 @@ python3 -m http.server -d docs 8000     # abre http://localhost:8000
 
 ## De dónde sale el texto en español
 
-El texto en español procede del proyecto comunitario [pf2e-esp-translation](https://github.com/allnnde/pf2e-esp-translation) (licencia ORC), que traduce todos los compendios del sistema pf2e para Foundry. `build.py` descarga su última versión automáticamente en cada compilación, así que el wiki se actualiza solo cuando ellos publican cambios. Su glosario de unos 4500 términos aparece en la página **Glosario** junto con los términos de reglas de `i18n/es/glossary.json`.
+El texto en español procede del proyecto comunitario [pf2e-esp-translation](https://github.com/allnnde/pf2e-esp-translation) (licencia ORC), que traduce todos los compendios del sistema pf2e para Foundry. `build.py` descarga su última versión automáticamente en cada compilación, así que el wiki se actualiza solo cuando ellos publican cambios. Todos los términos de reglas del wiki salen únicamente de ese proyecto: su glosario, su traducción de la interfaz de Foundry y los nombres de sus compendios. La página **Glosario** los recoge con todas sus variantes (por ejemplo, *Reactive Strike* → «Golpe reactivo · Ataque de oportunidad»).
 
 Opciones de `build.py`:
 

@@ -5,14 +5,14 @@ Guarda los resultados en i18n/es/content/<pack>.json (y los rasgos en i18n/es/tr
 Es reanudable: solo traduce lo que falta o lo que cambió en el original (se compara un hash).
 
   export ANTHROPIC_API_KEY=...
-  python3 translate.py --src ../pf2e --dry-run                 # cuánto texto hay por pack
+  python3 translate.py --src ../pf2e --es ../pf2e-esp-translation --dry-run   # cuánto falta por traducir
   python3 translate.py --src ../pf2e --only traits             # primero los rasgos
   python3 translate.py --src ../pf2e --only conditions,actionspf2e,classes --workers 4
   python3 translate.py --src ../pf2e                           # todo, en orden de prioridad
 """
 import argparse, json, os, re, sys, threading, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
-from build import Data, I18n, Wiki, I18N, srchash, pascal
+from build import Data, I18n, Wiki, I18N, HERE, srchash, pascal, fetch_es
 
 API = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
@@ -35,9 +35,10 @@ class Translator:
     def __init__(self, args):
         self.args = args
         self.key = os.environ.get("ANTHROPIC_API_KEY")
-        self.t = I18n()
+        es = None if args.es == "none" else (fetch_es(os.path.join(HERE, ".cache", "pf2e-es")) if args.es == "auto" else args.es)
+        self.t = I18n(es, Data(args.src).lang)
         self.lock = threading.Lock()
-        self.terms = dict(self.t.terms)
+        self.terms = {k: self.t.term(self.t.en_display.get(k, k)) for k in self.t.variants}
         self.terms.update({k: v for k, v in self._trait_terms().items()})
         self.done = 0
 
@@ -94,15 +95,18 @@ class Translator:
                 desc = (s.get("details") or {}).get("description", "")
             else:
                 desc = (s.get("description") or {}).get("value", "")
-            out.setdefault(e["pack"], []).append((doc["_id"], doc["name"], desc))
-            if e.get("guide"):
+            lst = out.setdefault(e["pack"], [])
+            if not w.bab(e).get("description"):  # ya traducido por la comunidad
+                lst.append((doc["_id"], doc["name"], desc))
+            if e.get("guide") and not w.bab(e, e["guide"]).get("description"):
                 g = e["guide"]
                 out.setdefault("journals", []).append((g["_id"], g["name"], g["system"]["description"]["value"]))
             for it in doc.get("items") or []:
-                if isinstance(it, dict) and it.get("type") == "action":
-                    out[e["pack"]].append((f'{doc["_id"]}.{it["_id"]}', it["name"], (it["system"].get("description") or {}).get("value", "")))
+                if isinstance(it, dict) and it.get("type") == "action" and not w.item_tr(e, it).get("description"):
+                    lst.append((f'{doc["_id"]}.{it["_id"]}', it["name"], (it["system"].get("description") or {}).get("value", "")))
         d = w.d
-        out["traits"] = [(re.sub(r"(?<=[a-z])(?=[A-Z])", "-", k).lower(), v, d.trait_desc.get(k, "")) for k, v in d.trait_label.items()]
+        out["traits"] = [(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", k).lower(), v, d.trait_desc.get(k, "")) for k, v in d.trait_label.items()
+                         if not (self.t.trait_es.get(k) and (self.t.trait_desc_es.get(k) or not d.trait_desc.get(k)))]
         return out
 
     def run(self):
@@ -113,7 +117,8 @@ class Translator:
         for pack in order:
             path = os.path.join(I18N, "traits.json") if pack == "traits" else os.path.join(I18N, "content", f"{pack}.json")
             cache = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-            todo = [(k, n, h) for k, n, h in units[pack] if cache.get(k, {}).get("src") != srchash(n, h)]
+            todo = [(k, n, h) for k, n, h in units[pack] if cache.get(k, {}).get("src") != srchash(n, h)
+                    and re.sub(r"<[^>]+>|@\w+\[[^\]]*\]", "", h).strip()]  # sin texto no hay nada que traducir
             chars = sum(len(n) + len(h) for _, n, h in todo)
             print(f"{pack}: {len(todo)} pendientes de {len(units[pack])} ({chars:,} caracteres)")
             if self.args.dry_run or not todo:
@@ -137,6 +142,7 @@ class Translator:
                     for k, v in batch.items():
                         if k in res:
                             cache[k] = {"en": v["name"], "name": res[k].get("name", ""), "description": res[k].get("description", ""), "src": srchash(v["name"], v["description"])}
+                    os.makedirs(os.path.dirname(path), exist_ok=True)
                     tmp = path + ".tmp"
                     with open(tmp, "w", encoding="utf-8") as f:
                         json.dump(cache, f, ensure_ascii=False, indent=0, sort_keys=True)
@@ -152,6 +158,7 @@ class Translator:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
+    ap.add_argument("--es", default="auto", help="Ruta a pf2e-esp-translation ('auto' la descarga): se traduce solo lo que falta allí")
     ap.add_argument("--only", help="packs separados por comas (p. ej. traits,classes,feats-srd)")
     ap.add_argument("--limit", type=int, default=0, help="máximo de entradas por pack en esta ejecución")
     ap.add_argument("--workers", type=int, default=3)
