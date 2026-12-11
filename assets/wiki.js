@@ -27,18 +27,27 @@ q&&q.addEventListener("keydown",e=>{if(e.key==="Enter")location.href=root+"busca
 q&&q.addEventListener("input",async()=>{const v=q.value.trim();res.innerHTML="";if(norm(v).length<2)return;const d=await load(),hits=search(d,v).slice(0,10);
 res.innerHTML=hits.map(e=>`<li><a href="${root}${e[3]}">${esc(e[0])}<small>${esc(d.s[e[2]])}${e[1]!==e[0]?" · "+esc(e[1]):""}${e[7]?"":" · por traducir"}</small></a></li>`).join("")+
 `<li class="all"><a href="${root}buscar/index.html?q=${encodeURIComponent(v)}">Ver todos los resultados y filtros →</a></li>`});
+/* selector de rasgos con el mismo aspecto que en las páginas */
+function picker(sel){const wrap=document.createElement("div");wrap.className="tpick";const btn=document.createElement("button");btn.type="button";btn.className="tpick-btn";btn.textContent=sel.options[0].text;
+const pop=document.createElement("div");pop.className="tpick-pop";pop.hidden=true;const fi=document.createElement("input");fi.type="search";fi.placeholder="Filtrar rasgos…";const grid=document.createElement("div");grid.className="tpick-grid";
+[...sel.options].slice(1).forEach(o=>{const b=document.createElement("button");b.type="button";b.className="trait"+(o.value==="legacy"?" r-legacy":"");b.textContent=o.text;b.dataset.n=norm(o.text);
+b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event("change"));pop.hidden=true};grid.appendChild(b)});
+fi.oninput=()=>{const t=norm(fi.value);grid.querySelectorAll("button").forEach(b=>b.hidden=!b.dataset.n.includes(t))};
+btn.onclick=()=>{pop.hidden=!pop.hidden;if(!pop.hidden){fi.value="";fi.oninput();fi.focus()}};
+document.addEventListener("click",e=>{if(!wrap.contains(e.target))pop.hidden=true});pop.addEventListener("keydown",e=>{if(e.key==="Escape"){pop.hidden=true;btn.focus()}});
+pop.append(fi,grid);wrap.append(btn,pop);sel.hidden=true;sel.after(wrap)}
 /* chips de rasgos */
-function chipper(sel,box,onChange){const chosen=new Map();sel.addEventListener("change",()=>{if(sel.value){chosen.set(sel.value,sel.options[sel.selectedIndex].text);sel.value="";draw()}});
-function draw(){box.innerHTML="";chosen.forEach((l,v)=>{const b=document.createElement("button");b.className="chip";b.textContent=l;b.title="Quitar filtro";b.onclick=()=>{chosen.delete(v);draw()};box.appendChild(b)});onChange()}
+function chipper(sel,box,onChange){const chosen=new Map();picker(sel);sel.addEventListener("change",()=>{if(sel.value){chosen.set(sel.value,sel.options[sel.selectedIndex].text);sel.value="";draw()}});
+function draw(){box.innerHTML="";chosen.forEach((l,v)=>{const b=document.createElement("button");b.className="chip trait"+(v==="legacy"?" r-legacy":"");b.textContent=l;b.title="Quitar filtro";b.onclick=()=>{chosen.delete(v);draw()};box.appendChild(b)});onChange()}
 return ()=>[...chosen.keys()]}
 /* buscadores de listas (ascendencias, dotes, clases…) */
-$$(".finder").forEach(fd=>{const fq=fd.querySelector(".fq"),fr=fd.querySelector(".fr"),ft=fd.querySelector(".ft"),fg=fd.querySelector(".fg"),cnt=fd.querySelector(".fcount");
+$$(".finder").forEach(fd=>{const fq=fd.querySelector(".fq"),fr=fd.querySelector(".fr"),ft=fd.querySelector(".ft"),fg=fd.querySelector(".fg"),fk=fd.querySelector(".fk"),cnt=fd.querySelector(".fcount");
 const items=[...fd.querySelectorAll("tr[data-n],.card[data-n]")];let traits=()=>[];
-const run=()=>{const toks=norm(fq.value).split(/\s+/).filter(Boolean),r=fr?fr.value:"",g=fg?fg.value:"",tt=traits();let n=0;
-items.forEach(it=>{const ts=it.dataset.t.split(" ");const ok=toks.every(t=>it.dataset.n.includes(t))&&(!r||it.dataset.r===r)&&(!g||it.dataset.g===g)&&tt.every(t=>ts.includes(t));it.hidden=!ok;if(ok)n++});
+const run=()=>{const toks=norm(fq.value).split(/\s+/).filter(Boolean),r=fr?fr.value:"",g=fg?fg.value:"",k=fk?fk.value:"",tt=traits();let n=0;
+items.forEach(it=>{const ts=it.dataset.t.split(" ");const ok=toks.every(t=>it.dataset.n.includes(t))&&(!r||it.dataset.r===r)&&(!g||it.dataset.g===g)&&(!k||it.dataset.k===k)&&tt.every(t=>ts.includes(t));it.hidden=!ok;if(ok)n++});
 fd.querySelectorAll(".cardgroup,.pendgroup").forEach(sec=>sec.hidden=![...sec.querySelectorAll("[data-n]")].some(x=>!x.hidden));
-cnt.textContent=(toks.length||r||g||tt.length)?`${n} de ${items.length} resultados`:""};
-if(ft)traits=chipper(ft,fd.querySelector(".chips"),run);fq.addEventListener("input",run);fr&&fr.addEventListener("change",run);fg&&fg.addEventListener("change",run)});
+cnt.textContent=(toks.length||r||g||k||tt.length)?`${n} de ${items.length} resultados`:""};
+if(ft)traits=chipper(ft,fd.querySelector(".chips"),run);fq.addEventListener("input",run);[fr,fg,fk].forEach(x=>x&&x.addEventListener("change",run))});
 /* filtros simples (rasgos, glosario) */
 $$(".tfilter").forEach(f=>{const scope=f.closest("section")||f.closest("article");f.addEventListener("input",()=>{const t=norm(f.value.trim());scope.querySelectorAll("table.list tbody tr").forEach(r=>r.hidden=!norm(r.textContent).includes(t))})});
 /* tablas ordenables */
