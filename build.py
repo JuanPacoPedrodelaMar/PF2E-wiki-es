@@ -254,6 +254,7 @@ class Data:
         self.src = src
         sysjson = load_json(os.path.join(src, "system.pf2e.json")) or load_json(os.path.join(src, "static", "system.json"))
         self.pack_name = {os.path.basename(p["path"]): p["name"] for p in sysjson["packs"]}
+        self.pack_label_en = {p["name"]: re.sub(r"\s*\(.*\)$", "", p.get("label", "")) for p in sysjson["packs"]}
         self.pack_type = {os.path.basename(p["path"]): p["type"] for p in sysjson["packs"]}
         self.lang = {}
         for f in ("en.json", "re-en.json", "action-en.json"):
@@ -309,7 +310,7 @@ class Data:
         return out
 
 # ---------------------------------------------------------------- wiki
-LABEL_EN = {'Alcance de tiro': 'Range', 'Arma favorita': 'Favored Weapon(s)', 'Ascendencia': 'Ancestry', 'Ataques': 'Attacks', 'Atributo clave': 'Key Attribute', 'Atributos': 'Attribute', 'Bon. CA': 'AC Bonus', 'Categoría': 'Category', 'Conjuros de clérigo': 'Cleric Spells', 'Coste': 'Cost', 'Daño': 'Damage', 'Defectos': 'Flaws', 'Defensa': 'Defense', 'Defensas': 'Defenses', 'Desencadenante': 'Trigger', 'Distancia': 'Range', 'Dominios': 'Domains', 'Dote': 'Feat', 'Duración': 'Duration', 'Dureza': 'Hardness', 'Frecuencia': 'Frequency', 'Fuente divina': 'Divine Font', 'Fuerza': 'Strength', 'Grupo': 'Group', 'Habilidad': 'Skill', 'Habilidades': 'Skills', 'Idiomas': 'Languages', 'Impedimenta': 'Bulk', 'Lanzamiento': 'Cast', 'Mejoras': 'Boosts', 'Nivel': 'Level', 'Objetivos': 'Targets', 'PG por nivel': 'Hit Points', 'PG': 'HP', 'Pen. velocidad': 'Speed Penalty', 'Penalizador': 'Check Penalty', 'Percepción': 'Perception', 'Precio': 'Price', 'Prerrequisitos': 'Prerequisites', 'Rango': 'Rank', 'Requisitos': 'Requirements', 'Salvaciones': 'Saves', 'Tamaño': 'Size', 'Tope Des': 'Dex Modifier Cap', 'Tradiciones': 'Traditions', 'Uso': 'Usage', 'Velocidad': 'Speed', 'Visión': 'Vision', 'Área': 'Area', 'Fuente': 'Publication', 'CA': 'AC', 'Sigilo': 'Stealth', 'Inmunidades': 'Immunities', 'Debilidades': 'Weaknesses', 'Resistencias': 'Resistances', 'Desactivar': 'Disable', 'Rutina': 'Routine', 'Reinicio': 'Reset', 'Cuerpo a cuerpo': 'Melee', 'A distancia': 'Ranged', 'Trucos': 'Cantrips', 'Rasgos': 'Traits'}
+LABEL_EN = {'Rareza': 'Rarity', 'Alcance de tiro': 'Range', 'Arma favorita': 'Favored Weapon(s)', 'Ascendencia': 'Ancestry', 'Ataques': 'Attacks', 'Atributo clave': 'Key Attribute', 'Atributos': 'Attribute', 'Bon. CA': 'AC Bonus', 'Categoría': 'Category', 'Conjuros de clérigo': 'Cleric Spells', 'Coste': 'Cost', 'Daño': 'Damage', 'Defectos': 'Flaws', 'Defensa': 'Defense', 'Defensas': 'Defenses', 'Desencadenante': 'Trigger', 'Distancia': 'Range', 'Dominios': 'Domains', 'Dote': 'Feat', 'Duración': 'Duration', 'Dureza': 'Hardness', 'Frecuencia': 'Frequency', 'Fuente divina': 'Divine Font', 'Fuerza': 'Strength', 'Grupo': 'Group', 'Habilidad': 'Skill', 'Habilidades': 'Skills', 'Idiomas': 'Languages', 'Impedimenta': 'Bulk', 'Lanzamiento': 'Cast', 'Mejoras': 'Boosts', 'Nivel': 'Level', 'Objetivos': 'Targets', 'PG por nivel': 'Hit Points', 'PG': 'HP', 'Pen. velocidad': 'Speed Penalty', 'Penalizador': 'Check Penalty', 'Percepción': 'Perception', 'Precio': 'Price', 'Prerrequisitos': 'Prerequisites', 'Rango': 'Rank', 'Requisitos': 'Requirements', 'Salvaciones': 'Saves', 'Tamaño': 'Size', 'Tope Des': 'Dex Modifier Cap', 'Tradiciones': 'Traditions', 'Uso': 'Usage', 'Velocidad': 'Speed', 'Visión': 'Vision', 'Área': 'Area', 'Fuente': 'Publication', 'CA': 'AC', 'Sigilo': 'Stealth', 'Inmunidades': 'Immunities', 'Debilidades': 'Weaknesses', 'Resistencias': 'Resistances', 'Desactivar': 'Disable', 'Rutina': 'Routine', 'Reinicio': 'Reset', 'Cuerpo a cuerpo': 'Melee', 'A distancia': 'Ranged', 'Trucos': 'Cantrips', 'Rasgos': 'Traits'}
 
 class Wiki:
     def __init__(self, data, i18n, out):
@@ -448,6 +449,17 @@ class Wiki:
                 self.journal_pages[f"{j['_id']}:{p['_id']}"] = e
                 self.journal_pages[p["_id"]] = e
         self.sec_titles = sec_titles
+
+    def section_en(self, slug):
+        """Nombre original en inglés de cada categoría."""
+        fixed = {"bestiario": "Bestiaries", "herencias-versatiles": "Versatile Heritages", "companeros": "Companions and Familiars",
+                 "rasgos": "Traits", "glosario": "Glossary", "buscar": "Search", "peligros": "Hazards"}
+        if slug in fixed:
+            return fixed[slug]
+        for sl, _, folders, _ in SECTIONS:
+            if sl == slug and isinstance(folders, list) and folders:
+                return self.d.pack_label_en.get(self.d.pack_name.get(folders[0], folders[0])) or SECTION_EN.get(slug, "")
+        return SECTION_EN.get(slug, "")
 
     def section_title(self, slug, folders, fallback):
         if slug == "bestiario":
@@ -840,7 +852,7 @@ class Wiki:
     def link_list(self, title, es, lvl=False):
         if not es:
             return ""
-        es = sorted(es, key=lambda x: (self.lvl(x) or 0, x["name_es"]))
+        es = sorted(es, key=lambda x: self.norm(x["name_es"]))
         fmt = lambda xs: ", ".join(self.link(x) + (f' <small>{self.lvl(x)}</small>' if lvl and self.lvl(x) is not None else "") for x in xs)
         done, todo = [x for x in es if x.get("ok", True)], [x for x in es if not x.get("ok", True)]
         out = self.bar(title) + (f'<p class="links">{fmt(done)}</p>' if done else "")
@@ -879,28 +891,29 @@ class Wiki:
         return (f'data-n="{esc(self.norm(x["name_es"] + " " + x["doc"]["name"]))}" data-t="{esc(" ".join(self.tr_slugs(x)))}" '
                 f'data-r="{self.rarity(x)}" data-g="{esc(self.group(x))}"')
 
-    def row(self, x, compact):
+    def row(self, x, compact, show_lvl=True):
         lvl = self.lvl(x)
         en = "" if x["name_es"] == x["doc"]["name"] else f'<small lang="en">{esc(x["doc"]["name"])}</small>'
         pills = self.pills(x, 5)
         last = f'<td>{esc(self.RAR_ES[self.RAR.get(self.rarity(x), 0)])}</td>' if compact else f"<td>{pills}</td>"
         return (f'<tr {self.attrs(x)}><td><a href="{{ROOT}}{x["url"]}">{esc(x["name_es"])}</a>{en}</td>'
-                f'<td data-v="{-99 if lvl is None else lvl}">{"" if lvl is None else lvl}</td>{last}</tr>')
+                + (f'<td data-v="{-99 if lvl is None else lvl}">{"-" if lvl is None else lvl}</td>' if show_lvl else "") + f'{last}</tr>')
 
     def pills(self, x, n=8):
         r = self.rarity(x)
         out = [f'<span class="trait sm r-{r}">{esc(self.RAR_ES[self.RAR.get(r, 0)])}</span>'] if r != "common" else []
         out += [f'<span class="trait sm">{esc(self.trait(t))}</span>' for t in self.tr_slugs(x)[:n]]
-        return f'<span class="traits inl">{"".join(out)}</span>' if out else ""
+        return f'<span class="traits inl">{"".join(out)}</span>' if out else '<span class="none">-</span>'
 
     def list_block(self, es, compact=False, groups=False):
-        es = sorted(es, key=lambda x: (self.lvl(x) if self.lvl(x) is not None else -1, x["name_es"].lower()))
-        head = f'<thead><tr><th>Nombre</th><th>Nivel</th><th>{"Rareza" if compact else "Rasgos"}</th></tr></thead>'
+        es = sorted(es, key=lambda x: self.norm(x["name_es"]))
+        show_lvl = any(self.lvl(x) is not None for x in es)
+        head = f'<thead><tr><th>Nombre</th>{"<th>" + self.L("Nivel") + "</th>" if show_lvl else ""}<th>{self.L("Rareza") if compact else self.L("Rasgos")}</th></tr></thead>'
         done, todo = [x for x in es if x.get("ok", True)], [x for x in es if not x.get("ok", True)]
-        tbl = lambda xs: f'<div class="scroll"><table class="list sortable">{head}<tbody>{"".join(self.row(x, compact) for x in xs)}</tbody></table></div>'
+        tbl = lambda xs: f'<div class="scroll"><table class="list sortable">{head}<tbody>{"".join(self.row(x, compact, show_lvl) for x in xs)}</tbody></table></div>'
         out = f'<div class="finder">{self.finder(es, groups)}' + (tbl(done) if done else "")
         if todo:
-            out += (f'<div class="pendgroup">{self.bar("Por traducir", "pendbar")}<p class="note">Estas entradas aún no tienen traducción '
+            out += (f'<div class="pendgroup">{self.bar("Por traducir (Untranslated)", "pendbar")}<p class="note">Estas entradas aún no tienen traducción '
                     f'al español; se muestran en inglés mientras tanto.</p>{tbl(todo)}</div>')
         return out + "</div>"
 
@@ -927,12 +940,12 @@ class Wiki:
             if grp:
                 out.append(f'<section class="cardgroup">{self.bar(title, "secbar")}<div class="cards">{"".join(self.card(x) for x in grp)}</div></section>')
         if todo:
-            out.append(f'<section class="cardgroup pendgroup">{self.bar("Por traducir", "pendbar")}<p class="note">Aún sin traducción al español; '
+            out.append(f'<section class="cardgroup pendgroup">{self.bar("Por traducir (Untranslated)", "pendbar")}<p class="note">Aún sin traducción al español; '
                        f'se muestran en inglés mientras tanto.</p><div class="cards">{"".join(self.card(x) for x in todo)}</div></section>')
         return "".join(out) + "</div>"
 
     def by_rarity(self):
-        return [(t, (lambda r: lambda x: self.rarity(x) == r)(r)) for r, t in (("common", "Comunes"), ("uncommon", "Poco comunes"), ("rare", "Raras"), ("unique", "Únicas"))]
+        return [(f"{self.t.term(r.title())} ({r.title()})", (lambda r: lambda x: self.rarity(x) == r)(r)) for r in ("common", "uncommon", "rare", "unique")]
 
     def heritage_block(self, h):
         s = h["doc"].get("system", {})
@@ -1005,7 +1018,7 @@ class Wiki:
     # ---------- plantilla
     def page(self, title, body, depth, subtitle="", kind="", glyph=""):
         root = "../" * depth
-        nav = "".join(f'<li><a href="{root}{s}/index.html">{esc(t)}</a></li>' for s, t in self.nav)
+        nav = "".join(f'<li><a href="{root}{s}/index.html">{esc(t)} <small lang="en">({esc(self.section_en(s))})</small></a></li>' for s, t in self.nav)
         html_ = f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)} · Pathfinder 2e Wiki</title>
@@ -1079,8 +1092,20 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
 
     def group(self, e):
         doc = e["doc"]; s = doc.get("system", {})
+        if e.get("_cgroup"):
+            sec = e["_cgroup"]
+            return f'{self.sec_titles.get(sec, sec)} ({self.section_en(sec)})'
+        if doc.get("type") == "feat" and e["section"] == "dotes" and False:
+            pass
+        if doc.get("type") == "feat":
+            en = {"ancestry": "Ancestry Feat", "class": "Class Feat", "skill": "Skill Feat", "general": "General Feat"}.get(s.get("category"), str(s.get("category", "")).title())
+            return f"{self.t.term(en)} ({en})"
         if doc.get("type") == "feat":
             return self.t.term({"ancestry": "Ancestry Feat", "class": "Class Feat", "skill": "Skill Feat", "general": "General Feat"}.get(s.get("category"), str(s.get("category", "")).title()))
+        if e["section"] == "equipo":
+            en = {"equipment": "Equipment", "consumable": "Consumable", "weapon": "Weapon", "armor": "Armor", "shield": "Shield",
+                  "treasure": "Treasure", "backpack": "Container", "ammo": "Ammunition", "kit": "Kit"}.get(doc["type"], doc["type"])
+            return f"{self.t.term(en)} ({en})"
         if e["section"] == "equipo":
             return self.t.term({"equipment": "Equipment", "consumable": "Consumable", "weapon": "Weapon", "armor": "Armor", "shield": "Shield",
                                 "treasure": "Treasure", "backpack": "Container", "ammo": "Ammunition", "kit": "Kit"}.get(doc["type"], doc["type"]))
@@ -1098,7 +1123,9 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
             e["ok"] = self.tr_desc(e, self.raw_desc(e))[1]
         self.sec_titles["companeros"] = "Compañeros y familiares"
         order = [s[0] for s in SECTIONS] + ["companeros", "arquetipos", "dominios", "reglas", "mazo-de-heroe"]
-        self.nav = [("buscar", "Buscar"), ("reglas", "Reglas")] + [(s, self.sec_titles[s]) for s in order if s in self.sec_titles and s != "reglas"] + [("rasgos", self.L("Rasgos")), ("glosario", "Glosario")]
+        self.sec_titles["rasgos"], self.sec_titles["glosario"] = self.L("Rasgos"), "Glosario"
+        rest = [(s, self.sec_titles[s]) for s in order + ["rasgos", "glosario"] if s in self.sec_titles and s not in ("familiares",)]
+        self.nav = [("buscar", "Buscar")] + sorted(rest, key=lambda x: self.norm(x[1]))
         if os.path.isdir(self.out):
             shutil.rmtree(self.out)
         search = []
@@ -1112,12 +1139,15 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         for sec, es in by_sec.items():
             self.write(f"{sec}/index.html", self.section_index(sec, es))
         comp = re.compile(r"\b(animal companions?|companions?|familiars?|eidolons?|mounts?)\b", re.I)
-        cs = [e for e in self.entries if e["section"] in ("dotes", "rasgos-de-clase", "familiares") and (comp.search(e["doc"]["name"])
+        cs = [e for e in self.entries if e["section"] == "familiares" or e["section"] in ("dotes", "rasgos-de-clase") and (comp.search(e["doc"]["name"])
               or any(comp.search(p.get("value", "")) for p in ((e["doc"]["system"].get("prerequisites") or {}).get("value") or []) if isinstance(p, dict)))]
         by_sec["companeros"] = cs
-        self.write("companeros/index.html", self.page("Compañeros y familiares", '<p>Dotes, rasgos de clase y habilidades de familiar relacionados con '
-                   'compañeros animales, familiares, eidolones y monturas. Los datos de Foundry no incluyen los perfiles de los compañeros animales.</p>'
-                   + self.list_block(cs, groups=True), 1))
+        for e in cs:
+            e["_cgroup"] = e["section"]
+        self.write("companeros/index.html", self.page("Compañeros y familiares", f'<p>{len(cs)} entradas: aptitudes de familiar, dotes y rasgos de clase '
+                   'relacionados con compañeros animales, familiares, eidolones y monturas.</p>' + self.list_block(cs, groups=True), 1, "(Companions and Familiars)"))
+        self.write("familiares/index.html", '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../companeros/index.html">'
+                   '<link rel="canonical" href="../companeros/index.html"><a href="../companeros/index.html">Compañeros y familiares</a>')
         if self.universal:
             self.write("ascendencias/dotes-universales.html", self.page("Dotes universales de ascendencia", self.cat_tabs("ascendencias")
                        + "<p>Dotes de ascendencia que no pertenecen a ninguna ascendencia o herencia versátil concreta.</p>" + self.list_block(self.universal, compact=True), 1))
@@ -1138,12 +1168,12 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         intro = f'<p>{len(es)} entradas.</p>'
         if sec == "ascendencias":
             core = lambda x: ((x["doc"]["system"].get("publication") or {}).get("title") or "") == "Pathfinder Player Core"
-            body = self.cat_tabs(sec) + intro + self.card_index(es, [("Ascendencias básicas", core)] + self.by_rarity())
+            body = self.cat_tabs(sec) + intro + self.card_index(es, [("Ascendencias básicas (Core Ancestries)", core)] + self.by_rarity())
         elif sec in ("clases", "herencias-versatiles"):
             body = (self.cat_tabs(sec) if sec != "clases" else "") + intro + self.card_index(es, self.by_rarity())
         else:
             body = intro + self.list_block(es, groups=True)
-        return self.page(title, body, 1)
+        return self.page(title, body, 1, f"({self.section_en(sec)})")
 
     def search_index(self, entries):
         secs = sorted({self.sec_titles.get(e["section"], "") for e in entries})
@@ -1173,7 +1203,7 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
 
     def traits_page(self):
         rows = []
-        for key, en in sorted(self.d.trait_label.items(), key=lambda kv: kv[1].lower()):
+        for key, en in sorted(self.d.trait_label.items(), key=lambda kv: self.norm(self.trait(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", kv[0]).lower()))):
             key_es_desc = self.t.trait_desc_es.get(key)
             slug = re.sub(r"(?<=[a-z])(?=[A-Z])", "-", key).lower()
             t = self.t.traits.get(slug, {})
@@ -1218,7 +1248,7 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         return self.page("Licencias", "<p>Este wiki reproduce contenido publicado por Paizo bajo las siguientes licencias.</p>" + body, 1)
 
     def home(self, by_sec):
-        cards = "".join(f'<li><a href="{s}/index.html">{esc(t)}</a> <small>{len(by_sec.get(s, []))}</small></li>' for s, t in self.nav if s in by_sec)
+        cards = "".join(f'<li><a href="{s}/index.html">{esc(t)}<small lang="en">({esc(self.section_en(s))})</small><small>{len(by_sec.get(s, []))} entradas</small></a></li>' for s, t in self.nav if s in by_sec)
         body = ('<form class="finderbar big" action="buscar/index.html"><input name="q" type="search" placeholder="Busca en todo el wiki, en español o inglés…">'
                 '<button type="submit">Buscar</button></form><p class="lede">Referencia completa de reglas de Pathfinder Segunda Edición (Remaster): clases, ascendencias, dotes, conjuros, '
                 'equipo, criaturas y reglas, con los términos en inglés siempre a mano.</p>'

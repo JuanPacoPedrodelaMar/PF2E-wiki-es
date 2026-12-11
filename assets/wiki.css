@@ -104,3 +104,6 @@ img{max-width:100%;height:auto}
 .results .all a{font-weight:800;color:var(--src)}
 [hidden]{display:none!important}
 .finderbar select{flex:1 1 9rem}
+.nav a small{display:block;font-weight:400;font-variant:normal;font-size:.8rem;opacity:.75;letter-spacing:0}
+.home a small{display:block;margin:0;font-weight:400;font-variant:normal;font-size:.9rem}
+.none{color:var(--muted)}
