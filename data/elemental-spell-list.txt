@@ -1,0 +1,338 @@
+# Lista de conjuros elemental (Secrets of Magic, pág. 203; usada por el arquetipo Elementalist). Solo nombres en inglés, uno por línea.
+Bramble Bush
+Create Earthen Facsimile
+Deep Breath
+Detect Magic
+Detect Metal
+Draw Moisture
+Eat Fire
+Elemental Counter
+Gale Blast
+Glass Shield
+Healing Plaster
+Ignition
+Illuminate
+Light
+Live Wire
+Message
+Needle Darts
+Prestidigitation
+Read Aura
+Root Reading
+Rousing Splash
+Scatter Scree
+Shield
+Sigil
+Slashing Gust
+Spout
+Take Root
+Tangle Vine
+Telekinetic Hand
+Timber
+Tremor Signs
+Entropic Wheel
+Redistribute Potential
+Air Bubble
+Airburst
+Aqueous Blast
+Breathe Fire
+Briny Bolt
+Buffeting Winds
+Buoyant Bubbles
+Cinder Scribe
+Conductive Weapon
+Create Water
+Curse of Slippery Steps
+Dehydrate
+Dome of Tranquility
+Flourishing Flora
+Fold Metal
+Forge
+Funeral Flames
+Gentle Landing
+Gritty Wheeze
+Gust of Wind
+Hydraulic Push
+Instant Pottery
+Interposing Earth
+Leaden Steps
+Mending
+Metal Merged
+Mud Pit
+Mystic Armor
+Personal Rain Cloud
+Pet Cache
+Propelling Air Stream
+Protector Tree
+Pummeling Rubble
+Pyroclastic Truth
+Reed Whistle
+Rude Awakening
+Runic Weapon
+Scorching Blast
+Scouring Sand
+Shattering Gem
+Shielded Arm
+Shockwave
+Signal Skyrocket
+Snowball
+Swampcall
+Tailwind
+Threefold Limb
+Ventriloquism
+Verdant Sprout
+Wall of Shrubs
+Weaken Earth
+Weave Wood
+Wooden Fists
+Ash Cloud
+Avenging Wildwood
+Blast of the Bellows
+Blazing Armory
+Blazing Blade
+Blazing Bolt
+Bralani Referendum
+Breath of Drought
+Brine Dragon Bile
+Burrow Ward
+Cauterize Wounds
+Clad in Metal
+Cleanse Air
+Darkvision
+Dispel Magic
+Electrostatic Glider
+Entangling Flora
+Environmental Endurance
+Expeditious Excavation
+Exploding Earth
+Explosive Dust
+Falsify Heat
+Final Sacrifice
+Fireproof
+Flame Wisp
+Floating Flame
+Frozen Lungs
+Gentle Breeze
+Heat Metal
+Helpful Wood Spirits
+Ignite Fireworks
+Instant Armor
+Magnetic Attraction
+Magnetic Repulsion
+Metal Reverberation
+Mist
+Oaken Resilience
+One with Plants
+Pave Ground
+Peaceful Rest
+Piercing Jet
+Propulsive Breeze
+Pyrefowl Rebuke
+Quench
+Resist Energy
+Revealing Light
+Rubble Step
+Saturate
+Sea Surge
+Shape Wood
+Splinter Volley
+Spray of Salt
+Steel Fortifications
+Sticky Fire
+Summon Elemental
+Tacky Pine Sap
+Thermal Remedy
+Tremorsense
+Voice on the Breeze
+Water Breathing
+Water Walk
+Waterproof
+Antlion Trap
+Aqueous Orb
+Blastback
+Blazing Dive
+Burning Trail
+Cave Fangs
+Cloud Dragon's Cloak
+Conjured Conveyance
+Coral Scourge
+Cozy Cabin
+Crashing Wave
+Cyclone Rondo
+Dive and Breach
+Dividing Trench
+Earthbind
+Elemental Annihilation Wave
+Fireball
+Garden of Stone
+Glass Sand
+Heatvision
+Holy Light
+Iron Rain
+Levitate
+Lotus Walk
+Magnetic Acceleration
+Noxious Metals
+One with Stone
+Pillar of Water
+Pyrotechnics
+Restraining Chains
+Safe Passage
+Sand Form
+Scrying Ripples
+Shifting Sand
+Skyglass Prison
+Soothing Blossoms
+Speak with Plants
+Tempest Cloak
+Undertow
+Unseasonable Squall
+Wall of Radiance
+Wall of Thorns
+Wall of Water
+Wall of Wind
+Wooden Double
+Air Walk
+Airlift
+Anchoring Air
+Blood Chestnuts
+Bridge of Vines
+Cinder Swarm
+Cloud Current
+Elemental Sense
+Filter Air
+Fire Shield
+Fly
+Glass Form
+Grasp of the Deep
+Grasping Earth
+Holy Cascade
+Hydraulic Torrent
+Life-Draining Roots
+Living Terrain
+Magnetize
+Mercurial Stride
+Misty Memory
+Mountain Resilience
+Murderous Vine
+Petal Storm
+Phoenix Ward
+Ranage's Circle
+Rigid Form
+Rust Cloud
+Shape Stone
+Sliding Blocks
+Solid Fog
+Soothing Spring
+Spike Stones
+Stifling Stillness
+Unending Tears
+Vapor Form
+Wall of Fire
+Ymeri's Mark
+Zephyr Slip
+Banishment
+Blazing Fissure
+Boomerang Shot
+Brimstone Rain
+Control Water
+Crucible of Iron
+Divine Immolation
+Domora's Defense
+Elemental Breath
+Elemental Form
+Ember Doppelgänger
+Engrave Memory
+Entwined Roots
+Fire's Pathway
+Flame Dancer
+Flames of Ego
+Flowing Strike
+Freezing Rain
+Geyser
+Howling Blizzard
+Impaling Spike
+Incendiary Fog
+Instant Minefield
+Lashunta's Life Bubble
+Magic Passage
+Mantle of the Magma Heart
+Mantle of the Melting Heart
+Mantle of the Unwavering Heart
+Pillars of Sand
+Plant Form
+Plasma Whirl
+Pressure Zone
+Sawtooth Terrain
+Searing Rain
+Speak with Stones
+Summon Giant
+Temporary Glyph
+Tornadic Gale
+Transmute Rock and Mud
+Tree of Life and Death
+Wall of Ice
+Wall of Stone
+Wisdom of the Winds
+Arrow Salvo
+Earth and Sky
+Elemental Confluence
+Explosive Barrage
+Field of Razors
+Flame Vortex
+Frost Pillar
+Lignify
+Nature's Reprisal
+Personal Ocean
+Petrify
+Phantom Orchestra
+Silver Spear
+Speak with Water
+Stone to Flesh
+Tangling Creepers
+Teleport
+Tree of Seasons
+Truesight
+Vitrifying Blast
+Wall of Metal
+Beheading Buzz Saw
+Call of the Quenching
+Control Sand
+Dancing Fountain
+Energy Aegis
+Fiery Body
+Frigid Flurry
+Heaving Earth
+Hungry Depths
+Interplanar Teleport
+Lifewood Cage
+Planar Seal
+Pollen Pods
+Restore Ground
+Shock to the System
+Sunburst
+Unfettered Pack
+Vacuum
+Volcanic Eruption
+Boil Blood
+Burning Blossoms
+Deluge
+Earthbreaker Stride
+Earthquake
+Ferrous Form
+Metallic Meteorite Glyph
+Punishing Winds
+Rainbow Fumarole
+Summon Elemental Herald
+Whirlpool
+Whirlwind
+Linnorm Sting
+Magnetic Dominion
+Nature's Enmity
+One with the Land
+Upheaval
+Wrathful Storm
+Cataclysm
+Gate
+Indestructibility
+Remake

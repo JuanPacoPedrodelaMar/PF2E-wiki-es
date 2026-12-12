@@ -52,6 +52,7 @@ CLASS_TRADITIONS = {"wizard": ["arcane"], "magus": ["arcane"], "cleric": ["divin
                     "sorcerer": ["arcane", "divine", "occult", "primal"], "witch": ["arcane", "divine", "occult", "primal"],
                     "summoner": ["arcane", "divine", "occult", "primal"]}
 TRAD_SLUG = {"arcane": "lista-arcana", "divine": "lista-divina", "occult": "lista-ocultista", "primal": "lista-primigenia"}
+ELEMENTAL_SLUG = "lista-elemental"
 CORE_BESTIARIES = {"pathfinder-monster-core", "pathfinder-monster-core-2", "pathfinder-bestiary", "pathfinder-bestiary-2", "pathfinder-bestiary-3"}
 NPC_PACKS = {"npc-gallery", "pathfinder-npc-core"}
 
@@ -873,7 +874,7 @@ class Wiki:
             self.pre_links[id(e)] = links
         self.link_archetypes()
         cls_slugs = {e["doc"]["system"].get("slug") or slugify(e["doc"]["name"]) for e in self.entries if e["section"] == "clases"}
-        self.focus_classes = {c for e in self.entries if e["section"] == "conjuros" and "focus" in self.tr_slugs(e) for c in self.tr_slugs(e) if c in cls_slugs}
+        pass
         self.anc_feats, self.cls_feats, self.heritages = defaultdict(list), defaultdict(list), defaultdict(list)
         for e in self.entries:
             s = e["doc"].get("system", {})
@@ -923,15 +924,32 @@ class Wiki:
             return re.sub(r"<tr>.*</tr>", lambda _: inner, m.group(0), count=1, flags=re.S)
         return re.sub(r"<table.*?</table>", one, html_text, flags=re.S)
 
-    def class_spell_links(self, e):
+    TRAD_RX = re.compile(r"((?:conjuros?|hechizos?|magia|tradición|tradition|spells?|magic)\s+(?:arcan[oa]s?|divin[oa]s?|ocultistas?|primigeni[oa]s?|arcane|divine|occult|primal)"
+                         r"|(?:arcane|divine|occult|primal)\s+(?:spells?|tradition|magic))", re.I)
+    TRAD_KEY = (("arcan", "arcane"), ("divin", "divine"), ("ocult", "occult"), ("primigen", "primal"), ("primal", "primal"))
+
+    def link_traditions(self, html_text, done):
+        """Enlaza la primera mención de cada tradición mágica con su lista de conjuros."""
+        out = []
+        for tok in re.findall(r"<a\b.*?</a>|<[^>]+>|[^<]+", html_text, re.S):
+            if tok.startswith("<"):
+                out.append(tok); continue
+            def rep(m):
+                low = m.group(1).lower()
+                trad = next((t for k, t in self.TRAD_KEY if k in low), None)
+                if not trad or trad in done:
+                    return m.group(0)
+                done.add(trad)
+                return f'<a href="{{ROOT}}conjuros/{TRAD_SLUG[trad]}.html">{m.group(1)}</a>'
+            out.append(self.TRAD_RX.sub(rep, tok))
+        return "".join(out)
+
+    def class_spell_links(self, e, done):
         slug = e["doc"]["system"].get("slug") or slugify(e["doc"]["name"])
-        links = [f'<a href="{{ROOT}}conjuros/{TRAD_SLUG[t]}.html">{esc(self.t.term(t.title()))}</a>' for t in CLASS_TRADITIONS.get(slug, [])]
-        if slug in self.focus_classes:
-            links.append(f'<a href="{{ROOT}}conjuros/lista-foco-{slug}.html">{esc(self.t.term("Focus Spells", "Conjuros de foco"))}</a>')
+        links = [f'<a href="{{ROOT}}conjuros/{TRAD_SLUG[t]}.html">{esc(self.t.term(t.title()))}</a>' for t in CLASS_TRADITIONS.get(slug, []) if t not in done]
         if not links:
             return ""
-        extra = " (según tu linaje, patrón o eidolón)" if len(CLASS_TRADITIONS.get(slug, [])) > 1 else ""
-        return f'<p class="spelllinks"><b>{esc(self.t.term("Spell List", "Lista de conjuros"))}:</b> {" · ".join(links)}{extra}</p>'
+        return f'<p class="spelllinks"><b>{esc(self.t.term("Spell List", "Lista de conjuros"))}:</b> {" · ".join(links)}</p>'
 
     def archetype_feats(self, ded):
         """Dote de dedicación y todas las dotes que dependen de ella (en cadena)."""
@@ -1206,7 +1224,7 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
                 tabs = [("detalles", "Detalles")] + ([("guia", "Guía")] if e.get("guide") else []) + [("dotes", "Dotes")] + \
                        ([("{ROOT}ascendencias/dotes-universales.html", "Dotes universales")] if self.universal else []) + [("herencias", "Herencias")]
             else:
-                tabs = [("detalles", "Detalles"), ("progresion", "Progresión"), ("dotes", "Dotes")] + ([("guia", "Guía")] if e.get("guide") else [])
+                tabs = [("detalles", "Detalles"), ("progresion", "Progresión")] + ([("guia", "Guía")] if e.get("guide") else []) + [("dotes", "Dotes")]
             body = (self.cat_tabs("ascendencias") if typ == "ancestry" else "") + self.tabs(tabs) + f'<section id="detalles">{body}</section>'
             if typ == "class":
                 body += f'<section id="progresion">{self.class_features(e)}</section>'
@@ -1219,7 +1237,7 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
                 gd = re.sub(r"(?:<hr\s*/?>\s*)?<h2>[^<]*(?:Herencia|Heritage)[^<]*</h2>.*?(?=<h2>|$)", "", gd, flags=re.S | re.I)
             g_attr = "" if gtr else ' lang="en"'
             guide = f'<section id="guia">{self.bar("Guía", "secbar")}<div class="desc"{g_attr}>{self.enrich(gd)}</div></section>'
-        if typ == "ancestry":
+        if typ in ("ancestry", "class"):
             body += guide
             guide = ""
         body += self.related(e)
@@ -1233,11 +1251,18 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         if typ not in ("ancestry", "class", "npc", "hazard"):
             body += self.traits_footer(s)
         if typ == "class":
-            body = body.replace('<section id="progresion">', self.class_spell_links(e) + '<section id="progresion">', 1)
+            done = set()
+            body = self.link_traditions(body, done)
+            extra = self.class_spell_links(e, done)
+            if extra:
+                body = body.replace('<section id="progresion">', extra + '<section id="progresion">', 1)
         # enlaces a la propia página (p. ej. «Elfo» al final de la descripción): fuera
         me = re.escape("{ROOT}" + e["url"])
         body = re.sub(rf'<p>\s*<a href="{me}">[^<]*</a>\s*</p>', "", body)
         body = re.sub(rf'<a href="{me}">([^<]*)</a>', r"\1", body)
+        if e["section"] in ("arquetipos", "rasgos-de-clase", "dotes") and ("lista de conjuros elemental" in body.lower() or "lista elemental" in body.lower()):
+            body = re.sub(r"(?<![>\w])((?:la )?lista (?:universal de |de )?conjuros elementales|lista elemental)",
+                          lambda m: f'<a href="{{ROOT}}conjuros/{ELEMENTAL_SLUG}.html">{m.group(1)}</a>', body, count=1, flags=re.I)
         if typ == "journal" and doc["name"] == "Basic Actions":
             body = self.sort_tables(body)
         kind = self.kind_label(e)
@@ -1247,6 +1272,8 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
 
     def group(self, e):
         doc = e["doc"]; s = doc.get("system", {})
+        if "_g" in e:
+            return e["_g"]
         if e.get("_cgroup"):
             sec = e["_cgroup"]
             return f'{self.sec_titles.get(sec, sec)} ({self.section_en(sec)})'
@@ -1334,34 +1361,45 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         return self.page(title, body, 1, f"({self.section_en(sec)})")
 
     def spell_pages(self, spells):
-        lists = []
-        for t, sl in TRAD_SLUG.items():
-            es = [x for x in spells if t in ((x["doc"]["system"].get("traits") or {}).get("traditions") or [])]
-            lists.append((sl, self.t.term(t.title()), t.title() + " Spell List", es))
-        rit = [x for x in spells if x["doc"].get("_path", "").startswith("ritual")]
-        lists.append(("lista-rituales", self.t.term("Rituals", "Rituales"), "Rituals", rit))
-        focus = defaultdict(list)
-        cls = {e["doc"]["system"].get("slug") or slugify(e["doc"]["name"]): e for e in self.entries if e["section"] == "clases"}
+        trad = [(TRAD_SLUG[t], self.t.term(t.title()), f"{t.title()} Spells",
+                 [x for x in spells if t in ((x["doc"]["system"].get("traits") or {}).get("traditions") or [])]) for t in TRAD_SLUG]
+        # lista elemental: no está en los datos de Foundry; se carga de data/elemental-spell-list.txt (nombres de Secrets of Magic)
+        keyn = lambda n: self.norm(n.replace("’", "'")).strip()
+        wanted = [keyn(l) for l in open(os.path.join(HERE, "data", "elemental-spell-list.txt"), encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")]
+        byname = defaultdict(list)
         for x in spells:
-            tr = self.tr_slugs(x)
-            if "focus" in tr:
-                for c in tr:
-                    if c in cls:
-                        focus[c].append(x)
-        for c, es in sorted(focus.items(), key=lambda kv: self.norm(cls[kv[0]]["name_es"])):
-            lists.append((f"lista-foco-{c}", f'{self.t.term("Focus Spells", "Conjuros de foco")}: {cls[c]["name_es"]}', f'{cls[c]["doc"]["name"]} Focus Spells', es))
-        lists.append(("lista-todos", "Todos los conjuros", "All Spells", spells))
-        for sl, title, en, es in lists:
-            self.write(f"conjuros/{sl}.html", self.page(title, f"<p>{len(es)} entradas.</p>" + self.list_block(es, groups=True), 1, f"({en})"))
+            byname[keyn(x["doc"]["name"])].append(x)
+        elem = [x for n in wanted for x in byname.get(n, [])]
+        missing = [n for n in wanted if n not in byname]
+        if missing:
+            print(f"Lista elemental: {len(missing)} nombres sin conjuro en los datos: {missing}")
+        trad.insert(2, (ELEMENTAL_SLUG, self.t.term("Elemental"), "Elemental Spells", elem))
+        focus = [x for x in spells if "focus" in self.tr_slugs(x)]
+        rit = [x for x in spells if x["doc"].get("_path", "").startswith("ritual")]
+        other = [("lista-foco", self.t.term("Focus Spells", "Conjuros de foco"), "Focus Spells", focus),
+                 ("lista-rituales", self.t.term("Rituals", "Rituales"), "Rituals", rit),
+                 ("lista-todos", "Todos los conjuros", "All Spells", spells)]
+        cls = {e["doc"]["system"].get("slug") or slugify(e["doc"]["name"]): e for e in self.entries if e["section"] == "clases"}
+        for sl, title, en, es in trad + other:
+            if sl == "lista-foco":  # los conjuros de foco se pueden filtrar por clase
+                for x in es:
+                    c = next((cls[t] for t in self.tr_slugs(x) if t in cls), None)
+                    x["_g"] = f'{c["name_es"]} ({c["doc"]["name"]})' if c else ""
+            intro = f"<p>{len(es)} entradas.</p>"
+            if sl == ELEMENTAL_SLUG:
+                src = self.t.dict_value("source", "Pathfinder Secrets of Magic") or "Pathfinder Secrets of Magic"
+                intro += (f'<p class="note-box">Fuente: <i class="srcv">{esc(src)}</i>, pág. 203. La usa el arquetipo '
+                          f'<a href="{{ROOT}}arquetipos/elementalist-class-archetype.html">{esc(self.t.term("Elementalist", "Elementalista"))}</a>. '
+                          'Incluye los conjuros de los libros de tapa dura hasta esa publicación; puedes hablar con tu DJ para añadir conjuros de otras fuentes. '
+                          'Como regla general, los conjuros con los rasgos aire, tierra, fuego o agua pertenecen a la lista.</p>')
+            self.write(f"conjuros/{sl}.html", self.page(title, intro + self.list_block(es, groups=True), 1, f"({en})"))
+            for x in es:
+                x.pop("_g", None)
         def btns(items):
             return '<ul class="home">' + "".join(f'<li><a href="{sl}.html">{esc(t)}</a><small><span lang="en">{esc(en)}</span> · {len(es)} entradas</small></li>'
                                                for sl, t, en, es in items) + "</ul>"
-        trad = [l for l in lists if l[0] in TRAD_SLUG.values()]
-        foc = [l for l in lists if l[0].startswith("lista-foco-")]
-        other = [l for l in lists if l[0] in ("lista-rituales", "lista-todos")]
-        body = (self.bar("Listas de conjuros por tradición <small lang=\"en\">(Spell Lists)</small>", "secbar") + btns(trad)
-                + self.bar(f'{esc(self.t.term("Focus Spells", "Conjuros de foco"))} <small lang="en">(Focus Spells)</small>', "secbar") + btns(foc)
-                + self.bar("Otros <small lang=\"en\">(Other)</small>", "secbar") + btns(other))
+        body = (self.bar("Listas de conjuros <small lang=\"en\">(Spell Lists)</small>", "secbar") + btns(trad)
+                + self.bar("Otras listas <small lang=\"en\">(Other Lists)</small>", "secbar") + btns(other))
         self.write("conjuros/index.html", self.page(self.sec_titles.get("conjuros", "Conjuros"), body, 1, f'({self.section_en("conjuros")})'))
 
     def search_index(self, entries):
