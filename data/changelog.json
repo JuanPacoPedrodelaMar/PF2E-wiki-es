@@ -1,0 +1,112 @@
+[
+ {
+  "version": "12",
+  "date": "2026-12-12",
+  "changes": [
+   "Revisadas las 79 páginas de ascendencias y clases que tienen guía: la introducción de la guía ya no repite la descripción, ni siquiera cuando ambas están redactadas de forma distinta (Fetchling, Strix, Elfo, Leshy, Gnomo, Mediano, Orco, Hobgoblin y otras)."
+  ]
+ },
+ {
+  "version": "11",
+  "date": "2026-12-12",
+  "changes": [
+   "Nueva sección «Compañeros» con las 104 opciones de compañero (animales, elementales, no muertos y otras criaturas), con su ficha completa y su maniobra avanzada.",
+   "Notas en las ascendencias cuyo nombre cambió respecto a la primera edición: Athamaru, Azarketi, Kholo, Tripkee y Goblin.",
+   "Nombres unificados: Jotunborn, Carnidisforme, Animal consciente, Duende y Dromaar. Las herencias de Jotunborn pasan a llamarse Jotunborn Guardián, Guerrero, Sabio, Saltaplanos y Tejedor. Cada ascendencia afectada lleva una nota que explica el cambio.",
+   "Nota en la herencia versátil Naari (antes Ifrit).",
+   "Arreglado el texto duplicado en las páginas de ascendencias y clases (la guía repetía la descripción con otra traducción).",
+   "Arreglado el primer punto de las listas «Podrías…» y «Los demás probablemente…» en las guías de ascendencia.",
+   "Eliminado un enlace sobrante a la propia página que aparecía al final de algunas ascendencias.",
+   "Barra lateral más ancha en ordenador para que los nombres largos no se partan.",
+   "Nuevo registro de cambios en la página principal."
+  ]
+ },
+ {
+  "version": "10",
+  "date": "2026-12-11",
+  "changes": [
+   "Nueva lista de conjuros Elemental (Secrets of Magic), enlazada desde el arquetipo Elementalista."
+  ]
+ },
+ {
+  "version": "9",
+  "date": "2026-12-11",
+  "changes": [
+   "Listas de conjuros separadas por tradición (arcana, divina, ocultista, primigenia), conjuros de foco, rituales y todos los conjuros.",
+   "Las clases enlazan con la lista de conjuros de su tradición.",
+   "En las clases, la guía va después de la progresión y antes de las dotes.",
+   "Flujo de publicación actualizado a versiones de GitHub Actions compatibles con Node 24."
+  ]
+ },
+ {
+  "version": "8",
+  "date": "2026-12-11",
+  "changes": [
+   "Etiquetas (rareza y rasgos) en los arquetipos, tomadas de su dote de dedicación, con sus dotes de arquetipo.",
+   "Nueva etiqueta «Legado» para el contenido anterior al Remaster.",
+   "Filtro entre monstruos y PNJ en el bestiario.",
+   "Selector de rasgos con el mismo aspecto que las etiquetas de las páginas.",
+   "Ascendencias: guía antes de las dotes y herencias, herencias con su nombre en inglés, sin herencias duplicadas.",
+   "Tema claro más luminoso y compatible con el modo oscuro forzado de los navegadores móviles.",
+   "Corregida la ordenación del equipo, el índice de Reglas y los conjuros de dominio sin traducir.",
+   "Eliminadas las columnas de rasgos vacías y la sección de recompensas de Pathfinder Society."
+  ]
+ },
+ {
+  "version": "7",
+  "date": "2026-12-10",
+  "changes": [
+   "Botones de la portada de nuevo limpios: nombre en español y, debajo, el nombre en inglés y el número de entradas."
+  ]
+ },
+ {
+  "version": "6",
+  "date": "2026-12-10",
+  "changes": [
+   "Nombre original en inglés entre paréntesis en cada categoría.",
+   "Guiones en las celdas sin nivel o sin rasgos.",
+   "Compañeros y familiares unificados en una sola sección.",
+   "Menús y listas en orden alfabético."
+  ]
+ },
+ {
+  "version": "5",
+  "date": "2026-12-10",
+  "changes": [
+   "El glosario y todos los términos de reglas salen únicamente del proyecto de traducción de la comunidad, con todas sus variantes.",
+   "Nombres de las secciones tomados de los compendios de la comunidad."
+  ]
+ },
+ {
+  "version": "4",
+  "date": "2026-12-10",
+  "changes": [
+   "Incluido todo el contenido, también el de Pathfinder Society; solo se omiten las notas de legalidad del juego organizado."
+  ]
+ },
+ {
+  "version": "3",
+  "date": "2026-12-10",
+  "changes": [
+   "Nuevo diseño al estilo de Archives of Nethys: barras de título, pestañas, dotes que conducen a otras dotes y rasgos al final de cada página.",
+   "Buscador general en español e inglés con filtros, y buscadores en cada lista.",
+   "Modo oscuro (por defecto) y claro, que se recuerda en cada dispositivo.",
+   "Lo que no está traducido va al final bajo «Por traducir».",
+   "Ascendencias, clases y herencias versátiles agrupadas por rareza."
+  ]
+ },
+ {
+  "version": "2",
+  "date": "2026-12-09",
+  "changes": [
+   "Texto en español procedente del proyecto comunitario pf2e-esp-translation, descargado automáticamente en cada compilación."
+  ]
+ },
+ {
+  "version": "1",
+  "date": "2026-12-09",
+  "changes": [
+   "Primera versión: wiki estático generado desde los datos de Pathfinder 2e de Foundry VTT, con clases, ascendencias, dotes, conjuros, equipo, acciones, condiciones, bestiario y reglas."
+  ]
+ }
+]

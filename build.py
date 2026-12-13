@@ -4,7 +4,7 @@
 Uso:  python3 build.py --src ruta/al/pf2e --out docs
 Sin dependencias externas (Python 3.9+).
 """
-import argparse, glob, hashlib, html, io, json, os, re, shutil, tarfile, unicodedata, urllib.request, zipfile
+import argparse, difflib, glob, hashlib, html, io, json, os, re, shutil, tarfile, unicodedata, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 
@@ -43,8 +43,34 @@ SECTION_EN = {"clases": "Classes", "rasgos-de-clase": "Class Features", "ascende
               "deidades": "Deities", "peligros": "Hazards",
               "reglas": "Rules", "dominios": "Domains", "arquetipos": "Archetypes", "mazo-de-heroe": "Hero Point Deck"}
 # Ascendencias renombradas en el Remaster: nombre actual -> nombre anterior (para la nota y para corregir nombres antiguos)
-RENAMED_ANCESTRIES = {"Athamaru": "Locathah", "Kholo": "Gnoll", "Azarketi": "Gillmen", "Tripkee": "Grippli"}
-NAME_FIXES = [(re.compile(r"\bLocathah\b"), "Athamaru"), (re.compile(r"\blocathah\b"), "athamaru")]
+# Ascendencias renombradas en el Remaster: nombre actual (inglés) -> nombre en la primera edición de Pathfinder
+RENAMED_ANCESTRIES = {"Athamaru": "Locathah", "Kholo": "Gnoll", "Azarketi": "Gillmen", "Tripkee": "Grippli", "Goblin": "Trasgo"}
+# Términos que este wiki unifica: ascendencia (inglés) -> (término usado aquí, término anterior que usan algunos libros)
+TERM_NOTES = {"Fleshwarp": ("carnidisforme", "modelado"), "Jotunborn": ("Jotunborn", "nacido de los gigantes"),
+              "Awakened Animal": ("animal consciente", "animal despertado"), "Sprite": ("duende", "hada")}
+HERITAGE_RENAMES = {"Tejedor de Jotunborn": "Jotunborn Tejedor", "Sabio Nacido de los gigantes": "Jotunborn Sabio",
+                    "Nacido de los gigantes saltaplanos": "Jotunborn Saltaplanos", "Guerrero de Jotunborn": "Jotunborn Guerrero",
+                    "Guardián de Jotunborn": "Jotunborn Guardián"}
+NAME_OVERRIDES = {"Sprite": "Duende", "Fleshwarp": "Carnidisforme", "Awakened Animal": "Animal consciente"}   # ascendencias (nombre en inglés)
+TRAIT_OVERRIDES = {"fleshwarp": "Carnidisforme", "jotunborn": "Jotunborn", "awakened-animal": "Animal consciente", "sprite": "Duende"}
+TEXT_FIXES = [(re.compile(r"\b([Nn])acid([oa])s de los gigantes\b"), lambda m: "Jotunborn"),
+              (re.compile(r"\b[Nn]acid[oa] de los gigantes\b"), lambda m: "Jotunborn"),
+              (re.compile(r"\b([Aa])nimal(es)? despertad([oa])s?\b"), lambda m: m.group(1) + ("nimales conscientes" if m.group(2) else "nimal consciente")),
+              (re.compile(r"\b([Cc])arnedisforme(s?)\b"), lambda m: m.group(1) + "arnidisforme" + m.group(2)),
+              (re.compile(r"\b([Ll]os|[Uu]nos|[Ee]stos|[Ll]as|[Uu]nas) ([Cc]arnidisforme)\b"), lambda m: m.group(1) + " " + m.group(2) + "s"),
+              (re.compile(r"\bLocathah\b"), lambda m: "Athamaru"), (re.compile(r"\blocathah\b"), lambda m: "athamaru"),
+              (re.compile(r"\bDromaars\b"), lambda m: "Dromaar")]
+FLESHWARP_FIX = re.compile(r"\b([Mm])odelad([oa])(s?)\b")
+
+def fix_text(t, fleshwarp=False):
+    for old, new in HERITAGE_RENAMES.items():
+        t = t.replace(old, new)
+    for rx, rep in TEXT_FIXES:
+        t = rx.sub(rep, t)
+    if fleshwarp:
+        t = FLESHWARP_FIX.sub(lambda m: ("C" if m.group(1) == "M" else "c") + "arnidisforme" + m.group(3), t)
+    return t
+
 # Nombres elegidos para este wiki (tienen prioridad sobre la traducción de la comunidad)
 WIKI_TERMS = {"Background": "Trasfondo", "Backgrounds": "Trasfondos", "Rules": "Reglas"}
 CLASS_TRADITIONS = {"wizard": ["arcane"], "magus": ["arcane"], "cleric": ["divine"], "oracle": ["divine"], "animist": ["divine"],
@@ -56,11 +82,10 @@ ELEMENTAL_SLUG = "lista-elemental"
 CORE_BESTIARIES = {"pathfinder-monster-core", "pathfinder-monster-core-2", "pathfinder-bestiary", "pathfinder-bestiary-2", "pathfinder-bestiary-3"}
 NPC_PACKS = {"npc-gallery", "pathfinder-npc-core"}
 
-def fix_names(t):
-    for rx, rep in NAME_FIXES:
-        t = rx.sub(rep, t)
-    return t
+def fix_names(t, fleshwarp=False):
+    return fix_text(t, fleshwarp)
 
+ACTIONS_GLYPH = {"one-action": "◆", "two-actions": "◆◆", "three-actions": "◆◆◆", "reaction": "↺", "free-action": "◇"}
 GROUP_LABEL = {"feat": "category", "equipment": "type", "npc": "pack"}
 
 # ---------------------------------------------------------------- utilidades
@@ -137,6 +162,117 @@ def split_tags(html_text):
 def strip_pfs(text):
     out = PFS_NOTE.sub("", text or "")
     return TRAIL_HR.sub("", out.rstrip()) if out != text else out
+
+# ---------------------------------------------------------------- compañeros animales (data/companions.txt)
+
+RARITIES = {"Uncommon": "uncommon", "Rare": "rare", "Unique": "unique"}
+ACTIONS = {"[one-action]": "1", "[two-actions]": "2", "[three-actions]": "3", "[reaction]": "reaction", "[free-action]": "free"}
+FIELDS = ("Access", "Size", "Melee", "Ranged", "Hit Points", "Skill", "Senses", "Speed", "Special", "Support Benefit", "Advanced Maneuver")
+PFS_RX = re.compile(r"^PFS (Standard|Limited|Restricted)\s*$")
+
+
+def parse_companions(path):
+    lines = [l.rstrip() for l in open(path, encoding="utf-8").read().replace("\r", "").split("\n")]
+    # introducción: hasta la primera marca PFS
+    first = next(i for i, l in enumerate(lines) if PFS_RX.match(l))
+    intro = " ".join(l for l in lines[:first] if l.strip() and not l.startswith(("Click here", "Source", "Companions")))
+    blocks, cur = [], None
+    for l in lines[first:]:
+        if PFS_RX.match(l):
+            cur = []
+            blocks.append(cur)
+        else:
+            cur.append(l)
+    return intro, [parse_block(b) for b in blocks]
+
+
+def parse_block(b):
+    b = [l for l in b]
+    c = {"name": b[0].strip(), "level": None, "legacy": False, "spoiler": False, "rarity": "common", "traits": [], "source": None,
+         "description": [], "access": None, "size": None, "melee": [], "ranged": [], "abilities": None, "hp": None, "skill": None,
+         "senses": None, "speed": None, "special": [], "support": None, "maneuver": None}
+    i = 1
+    # líneas previas: nivel, aviso de spoilers, contenido heredado y rasgos
+    while i < len(b) and not b[i].startswith("Source "):
+        l = b[i].strip()
+        if re.fullmatch(r"Level \d+", l):
+            c["level"] = int(l.split()[1])
+        elif l == "Legacy Content":
+            c["legacy"] = True
+        elif l.startswith("This Animal Companion may contain spoilers"):
+            c["spoiler"] = True
+        elif l:
+            words = l.split()
+            for w in words:
+                if w in RARITIES:
+                    c["rarity"] = RARITIES[w]
+                else:
+                    c["traits"].append(w.lower())
+        i += 1
+    c["source"] = b[i][len("Source "):].strip(); i += 1
+    # descripción (hasta el primer campo de estadísticas; se omiten las notas PFS)
+    state = "desc"
+    cur = c["description"]
+    while i < len(b):
+        l = b[i]
+        key = next((f for f in FIELDS if l.startswith(f + " ") or l == f), None)
+        if l.startswith("PFS Note"):
+            i += 1
+            continue
+        if re.match(r"^(Str|Dex) [+-]", l):
+            c["abilities"] = {a.split()[0].lower(): int(a.split()[1].replace("−", "-")) for a in l.split(", ")}
+            state = "stats"; i += 1; continue
+        if key and (state in ("desc", "stats", "special") or key == "Advanced Maneuver"):
+            val = l[len(key):].strip()
+            if key == "Access": c["access"] = val; state = "stats"
+            elif key == "Size": c["size"] = None if val.startswith("(none") else val; state = "stats"
+            elif key == "Melee": c["melee"].append(val); state = "stats"
+            elif key == "Ranged": c["ranged"].append(val); state = "stats"
+            elif key == "Hit Points": c["hp"] = val; state = "stats"
+            elif key == "Skill": c["skill"] = val; state = "stats"
+            elif key == "Senses": c["senses"] = val; state = "stats"
+            elif key == "Speed": c["speed"] = val; state = "stats"
+            elif key == "Special": c["special"] = [val]; state = "special"
+            elif key == "Support Benefit": c["support"] = [val]; state = "support"
+            elif key == "Advanced Maneuver":
+                c["maneuver"] = parse_maneuver(b[i + 1:]); break
+            i += 1; continue
+        if state == "desc":
+            if l.strip():
+                cur.append(l.strip())
+        elif state == "special":
+            if l.strip(): c["special"].append(l.strip())
+        elif state == "support":
+            if l.strip(): c["support"].append(l.strip())
+        i += 1
+    return c
+
+
+def parse_maneuver(rest):
+    rest = [l for l in rest]
+    m = {"name": rest[0].strip(), "actions": None, "traits": [], "source": None, "frequency": None, "requirements": None, "trigger": None, "text": []}
+    i = 1
+    # (la siguiente línea repite el nombre; a veces con una errata): acciones, rasgos y fuente
+    while i < len(rest) and not rest[i].startswith("Source "):
+        l = rest[i].strip()
+        if l in ACTIONS:
+            m["actions"] = ACTIONS[l]
+        elif l:
+            m["traits"] += [w.lower() for w in l.split()]
+        i += 1
+    if i < len(rest):
+        m["source"] = rest[i][len("Source "):].strip(); i += 1
+    for l in rest[i:]:
+        s = l.strip()
+        if not s or s.startswith("PFS Note"):
+            continue
+        for k, f in (("Frequency", "frequency"), ("Requirements", "requirements"), ("Trigger", "trigger")):
+            if s.startswith(k + " ") and m[f] is None and not m["text"]:
+                m[f] = s[len(k) + 1:]; break
+        else:
+            m["text"].append(s)
+    return m
+
 
 EN_W = set("the and of you your to is with that for are an on as or by this from can be it its which when".split())
 ES_W = set("el la los las de del que y en tu tus un una por con para es se al lo su sus como si o".split())
@@ -372,14 +508,25 @@ class Wiki:
             b["description"] = b["publicNotes"]
         return b
 
+    def in_fleshwarp(self, e):
+        d = e["doc"]
+        return d.get("name") == "Fleshwarp" or "fleshwarp" in ((d.get("system") or {}).get("traits") or {}).get("value", []) \
+            or ((d.get("system") or {}).get("ancestry") or {}).get("slug") == "fleshwarp"
+
     def tr_name(self, e):
+        if e["section"] == "ascendencias" and e["doc"]["name"] in NAME_OVERRIDES:
+            return NAME_OVERRIDES[e["doc"]["name"]]
+        fw = self.in_fleshwarp(e)
+        if e["doc"].get("type") == "companion":
+            n = (e["doc"]["system"].get("_name_es") or "").strip()
+            return fix_names(n[:1].upper() + n[1:]) if n else e["doc"]["name"]
         c = self.t.entry(e["pack"], e["doc"]["_id"])
         if c and c.get("name"):
             return c["name"]
         b = (self.bab(e).get("name") or "").strip()
         if b and not b.startswith("<"):
-            return fix_names(b[:1].upper() + b[1:])
-        return fix_names(self.t.term(e["doc"]["name"].strip()))
+            return fix_names(b[:1].upper() + b[1:], fw)
+        return fix_names(self.t.term(e["doc"]["name"].strip()), fw)
 
     def tr_desc(self, e, raw):
         c = self.t.entry(e["pack"], e["doc"]["_id"])
@@ -438,6 +585,8 @@ class Wiki:
         en = self.d.trait_label.get(key, slug.replace("-", " ").title())
         if slug == "legacy":
             return self.t.term("Legacy", "Legado")
+        if slug in TRAIT_OVERRIDES:
+            return TRAIT_OVERRIDES[slug]
         out = fix_names(t.get("name") or self.t.trait_es.get(key) or self.t.term(en))
         return out[:1].upper() + out[1:]
 
@@ -456,6 +605,7 @@ class Wiki:
                     sec = "herencias-versatiles" if folder == "heritages" and not (doc.get("system") or {}).get("ancestry") else slug
                     self.add(sec, doc, pack, folder)
         sec_titles["herencias-versatiles"] = self.t.term("Versatile Heritages", "Herencias versátiles")
+        self.load_companions(sec_titles)
         jdir = self.d.pack_dir("journals")
         for jf in sorted(glob.glob(os.path.join(jdir, "*.json"))):
             base = os.path.basename(jf)[:-5]
@@ -484,7 +634,7 @@ class Wiki:
 
     def section_en(self, slug):
         """Nombre original en inglés de cada categoría."""
-        fixed = {"bestiario": "Bestiaries", "herencias-versatiles": "Versatile Heritages", "companeros": "Companion and Familiar Feats",
+        fixed = {"bestiario": "Bestiaries", "herencias-versatiles": "Versatile Heritages", "companeros": "Companions", "companeros-dotes": "Companion and Familiar Feats",
                  "rasgos": "Traits", "glosario": "Glossary", "buscar": "Search", "peligros": "Hazards"}
         if slug in fixed:
             return fixed[slug]
@@ -492,6 +642,30 @@ class Wiki:
             if sl == slug and isinstance(folders, list) and folders:
                 return self.d.pack_label_en.get(self.d.pack_name.get(folders[0], folders[0])) or SECTION_EN.get(slug, "")
         return SECTION_EN.get(slug, "")
+
+    def load_companions(self, sec_titles):
+        path = os.path.join(HERE, "data", "companions.txt")
+        if not os.path.exists(path):
+            return
+        sec_titles["companeros"] = "Compañeros"
+        self.companion_intro, comps = parse_companions(path)
+        AC = self.t.babele.get("pf2e-animal-companions.AC-Ancestries-and-Class", {})
+        for c in comps:
+            m = AC.get(c["name"]) or {}
+            body = m.get("description") or ""
+            es_ok = bool(body) and is_spanish(body)
+            pubtitle = re.sub(r"\s+pg\.\s*\d+.*$", "", c["source"])
+            page = re.search(r"pg\.\s*(\d+)", c["source"])
+            doc = {"_id": slugify(c["name"]), "name": c["name"], "type": "companion",
+                   "system": {"traits": {"rarity": c["rarity"], "value": [t for t in c["traits"]]}, "description": {"value": ""},
+                              "publication": {"title": pubtitle, "remaster": not c["legacy"]}, "_c": c, "_page": page.group(1) if page else None,
+                              "_body": body if es_ok else "", "_name_es": (m.get("name") or "").strip() if es_ok or m.get("name") else ""},
+                   "_ok": es_ok}
+            if c["level"] is not None:
+                doc["system"]["level"] = {"value": c["level"]}
+            first = re.match(r"<p>(.*?)</p>", body, re.S) if es_ok else None
+            doc["system"]["description"]["value"] = f"<p>{first.group(1)}</p>" if first else "".join(f"<p>{esc(x)}</p>" for x in c["description"])
+            self.add("companeros", doc, "companions", "companions")
 
     def section_title(self, slug, folders, fallback):
         if slug in ("trasfondos", "reglas"):
@@ -541,7 +715,8 @@ class Wiki:
     def enrich(self, text, depth=0):
         if not text:
             return ""
-        text = strip_pfs(text)
+        text = self.fix_ellipsis_lists(fix_text(strip_pfs(text), getattr(self, "_fw", False)))
+        text = re.sub(r'<span class="pf2-icon">([123rf])</span>', lambda m: {"1": "◆", "2": "◆◆", "3": "◆◆◆", "r": "↺", "f": "◇"}[m.group(1)], text)
         text = re.sub(r"\[\[/(r|gmr|br|pr)\s+([^\]]*?)\]\](?:\{([^}]*)\})?",
                       lambda m: f'<span class="roll">{esc(m.group(3) or re.sub(r"#.*", "", m.group(2)).strip())}</span>', text)
         text = re.sub(r"\[\[/act\s+([a-z0-9-]+)[^\]]*\]\](?:\{([^}]*)\})?", self._act, text)
@@ -1140,7 +1315,7 @@ class Wiki:
     KIND = {"feat": "Feat", "spell": "Spell", "npc": "Creature", "hazard": "Hazard", "heritage": "Heritage", "ancestry": "Ancestry",
             "class": "Class", "background": "Background", "deity": "Deity", "condition": "Condition", "action": "Action", "weapon": "Item",
             "armor": "Item", "shield": "Item", "equipment": "Item", "consumable": "Item", "treasure": "Item", "backpack": "Item",
-            "ammo": "Item", "kit": "Item"}
+            "ammo": "Item", "kit": "Item", "companion": "Companion"}
 
     def kind_label(self, e):
         doc, s = e["doc"], e["doc"].get("system", {})
@@ -1194,9 +1369,145 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
             return (s.get("details") or {}).get("description", "")
         return (s.get("description") or {}).get("value", "")
 
+    SIZE_TERMS = {"Tiny": "Tiny", "Small": "Small", "Medium": "Medium", "Large": "Large", "Huge": "Huge", "Gargantuan": "Gargantuan"}
+
+    def tx(self, text):
+        """Traduce términos sueltos de reglas dentro de una línea de estadísticas en inglés (solo se usa como respaldo)."""
+        out = text
+        for en in sorted(set(re.findall(r"[A-Za-z][A-Za-z-]+(?: [a-z]+)?", text)), key=len, reverse=True):
+            es = self.t.variants.get(en.lower()) and self.t.term(en.lower())
+            if es and len(en) > 3 and en.lower() in ("fly", "climb", "swim", "burrow", "darkvision", "low-light vision", "scent", "imprecise", "precise", "echolocation",
+                                                     "piercing", "slashing", "bludgeoning", "feet", "finesse", "agile", "reach", "persistent", "poison", "bleed", "fire",
+                                                     "mental", "electricity", "stealth", "survival", "intimidation", "athletics", "acrobatics", "thievery", "performance",
+                                                     "diplomacy", "small", "medium", "large", "huge", "tiny", "mount", "nonlethal", "magical", "mindless"):
+                out = re.sub(rf"\b{re.escape(en)}\b", es, out)
+        return out.replace(" or ", " o ")
+
+    def dedupe_guide(self, e, guide_es, guide_en, desc, desc_ok):
+        """La guía repite al principio el texto de la descripción (con otra traducción): se conserva solo uno."""
+        plain = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>|@\w+\[[^\]]*\](\{[^}]*\})?", " ", h or "")).strip().lower()
+        item_en = plain(e["doc"]["system"].get("description", {}).get("value", ""))
+        lead = re.match(r"((?:\s*<p>.*?</p>)+)", guide_en or "", re.S)
+        paras = re.findall(r"<p>.*?</p>", lead.group(1), re.S) if lead else []
+        n = 0
+        for para in paras:
+            t = plain(para)
+            if t and (t in item_en or len(os.path.commonprefix([t, item_en])) >= 45
+                      or difflib.SequenceMatcher(None, t[:220], item_en[:240]).ratio() > 0.7
+                      or any(difflib.SequenceMatcher(None, t[:160], q[:160]).ratio() > 0.7 for q in re.split(r"(?<=[.!?]) ", item_en) if len(q) > 60)):
+                n += 1
+            else:
+                break
+        if desc_ok or not is_spanish(guide_es):
+            for _ in range(n):
+                guide_es = re.sub(r"^\s*(?:<hr\s*/?>\s*)?<p[^>]*>.*?</p>", "", guide_es, count=1, flags=re.S)
+            # además, los párrafos de la introducción de la guía que ya aparecen en la descripción mostrada (en español)
+            shown = plain(desc)
+            k = guide_es.find("<h2")
+            lead, rest = (guide_es[:k], guide_es[k:]) if k >= 0 else (guide_es, "")
+            shown_sents = [q.lower()[:150] for q in re.split(r"(?<=[.!?»]) ", shown) if len(q) > 50]
+            def keep(m):
+                t = plain(m.group(1))
+                if len(t) > 40 and t[:50] in shown:
+                    return ""
+                # frases de la guía que ya están (con otra redacción) en la descripción mostrada
+                kept = [q for q in re.split(r"(?<=[.!?»]) ", m.group(1))
+                        if not (len(plain(q)) > 50 and any(difflib.SequenceMatcher(None, plain(q).lower()[:150], r).ratio() > 0.72 for r in shown_sents))]
+                return m.group(0) if len(kept) == len(re.split(r"(?<=[.!?»]) ", m.group(1))) else (f"<p>{' '.join(kept)}</p>" if kept else "")
+            guide_es = re.sub(r"<p[^>]*>(.*?)</p>", keep, lead, flags=re.S) + rest
+        return guide_es, False
+
+    @staticmethod
+    def fix_ellipsis_lists(h):
+        """«Podrías…» / «Los demás probablemente…»: el primer punto de la lista llegó como párrafo suelto."""
+        return re.sub(r"(<h2[^>]*>[^<]*(?:…|\.\.\.)\s*</h2>)\s*<p>(.*?)</p>\s*<ul>", r"\1<ul><li>\2</li>", h, flags=re.S)
+
+    def comp_fallback(self, c):
+        """Ficha del compañero a partir de los datos en inglés (cuando la comunidad aún no la ha traducido)."""
+        T = self.t.term
+        p = [f"<p>{esc(x)}</p>" for x in c["description"]]
+        if c["access"]:
+            p.append(f'<p><b>{T("Access", "Acceso")}</b> {esc(c["access"])}</p>')
+        if c["size"]:
+            p.append(f'<p><b>{T("Size")}</b> {esc(self.tx(c["size"]))}</p>')
+        for m in c["melee"]:
+            a = ACTIONS_GLYPH.get(re.match(r"\[(.*?)\]", m).group(1), "◆") if m.startswith("[") else "◆"
+            p.append(f'<p><b>{T("Melee")}</b> {a} {esc(self.tx(re.sub(r"^\[.*?\]\s*", "", m)).replace("Damage", T("Damage")))}</p>')
+        ab = c["abilities"]
+        p.append("<p>" + ", ".join(f'<b>{T(k.title())}</b> {"+" if v >= 0 else "–"}{abs(v)}' for k, v in ab.items()) + "</p>")
+        p.append(f'<p><b>{T("Hit Points")}</b> {esc(c["hp"])}</p>')
+        if c["skill"]:
+            p.append(f'<p><b>{T("Skill")}</b> {esc(self.tx(c["skill"]))}</p>')
+        p.append(f'<p><b>{T("Senses")}</b> {esc(self.tx(c["senses"]))}</p>')
+        p.append(f'<p><b>{T("Speed")}</b> {esc(self.tx(c["speed"]))}</p>')
+        for i, sp in enumerate(c["special"]):
+            p.append(f'<p>{"<b>" + T("Special") + "</b> " if i == 0 else ""}{esc(sp)}</p>')
+        p.append(f'<p><b>{T("Support Benefit", "Support Benefit")}</b> {esc(" ".join(c["support"]))}</p>')
+        return "".join(p)
+
+    def maneuver_html(self, c, lvl_note=""):
+        mv = c["maneuver"]
+        MV = self.t.babele.get("pf2e-animal-companions.AC-Advanced-Maneuvers", {}).get(mv["name"]) or {}
+        es_ok = bool(MV.get("description")) and is_spanish(MV["description"])
+        name = (MV.get("name") or mv["name"]).strip() if es_ok else mv["name"]
+        name = name[:1].upper() + name[1:]
+        glyph = {"1": "◆", "2": "◆◆", "3": "◆◆◆", "reaction": "↺", "free": "◇"}.get(mv["actions"], "")
+        pills = "".join(f'<a class="trait sm" href="{{ROOT}}rasgos/index.html#{esc(t)}">{esc(self.trait(t))}</a>' for t in mv["traits"])
+        pub = re.sub(r"\s+pg\.\s*\d+.*$", "", mv["source"] or "")
+        pg = re.search(r"pg\.\s*(\d+)", mv["source"] or "")
+        src = f'<p class="src"><b>{self.L("Fuente")}</b> <i class="srcv">{esc(self.t.dict_value("source", pub) or pub)}{(" pág. " + pg.group(1)) if pg else ""}</i></p>' if pub else ""
+        if es_ok:
+            text = MV["description"]
+        else:
+            T = self.t.term
+            parts = []
+            for k, f in (("Frequency", "frequency"), ("Requirements", "requirements"), ("Trigger", "trigger")):
+                if mv[f]:
+                    parts.append(f"<p><b>{T(k)}</b> {esc(mv[f])}</p>")
+            for line in mv["text"]:
+                m = re.match(r"^(Critical Success|Critical Failure|Success|Failure) (.*)$", line)
+                parts.append(f'<p><b>{T(m.group(1))}</b> {esc(m.group(2))}</p>' if m else f"<p>{esc(line)}</p>")
+            text = "".join(parts)
+        lang = "" if es_ok else ' lang="en"'
+        flag = "" if es_ok else '<p class="pending">Texto original en inglés, pendiente de traducción.</p>'
+        return (self.bar(f'{esc(self.t.term("Advanced Maneuver", "Maniobra avanzada"))} <small lang="en">(Advanced Maneuver)</small>', "secbar")
+                + f'<section class="embed"><h4>{esc(name)} <span class="glyph">{glyph}</span></h4>'
+                + (f'<div class="traits">{pills}</div>' if pills else "") + src + flag + f'<div class="desc"{lang}>{self.enrich(text)}</div></section>')
+
+    def render_companion(self, e):
+        doc, s = e["doc"], e["doc"]["system"]
+        c, es_ok = s["_c"], doc["_ok"]
+        pub = s["publication"]["title"]
+        src = f'<i class="srcv">{esc(self.t.dict_value("source", pub) or pub)}{(" pág. " + s["_page"]) if s.get("_page") else ""}</i>'
+        rows = [(self.L("Fuente"), src)]
+        if c["level"] is not None:
+            rows.append((self.L("Nivel"), str(c["level"])))
+        meta = '<dl class="meta">' + "".join(f"<dt>{esc(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
+        if es_ok:
+            html_ = re.sub(r"<p>\s*<strong>Maniobra avanzada\s*</strong>.*?</p>", "", s["_body"], flags=re.S)
+            body_html = f'<div class="desc">{self.enrich(html_)}</div>'
+            flag = ""
+        else:
+            self.untranslated += 1
+            body_html = f'<div class="desc" lang="en">{self.enrich(self.comp_fallback(c))}</div>'
+            flag = '<p class="pending">Texto original en inglés, pendiente de traducción.</p>'
+        spoiler = '<p class="note-box">Este compañero puede contener spoilers de una Senda de Aventuras.</p>' if c["spoiler"] else ""
+        body = self.traits_html(s) + meta + '<hr class="rule">' + spoiler + flag + body_html + self.maneuver_html(c)
+        body += self.traits_footer(s)
+        return self.page(e["name_es"], body, 1, doc["name"], self.kind_label(e))
+
     def render_entry(self, e):
+        self._fw = self.in_fleshwarp(e)
+        try:
+            return self._render_entry(e)
+        finally:
+            self._fw = False
+
+    def _render_entry(self, e):
         doc, s = e["doc"], e["doc"].get("system", {})
         typ = doc.get("type")
+        if typ == "companion":
+            return self.render_companion(e)
         desc, ok = self.tr_desc(e, self.raw_desc(e))
         if not ok:
             self.untranslated += 1
@@ -1212,8 +1523,15 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         note = ""
         if typ == "ancestry" and doc["name"] in RENAMED_ANCESTRIES:
             old = RENAMED_ANCESTRIES[doc["name"]]
-            note = (f'<p class="note-box"><b>Nota:</b> «{esc(e["name_es"])}» es el nombre actual de la ascendencia antes llamada '
-                    f'«{esc(old)}». Ambos nombres se refieren a la misma ascendencia.</p>')
+            note += (f'<p class="note-box"><b>Nota:</b> «{esc(e["name_es"])}» es el nombre actual de la raza llamada «{esc(old)}» '
+                     f'en la primera edición de Pathfinder. Ambos nombres se refieren a la misma especie.</p>')
+        if typ == "ancestry" and doc["name"] in TERM_NOTES:
+            new, old = TERM_NOTES[doc["name"]]
+            note += (f'<p class="note-box"><b>Nota:</b> El término {esc(new)} se utiliza para referirse al ancestro que en algunos libros '
+                     f'se traduce como {esc(old)}.</p>')
+        if e["section"] == "herencias-versatiles" and doc["name"] == "Naari":
+            note += ('<p class="note-box"><b>Nota:</b> «Naari» es el nombre actual de la herencia versátil previamente llamada «Ifrit». '
+                     'Ambos nombres se refieren a la misma herencia.</p>')
         dsc = flag + note + f'<div class="desc"{en_attr}>{self.enrich(desc)}</div>'
         if typ in ("npc", "hazard"):
             body = self.traits_html(s) + dsc + self.statblock(e)
@@ -1233,6 +1551,9 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
             g = e["guide"]
             gtr = self.t.entry("journals", g["_id"]) or self.bab(e, g)
             gd = gtr["description"] if gtr and gtr.get("description") else g["system"]["description"]["value"]
+            gd, drop_desc = self.dedupe_guide(e, gd, g["system"]["description"]["value"], desc, ok)
+            if drop_desc:
+                body = body.replace(dsc, flag + note, 1)
             if typ == "ancestry":  # la lista de herencias ya está en su propia sección
                 gd = re.sub(r"(?:<hr\s*/?>\s*)?<h2>[^<]*(?:Herencia|Heritage)[^<]*</h2>.*?(?=<h2>|$)", "", gd, flags=re.S | re.I)
             g_attr = "" if gtr else ' lang="en"'
@@ -1258,8 +1579,14 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
                 body = body.replace('<section id="progresion">', extra + '<section id="progresion">', 1)
         # enlaces a la propia página (p. ej. «Elfo» al final de la descripción): fuera
         me = re.escape("{ROOT}" + e["url"])
-        body = re.sub(rf'<p>\s*<a href="{me}">[^<]*</a>\s*</p>', "", body)
-        body = re.sub(rf'<a href="{me}">([^<]*)</a>', r"\1", body)
+        link_rx = re.compile(rf'<a href="{me}">(.*?)</a>', re.S)
+        def drop_self(m):
+            blk = m.group(0)
+            if not link_rx.search(blk):
+                return blk
+            return "" if not re.sub(r"<[^>]+>|\s|&nbsp;", "", link_rx.sub("", blk)) else link_rx.sub(r"\1", blk)
+        body = re.sub(r"<p>.*?</p>", drop_self, body, flags=re.S)
+        body = link_rx.sub(r"\1", body)
         if e["section"] in ("arquetipos", "rasgos-de-clase", "dotes") and ("lista de conjuros elemental" in body.lower() or "lista elemental" in body.lower()):
             body = re.sub(r"(?<![>\w])((?:la )?lista (?:universal de |de )?conjuros elementales|lista elemental)",
                           lambda m: f'<a href="{{ROOT}}conjuros/{ELEMENTAL_SLUG}.html">{m.group(1)}</a>', body, count=1, flags=re.I)
@@ -1302,9 +1629,10 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         self.assign_slugs()
         self.index_relations()
         for e in self.entries:
-            e["ok"] = self.tr_desc(e, self.raw_desc(e))[1]
-        self.sec_titles["companeros"] = "Compañeros y familiares (dotes)"
-        order = [s[0] for s in SECTIONS] + ["companeros", "arquetipos", "dominios", "reglas", "mazo-de-heroe"]
+            e["ok"] = e["doc"]["_ok"] if "_ok" in e["doc"] else self.tr_desc(e, self.raw_desc(e))[1]
+        self.sec_titles["companeros-dotes"] = "Compañeros y familiares (dotes)"
+        self.sec_titles.setdefault("companeros", "Compañeros")
+        order = [s[0] for s in SECTIONS] + ["companeros", "companeros-dotes", "arquetipos", "dominios", "reglas", "mazo-de-heroe"]
         self.sec_titles["rasgos"], self.sec_titles["glosario"] = self.L("Rasgos"), "Glosario"
         rest = [(s, self.sec_titles[s]) for s in order + ["rasgos", "glosario"] if s in self.sec_titles and s not in ("familiares",)]
         self.nav = [("buscar", "Buscar")] + sorted(rest, key=lambda x: self.norm(x[1]))
@@ -1326,13 +1654,13 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         comp = re.compile(r"\b(animal companions?|companions?|familiars?|eidolons?|mounts?)\b", re.I)
         cs = [e for e in self.entries if e["section"] == "familiares" or e["section"] in ("dotes", "rasgos-de-clase") and (comp.search(e["doc"]["name"])
               or any(comp.search(p.get("value", "")) for p in ((e["doc"]["system"].get("prerequisites") or {}).get("value") or []) if isinstance(p, dict)))]
-        by_sec["companeros"] = cs
+        by_sec["companeros-dotes"] = cs
         for e in cs:
             e["_cgroup"] = e["section"]
-        self.write("companeros/index.html", self.page(self.sec_titles["companeros"], f'<p>{len(cs)} entradas: aptitudes de familiar, dotes y rasgos de clase '
+        self.write("companeros-dotes/index.html", self.page(self.sec_titles["companeros-dotes"], f'<p>{len(cs)} entradas: aptitudes de familiar, dotes y rasgos de clase '
                    'relacionados con compañeros animales, familiares, eidolones y monturas.</p>' + self.list_block(cs, groups=True), 1, "(Companion and Familiar Feats)"))
-        self.write("familiares/index.html", '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../companeros/index.html">'
-                   '<link rel="canonical" href="../companeros/index.html"><a href="../companeros/index.html">Compañeros y familiares</a>')
+        self.write("familiares/index.html", '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../companeros-dotes/index.html">'
+                   '<link rel="canonical" href="../companeros-dotes/index.html"><a href="../companeros-dotes/index.html">Compañeros y familiares (dotes)</a>')
         if self.universal:
             self.write("ascendencias/dotes-universales.html", self.page("Dotes universales de ascendencia", self.cat_tabs("ascendencias")
                        + "<p>Dotes de ascendencia que no pertenecen a ninguna ascendencia o herencia versátil concreta.</p>" + self.list_block(self.universal, compact=True), 1))
@@ -1351,6 +1679,9 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
     def section_index(self, sec, es):
         title = self.sec_titles.get(sec, sec)
         intro = f'<p>{len(es)} entradas.</p>'
+        if sec == "companeros":
+            intro = (f'<p>{len(es)} opciones de compañero (animales, elementales, no muertos y otras criaturas que acompañan a los aventureros). '
+                     'Las opciones sin nivel están disponibles desde el principio; las que indican nivel requieren haber alcanzado ese nivel.</p>')
         if sec == "ascendencias":
             core = lambda x: ((x["doc"]["system"].get("publication") or {}).get("title") or "") == "Pathfinder Player Core"
             body = self.cat_tabs(sec) + intro + self.card_index(es, [("Ascendencias básicas (Core Ancestries)", core)] + self.by_rarity())
@@ -1476,6 +1807,19 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
             body += f'<h2>{esc(os.path.basename(f)[:-3])}</h2><pre class="lic">{esc(open(f, encoding="utf-8").read())}</pre>'
         return self.page("Licencias", "<p>Este wiki reproduce contenido publicado por Paizo bajo las siguientes licencias.</p>" + body, 1)
 
+    MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+    def changelog_html(self):
+        path = os.path.join(HERE, "data", "changelog.json")
+        if not os.path.exists(path):
+            return ""
+        out = [self.bar("Registro de cambios", "secbar"), '<div class="changelog">']
+        for v in load_json(path, []):
+            y, m, d = (int(x) for x in v["date"].split("-"))
+            out.append(f'<section class="cl"><h3>Versión {esc(v["version"])} <small>{d} de {self.MONTHS[m - 1]} de {y}</small></h3><ul>'
+                       + "".join(f"<li>{esc(c)}</li>" for c in v["changes"]) + "</ul></section>")
+        return "".join(out) + "</div>"
+
     def home(self, by_sec):
         cards = "".join(f'<li><a href="{s}/index.html">{esc(t)}</a><small><span lang="en">{esc(self.section_en(s))}</span>'
                         f'{" · " + str(len(by_sec[s])) + " entradas" if s in by_sec else ""}</small></li>'
@@ -1483,7 +1827,7 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         body = ('<form class="finderbar big" action="buscar/index.html"><input name="q" type="search" placeholder="Busca en todo el wiki, en español o inglés…">'
                 '<button type="submit">Buscar</button></form><p class="lede">Referencia completa de reglas de Pathfinder Segunda Edición (Remaster): clases, ascendencias, dotes, conjuros, '
                 'equipo, criaturas y reglas, con los términos en inglés siempre a mano.</p>'
-                f'<ul class="home">{cards}</ul>')
+                f'<ul class="home">{cards}</ul>' + self.changelog_html())
         return self.page("Pathfinder 2e", body, 0)
 
 
