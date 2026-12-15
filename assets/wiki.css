@@ -131,3 +131,5 @@ img{max-width:100%;height:auto}
 .changelog{margin-top:.5rem}.cl{margin:0 0 1.2rem;padding:.2rem 0 .2rem 1rem;border-left:4px solid var(--sub)}
 .cl h3{margin:.2rem 0;font:800 1.15rem var(--sans)}.cl h3 small{font-weight:400;color:var(--muted);margin-left:.5rem}
 .cl ul{margin:.3rem 0 0;padding-left:1.2rem}.cl li{margin:.2rem 0}
+.cattabs{flex-wrap:wrap}
+.catintro{margin:.6rem 0 1rem;padding:.5rem .9rem;border-left:4px solid var(--sub);background:var(--panel);border-radius:4px}.catintro p{margin:.3rem 0}

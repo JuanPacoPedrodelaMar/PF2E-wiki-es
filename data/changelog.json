@@ -1,5 +1,20 @@
 [
  {
+  "version": "13",
+  "date": "2026-12-15",
+  "changes": [
+   "Nueva sección «Familiares» con cuatro pestañas: Familiares, Aptitudes de familiar (agrupadas en aptitudes de familiar, del maestro y otras), Familiares específicos (37, cada uno con su página y sus aptitudes) y Dotes de familiar. Las aptitudes concedidas enlazan con su página.",
+   "Pestañas nuevas en Compañeros: Opciones de avance, Compañeros especializados (en español, con los nombres de la comunidad) y Dotes de compañero.",
+   "Añadido el compañero único Leopardo ardiente, que se había quedado fuera.",
+   "Eliminada la sección «Compañeros y familiares (dotes)»: sus dotes están ahora en las pestañas de cada categoría.",
+   "Herencias versátiles divididas como las ascendencias: Detalles, Guía, Dotes, Dotes universales y Herencias.",
+   "Descripciones añadidas en Conjuros, en cada lista de tradición (arcana, divina, elemental, ocultista, primigenia), en Rituales y en el Mazo de puntos de héroe.",
+   "La página del Convocador se ha dividido: los tipos de eidolon tienen ahora su propia página, enlazada desde la principal.",
+   "Quitado el guion que aparecía delante de la descripción en las tarjetas de las clases comunes.",
+   "Los nombres de los libros se traducen en más sitios (por ejemplo, «Pathfinder Manual de juego» en vez de «Player Core»)."
+  ]
+ },
+ {
   "version": "12",
   "date": "2026-12-12",
   "changes": [

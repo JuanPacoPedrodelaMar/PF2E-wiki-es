@@ -11,6 +11,7 @@ Cada página muestra el nombre original en inglés bajo el título, y el buscado
 - Ascendencias, clases y herencias versátiles agrupadas por rareza, con sus rasgos visibles en cada tarjeta.
 - Lo que aún no tiene traducción va siempre al final, bajo «Por traducir», y se muestra en inglés.
 - Sección **Compañeros** con las 104 opciones de compañero (datos en `data/companions.txt`, texto en español de la comunidad cuando existe).
+- Datos propios en `data/`: `companions.txt`, `companion-options.json` (opciones de avance, especializaciones y compañeros únicos), `familiars.txt`, `category-notes.json` (descripciones de categorías), `elemental-spell-list.txt` y `changelog.json`.
 - Registro de cambios en la portada (se edita en `data/changelog.json`).
 - Modo oscuro (por defecto) y claro; la elección se guarda en el dispositivo.
 - Se incluye todo el contenido, también el de Pathfinder Society; solo se omiten las notas de legalidad del juego organizado («PFS Note»).

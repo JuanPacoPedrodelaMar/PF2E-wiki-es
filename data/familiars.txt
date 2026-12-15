@@ -1,0 +1,819 @@
+
+|
+Familiars
+Familiar Abilities
+|
+Specific Familiars
+Familiars
+Source Player Core pg. 212
+Familiars are mystically bonded creatures tied to your magic. Most familiars were originally animals, though the ritual of becoming a familiar makes them something more. You gain the Pet general feat, except that your pet has special abilities. Common choices for familiars include bats, cats, foxes, ravens, and snakes.
+
+Click here for the full rules on Familiars.
+
+Familiar Abilities
+Accompanist (Player Core pg. 212): Your familiar helps you perform. Whenever you attempt a Performance check, if your familiar is nearby and can act, it accompanies you with chirps, claps, or its own miniature instrument. This grants you a +1 circumstance bonus, or +2 if you're a master in Performance.
+Alchemical Gut (Treasure Vault (Remastered) pg. 51): Your familiar can act as a bomb coagulant alembic by swallowing the bomb to be affected, which takes two Interact actions from it and one from you. Your familiar regurgitates the concentrated item 1 minute later. If your familiar tries to distill a bomb that's level is higher than your own —1, it instead takes damage as though it were successfully struck with the bomb.
+Ambassador (Grand Bazaar pg. 34): Your familiar knows how to act cute or focused on cue, helping you make a good impression. Despite being a minion, your familiar gains 1 reaction at the start of its turns, which it can use only to Aid you on a Diplomacy check to Make an Impression (it still has to prepare to help you as normal for the Aid reaction, which requires it to participate throughout the activity). It automatically succeeds at its check to Aid you with those skills or automatically critically succeeds if you're a master of the skill in question.
+Amphibious (Player Core pg. 259): Your familiar gains the amphibious trait, allowing it to breathe in both air and water, and has both a land Speed and a swim Speed, each equal to its highest land Speed or swim Speed.
+Burrower (Player Core pg. 259): Your familiar gains a burrow Speed of 5 feet (1sq), allowing it to dig Tiny holes.
+Climber (Player Core pg. 259): Your familiar gains a climb Speed of 25 feet (5sq).
+Construct (Player Core pg. 212): Your familiar has the construct trait instead of the animal trait. The familiar is immune to death effects, disease, doomed, drained, fatigued, healing, nonlethal attacks, paralyzed, poison, sickened, spirit, unconscious, vitality, and void. Your familiar must have the tough pet ability to select this.
+Damage Avoidance (Player Core pg. 212): Choose one type of save. Your familiar takes no damage when it rolls a success on that type of save; this doesn't prevent effects other than damage.
+Darkeater (Secrets of Magic pg. 229): Your familiar naturally recovers in the shadows. After spending 10 consecutive minutes in an area of dim light or darkness, your familiar recovers a number of Hit Points equal to half your level. This ability is for a shadow familiar. A shadowcaster, however, can select this ability for any kind of familiar.
+Darkvision (Player Core pg. 259): Your familiar gains darkvision.
+Dragon (Player Core pg. 212): Your familiar has the dragon trait instead of the animal trait.
+Echolocation (Player Core pg. 259): Your familiar can use hearing as a precise sense within 20 feet (4sq).
+Elemental (Player Core pg. 212): Your familiar has the elemental trait instead of the animal trait. Choose air, earth, fire, metal, water, or wood. Your familiar gains that trait. The familiar is immune to bleed, paralyzed, poison, sleep, and the element matching its trait. Your familiar must have the resistance familiar ability to select this.
+Fast Movement (Player Core pg. 259): Increase one of your familiar's Speeds from 25 feet (5sq) to 40 feet (8sq).
+Flier (Player Core pg. 259): Your familiar gains a fly Speed of 25 feet (5sq).
+Focused Rejuvenation (Player Core pg. 212): When you Refocus, you generate magical energy that heals your familiar. Your familiar regains 1 Hit Point per level whenever you Refocus.
+Fungus (Player Core pg. 212): Your familiar has the fungus trait instead of the animal trait.
+Gills (Grand Bazaar pg. 34): Your familiar grows a set of gills, allowing it to breathe water in addition to air.
+Greater Resistance (Grand Bazaar pg. 34): Your familiar increases the resistance it gains from its resistance familiar ability to 3 + half your level. Your familiar must have the resistance ability to select this.
+Independent (Player Core pg. 212): In an encounter, if you don't Command your familiar, it still gains 1 action each round. Typically, you still decide how it spends that action, but, the GM might determine that your familiar chooses its own tactics rather than performing your preferred action. This doesn't work with valet or similar abilities that require a command, if you're capable of riding your familiar, or similar situations.
+Item Delivery (Player Core 2 pg. 170): If your familiar is adjacent to you, you can Command it to deliver an item. Instead of its normal 2 actions, your familiar Interacts to take an item you’re holding of light Bulk or less, then takes one move action, then finally Interacts to pass off the item to another willing creature. It can instead administer the item to the creature if it can do so with 1 action and has an appropriate type of item (such as alchemical elixir). If your familiar doesn’t reach the target this turn, it holds the item until commanded otherwise. Your familiar must have the manual dexterity ability to select this.
+Jet (Rage of Elements pg. 42): Your familiar can use bursts of elemental energy or magic to Leap up to 30 feet (6sq) in any direction, even if that would exceed its normal maximum distance for leaping. The Leap must begin and end on a solid surface capable of supporting the familiar.
+Kinspeech (Player Core pg. 212): Your familiar can understand and speak with animals of the same species. To select this, your familiar must be an animal, it must have the speech ability, and you must be at least 6th level.
+Lab Assistant (Core Rulebook pg. 218): It can use your Quick Alchemy action. You must have Quick Alchemy, and your familiar must be in your space. This has the same cost and requirement as if you used it. It must have the manual dexterity ability to select this.
+Levitator (Rage of Elements pg. 42): Using magnetism, magic, or other forces, your familiar can float up to 3 feet (0.6sq) above solid and liquid surfaces while moving at a Speed of 25 feet (5sq). This allows it to ignore difficult terrain and damaging effects related to coming into direct contact with the surface. It typically allows the familiar to also avoid triggering the reactions of hazards that require you to step on them or an attached pressure plate.
+Major Resistance (Player Core pg. 213): Your familiar increases the resistance it gains from its resistance familiar ability to a value equal to your level. To select this you must be at least 8th level.
+Manual Dexterity (Player Core pg. 259): Your familiar can use up to two of its limbs as if they were hands to perform manipulate actions.
+Master's Form (Player Core pg. 213): Your familiar can change shape as a single action, transforming into a humanoid of your ancestry with the same age, gender, and build of its true form, though it always maintains a clearly unnatural remnant of its nature, such as a cat's eyes or a serpent's tongue. This form is always the same each time it uses this ability. This otherwise uses the effects of humanoid form, except the change is purely cosmetic. It only appears humanoid and gains no new capabilities. Your familiar must have the manual dexterity and speech abilities to select this.
+Partner in Crime (Player Core pg. 213): Your familiar is your criminal associate. Despite being a minion, your familiar gains 1 reaction at the start of its turns, which it can use only to Aid you on a Deception or Thievery skill check (it still has to prepare to help you as normal for the Aid reaction). It automatically succeeds at its check to Aid you with those skills or automatically critically succeeds if you're a master of the skill in question.
+Plant (Player Core pg. 213): Your familiar has the plant trait instead of the animal trait.
+Plant Form (Player Core pg. 213): Your plant familiar can change shape as a single action, transforming into a Tiny plant of a type roughly similar to the familiar's nature. This otherwise uses the effects of one with plants. You must have a familiar with the plant trait to select this ability.
+Play Dead (Tian Xia Character Guide pg. 124): Your familiar pretends to be inanimate, hiding its supernatural capabilities. It can Hide without any cover or concealment from creatures that don’t realize it’s alive, so long as it’s in a location where it wouldn’t seem out of place. If the familiar succeeds, onlookers still see it, but they mistake it for an inanimate object. After being fooled once, they realize your familiar is alive, and it can’t Hide from them in that way again.
+Poison Reservoir (Player Core 2 pg. 170): Your familiar has a reservoir for poison, allowing it to apply an injury poison to an adjacent ally’s exposed weapon with a single Interact action. You must supply the poison and instill it into this reservoir using two consecutive Interact actions. You must have a homunculus familiar to select this ability.
+Resistance (Player Core pg. 213): Choose two of the following: acid, cold, electricity, fire, poison, or sonic. Your familiar gains resistance equal to half your level (minimum resistance 1) against the chosen damage types.
+Scent (Player Core pg. 259): Your familiar can use scent as an imprecise sense within 30 feet (6sq)
+Second Opinion (Player Core 2 pg. 170): Your familiar is your academic confidant. Despite being a minion, your familiar gains 1 reaction at the start of its turns, which it can use only to Aid you on a Recall Knowledge skill check for a skill in which it has the skilled familiar ability (it still has to prepare to help you as normal for the Aid reaction). It automatically succeeds at its check to Aid you with those skills or automatically critically succeeds if you’re a master of the skill in question.
+Shadow Step (Secrets of Magic pg. 229): This ability is for a shadow familiar. A shadowcaster, however, can select this ability for any kind of familiar. Your familiar gains the Shadow Step action. You must be at least 7th level to select this familiar ability for your familiar.
+Shadow Step [one-action] (conjuration, shadow, teleportation) Requirements The familiar is in dim light or darkness. Effect The familiar teleports itself up to 30 feet (6sq). The destination must be in dim light or darkness and must be within your familiar's line of sight and line of effect. This action has the trait matching your tradition of magic, or occult if you aren't a spellcaster.
+Skilled (Player Core pg. 213): Choose a skill other than Acrobatics or Stealth. Your familiar's modifier for that skill is equal to your level plus your spellcasting attribute modifier, rather than just your level. You can select this ability repeatedly, choosing a different skill each time.
+Snoop (Grand Bazaar pg. 34): Your familiar keeps its eyes and ears open, ready to relay every snippet of gossip it catches, helping you gather information. Despite being a minion, your familiar gains 1 reaction at the start of its turns, which it can use only to Aid you on a Diplomacy check to Gather Information (it still has to prepare to help you as normal for the Aid reaction, which requires it to participate throughout the activity). It automatically succeeds at its check to Aid you with those skills or automatically critically succeeds if you're a master of the skill in question.
+Speech (Player Core pg. 213): Your familiar understands and speaks a language you know.
+Spellcasting (Player Core pg. 213): Choose a spell in your repertoire or that you prepared today at least 5 ranks lower than your highest-rank spell slot. Your familiar can Cast that Spell once per day using your magical tradition, spell attack modifier, and spell DC. If the spell has a drawback that affects the caster, both you and your familiar are affected. You must be able to cast 6th-rank spells using spell slots to select this.
+Threat Display (Grand Bazaar pg. 34): Your familiar helps you convey wordless threats through body language. Whenever you attempt an Intimidation check to Demoralize a creature, if your familiar is within 30 feet (6sq) of your target and can act, it accompanies you with snarls, hisses, or raising its hackles. If it can do so, you don't take the normal –4 penalty on the Intimidation check if your target doesn't understand the language you're speaking.
+Toolbearer (Player Core pg. 213): Your familiar can carry a toolkit of up to light Bulk. So long as your familiar is adjacent to you, you can draw and replace the tools as part of the action that uses them as if you were wearing them. Your familiar must have the manual dexterity ability to select this.
+Touch Telepathy (Player Core pg. 213): Your familiar can telepathically communicate with you via touch. If it also has the speech ability, it can telepathically communicate via touch with any creature if they share a language.
+Tough (Player Core pg. 259): Your familiar's max HP increase by 2 per level.
+Tremorsense (Grand Bazaar pg. 34): Your familiar is keenly aware of any vibrations traveling through a surface. It gains imprecise tremorsense with a range of 30 feet (6sq).
+Valet (Player Core pg. 213): You can command your familiar to deliver you items more efficiently. Your familiar doesn't use its 2 actions immediately upon your command. Instead, up to twice before the end of your turn, you can have your familiar Interact to retrieve an item of light or negligible Bulk you are wearing and place it into one of your free hands. The familiar can't use this ability to retrieve stowed items. If the familiar has a different number of actions, it can retrieve one item for each action it has when commanded this way.
+Versatile Form (Tian Xia Character Guide pg. 124): The crafted body of your familiar allows you to make adjustments to it when required. Once per day, you can spend 10 minutes to change one familiar or master ability your familiar possesses. To select this ability, your familiar must be a construct, and you must be at least trained in Crafting.
+Wavesense (Grand Bazaar pg. 34): Your familiar can sense vibrations in the water. It gains imprecise wavesense with a range of 30 feet (6sq).
+Master Abilities
+Absorb Familiar (Player Core pg. 214): Your familiar can transform into a mark you carry on your flesh, typically seeming like a birthmark, tattoo, or gem that vaguely resembles its normal form. When transformed, the familiar can't act except to turn back into a familiar. It isn't affected by area effects and must be targeted separately to affect it, which requires knowledge that it's a creature. This means you and your allies can heal or assist the familiar while most enemies stay unaware of its true nature. Creatures must attempt a DC 20 Perception check to Seek to realize a it is actually a familiar. Your familiar can still communicate its feelings empathically. Transforming the familiar between forms is a 1-minute activity that has the concentrate trait.
+Cantrip Connection (Player Core pg. 214): You can prepare an additional cantrip or, if you have a repertoire, designate a cantrip to add to your repertoire every time you select this ability; you can retrain it but can't otherwise change it. You must be able to prepare cantrips or add them to your repertoire to select this.
+Extra Alchemy (Player Core 2 pg. 170): Your familiar helps you brew items at the start of the day. You can create one additional item with advanced alchemy during your daily preparations.
+Extra Vial (Player Core 2 pg. 170): Your familiar accretes alchemical liquids in its body. Once per day, you can Interact when your familiar is adjacent to you to gain a versatile vial.
+Familiar Focus (Player Core pg. 214): Once per day, your familiar can use 2 actions with the concentrate trait to restore 1 Focus Point to your focus pool, up to your usual maximum. You must have a focus pool to select this.
+Innate Surge (Player Core pg. 214): Once per day, you can draw upon your familiar's innate magic to replenish your own. You can cast one innate spell gained from an ancestry feat that you have already cast today. You must still Cast the Spell and meet the spell's other requirements.
+Kindling (Tian Xia Character Guide pg. 124): You can immolate your familiar’s body for a surge of power. Once per day as a free action, when you Cast a Spell that has the fire trait, deals damage, and doesn’t have a duration, you can sacrifice your familiar to empower the spell. Your familiar is immediately slain, and you gain a status bonus to that spell’s damage equal to twice the spell level.
+Lifelink (Player Core pg. 214): If your familiar would be reduced to 0 HP by damage, as a reaction with the concentrate trait, you can take all the damage, and your familiar takes none. However, special effects that would occur due to that damage (such as snake venom) still apply.
+Recall Familiar (Player Core pg. 214): Once per day, you can use a 3-action activity, which has the concentrate trait, to teleport your familiar to your space. Your familiar must be within 1 mile or the attempt to summon it fails. This is a teleportation effect.
+Restorative Familiar (Player Core pg. 214): Once per day, your familiar can use 2 actions with the concentrate trait to give up some of its energy and heal you. It must be in your space to do so. You restore a number of Hit Points equal to 1d8 (4) times half your level (minimum 1d8 (4)).
+Share Senses (Player Core pg. 214): Once every 10 minutes, you can use a single action with the concentrate trait to project your senses into your familiar. When you do, you lose all sensory information from your own body, but can sense through your familiar's body for up to 1 minute. You can Dismiss this effect.
+Spell Battery (Player Core pg. 214): You gain one additional spell slot at least 3 ranks lower than your highest-rank spell slot; you must be able to cast 4th-rank spells using spell slots to select this master ability.
+Spell Delivery (Player Core pg. 214): If your familiar is in your space, you can cast a spell with a range of touch, transfer its power to your familiar, and command the familiar to deliver the spell. If you do, the familiar uses its 2 actions for the round to move to a target of your choice and touch that target. If it doesn't reach the target to touch it this turn, the spell has no effect.
+Tattoo Transformation (Grand Bazaar pg. 34): Your familiar can transform into a tattoo you carry on your flesh. When transformed into a tattoo, the familiar looks like a colorful and stylized version of itself and can't act except to turn back into a familiar. It isn't affected by area effects and must be targeted separately to affect it, which requires knowledge that it's a creature. This means you and your allies can heal or assist the familiar while most enemies stay unaware of its true nature. Creatures must attempt a DC 20 Perception check to Seek to realize a tattoo is actually a familiar (which few foes will try). Your familiar can still communicate its feelings empathically. Transforming into a tattoo or back to familiar form is a 1-minute activity that has the concentrate trait.
+
+|||
+Archives of Nethys
+Afflictions
+Character Creation 
+Ancestries
+Archetypes
+Backgrounds
+Classes
+Feats
+Skills
+Companions
+Familiars
+Creatures
+Equipment
+Setting
+Spells/Rituals
+Rules 
+Hazards
+Mythic 
+Sources
+About the Archives 
+Search...
+Paizo & Archives of Nethys—Moving Forward Together. Click here to read our partnership status update.
+Alchemist
+|
+Animist
+|
+Barbarian
+|
+Bard
+|
+Champion
+|
+Cleric
+|
+Commander
+|
+Druid
+|
+Exemplar
+|
+Fighter
+|
+Guardian
+|
+Gunslinger
+|
+Inventor
+|
+Investigator
+|
+Kineticist
+|
+Magus
+|
+Monk
+|
+Necromancer
+|
+Oracle
+|
+Psychic
+|
+Ranger
+|
+Rogue
+|
+Runesmith
+|
+Sorcerer
+|
+Summoner
+|
+Swashbuckler
+|
+Thaumaturge
+|
+Witch
+|
+Wizard
+Companions
+|
+Familiars
+Familiar Abilities
+|
+Specific Familiars
+Specific Familiars
+Source Player Core 2 pg. 170
+Some familiars are more powerful than the usual familiars, and possess unique abilities. Any character can gain a specific familiar so long as they already have a familiar with at least the required number of abilities listed in the specific familiar's stat block. Such a familiar usually replaces an existing familiar, though in some circumstances (such as for a witch) the familiar may evolve or reveal its true form. In any case, this transition from a normal familiar to a specific familiar requires no downtime and has no cost. Once you've selected a specific familiar, you can't change it without losing your familiar—this uses the same rules for gaining a new pet.
+
+A specific familiar has several traits and abilities, as listed in their stat block. The granted abilities entry lists normal familiar and master abilities that familiar has. The familiar also gains unique abilities listed below the granted abilities entry. Much like a familiar that naturally has a familiar ability (such as an owl with a fly Speed), you can never swap out any of these granted or unique abilities. If your familiar gains more abilities than the required number of abilities, you can use the remaining abilities to select additional familiar and master abilities as normal.
+
+Statistics and abilities not listed in a specific familiar's stat block (such as modifiers, AC, Hit Points, and so forth) use the normal familiar rules.
+
+PFS Standard
+Aeon Wyrd
+Construct 
+Source Player Core 2 pg. 170
+Required Number of Abilities 3
+Granted Abilities construct, flier
+
+An aeon wyrd is a floating swarm of gemstones surrounding a larger stone. It grants the power of its internal aeon stone to its master.
+Aeon Stone Reservoir
+Source Player Core 2 pg. 170
+Your aeon wyrd can house any aeon stone as a powerfully resonant nucleus that holds it together. You gain the aeon stone’s benefits without needing to invest it, and you gain the aeon stone’s resonant power. This doesn’t interfere with any wayfinder you invest.
+Can't Walk
+Source Player Core 2 pg. 170
+Your aeon wyrd has no land Speed.
+Crystalline
+Source Player Core 2 pg. 170
+Your aeon wyrd's crystalline structure makes it vulnerable to sonic attacks. It gains weakness to sonic equal to your level.
+PFS Standard
+Calligraphy Wyrm
+Uncommon Dragon 
+Source Rival Academies pg. 44
+Access affiliation with Cobyslarni or the Pathfinder Society
+Required Number of Abilities 6
+Granted Abilities darkvision, flier, manual dexterity, scent, skilled (arcana, society), speech
+
+Calligraphy wyrms are curious dragons constantly in search of new lore and writing. They make natural allies for academics of all stripes, whether remaining in the towers of Cobyslarni or heading into fieldwork like the Pathfinder Society, but are also found working with witches contracted to draconic powers or wizards who’ve somehow managed to impress the tiny creatures.
+
+While knowledgeable, calligraphy wyrms can also be know-it-alls. Their chirpy, high-pitched voices make this attitude humorous to some and insufferable to others.
+Ink Spray
+[one-action]
+Arcane 
+Source Rival Academies pg. 44
+Frequency once per 10 minutes; Effect The wyrm splatters ink in a 10-foot (2sq) cone. Each creature in the area must attempt a Reflex save with a DC equal to its master’s spell DC or class DC, whichever is higher.
+Critical Success The creature is unaffected.
+Success If the creature was invisible, it is concealed instead for 2 rounds.
+Failure As success, but for 1 minute.
+Critical Failure As success, but for 10 minutes. The creature is also blinded for 1 round or until it wipes the ink from its eyes using an Interact action.
+Stylus Claws
+Source Rival Academies pg. 46
+The wyrm has stylus-shaped claws that it can fill with its natural ink, using its claw as a pen without having to purchase ink.
+PFS Standard
+Ceru
+Legacy Content
+N Beast 
+Source Impossible Lands pg. 220
+Required Number of Abilities 4
+Granted Abilities cantrip connection (guidance, mage hand), darkvision, touch telepathy
+
+Cerus are mortal-made creatures in the shape of tiny, blue elephants with spikes on their feet, tail, and ears. They're highly sought-after amongst circles of the affluent.
+Created Magic
+Source Impossible Lands pg. 220
+Your ceru familiar grants you the mage hand and guidance cantrips via the cantrip connection granted ability. If one or more of these cantrips isn't on your spell list, you can replace the cantrip or cantrips not on your spell list with a cantrip or cantrips from your spell list instead.
+Turn of Fate
+[two-actions]
+Divination 
+Source Impossible Lands pg. 220
+Frequency once per day; Range 30 feet (6sq) ; Effect Your ceru shifts the scales of fortune for one target's next attempt at an attack roll, saving throw, or skill check. If targeted with bad fortune, the target attempts a Will save against your class DC or spell DC, whichever is higher, with effects depending on the result of their save; this is a misfortune effect. If targeted with good fortune, the target rolls twice and uses the better result; this is a fortune effect. Regardless of outcome, targets are immune to Turn of Fate for one day.
+Success The target is unaffected.
+Failure The target rolls twice and uses the worse result.
+Critical Failure As failure, except the target is affected for the next three attempts.
+PFS Standard
+Clockwork Familiar
+Legacy Content
+Uncommon Clockwork Construct 
+Source Grand Bazaar pg. 23
+Required Number of Abilities 3
+Granted Abilities darkvision
+
+A clockwork creature is typically composed entirely of turning gears and small bronze steam pipes. It can take the form of any Tiny animal, such as a small mammal, reptile, or bird. Its eyes are cut from glittering glass, with many facets within to help it process what it sees. Any teeth, beak, and tongue are rendered out of iron. When it moves, its joints emit little croaks and whistles, and it occasionally emits electrical sparks if perturbed. Clockwork creatures who live near the sea, or are otherwise exposed to water often, might squeeze lemons and use the juice to wash themselves. They can also blow steam out of the pipes on their bodies to intimidate an enemy or put up a smokescreen. Your clockwork familiar is a specific familiar. Specific familiars (Advanced Player’s Guide 147) are familiars with unique abilities. In order for you to choose a specific familiar, your familiar must be capable of having the template’s required number of familiar abilities. A specific familiar gains the listed traits and several abilities, including abilities it can gain only as a specific familiar. Much like a familiar that naturally has a familiar ability, you can never swap out any of these granted or unique abilities. Once you’ve selected a specific familiar, you can’t change it without losing your familiar—this uses the same rules as if your familiar had died. If your familiar gains more abilities than necessary to become a specific familiar, you can spend the remaining abilities normally. If your clockwork familiar is destroyed, it can be brought back to life through any conventional means that would bring back a living familiar, such as through resurrection magic.
+Clockwork
+Source Grand Bazaar pg. 23
+You need to keep your clockwork familiar wound, but the process isn't particularly onerous or time consuming. If you spend 1 minute winding up your clockwork familiar with a unique key only you can use, it can remain active for 24 hours, after which time it becomes unaware of its surroundings and can't act until it's wound again.
+
+Enemies can attempt to disable the clockwork familiar, with a standard DC for your level to Disable a Device, to reduce the remaining operational time by 1 hour (or 2 hours on a critical success). Certain other abilities that adversely affect technology might also reduce the clockwork familiar's remaining operational time.
+
+Some abilities, like Steam Screen, require your clockwork familiar to spend some of its remaining operational time. It can't spend more than it has and shuts down immediately once it has no time remaining.
+
+You can wind your clockwork familiar for 1 minute at any time to return it to the maximum 24 hours of operational time.
+Constructed
+Source Grand Bazaar pg. 23
+Your clockwork familiar is made of metal rather than flesh and bone, although it is still delicate enough in certain places to be vulnerable to violence in the same manner as a living creature. It is immune to bleed, death effects, disease, doomed, drained, fatigued, healing, necromancy, nonlethal attacks, paralyzed, poison, sickened, and unconscious. It can recover Hit Points only via the Repair action and other methods that fix items, not from any form of Hit Point healing. It's destroyed at 0 Hit Points.
+Electricity Vulnerability
+Source Grand Bazaar pg. 23
+The metal components of a clockwork familiar conduct electricity and are easily disrupted by an electric current. It gains weakness to electricity damage equal to your level.
+Steam Screen
+[one-action]
+Source Grand Bazaar pg. 23
+Frequency once per minute; Effect Your clockwork familiar blows a billowing plume of steam into its square around itself. It gains a +1 circumstance bonus to its Intimidation checks, and any creature in the familiar's square has concealment, though creatures in the square can't use this concealment to Hide or Sneak. The steam and its effects remain for 1 round. To use this ability, your clockwork familiar must spend 1 hour of operational time.
+Toggle Standby Mode
+[two-actions]
+Source Grand Bazaar pg. 23
+Your clockwork familiar enters standby mode. Its operational time doesn't decrease in standby, but it can sense its surroundings (with a –2 penalty to Perception). It can't act, with one exception: when you Command it to exit standby mode, it does so, by using this action again.
+PFS Standard
+Crawling Hand
+Legacy Content
+Undead 
+Source Book of the Dead pg. 40
+Required Number of Abilities 5
+Granted Abilities manual dexterity, spell delivery, valet
+
+Crawling hands make grisly but striking familiars, popular among necromancers with an eye for aesthetics. They also tend to be convenient, due to many available spare parts. Crawling hands can be skeletal or fleshy, like a zombie.
+Lend a Hand
+Source Book of the Dead pg. 40
+The crawling hand assists an ally in the same space to attack a foe, crawling over the enemy and grabbing to distract them. Despite being a minion, it gains 1 reaction at the start of its turns, which it can use only to Aid an attack roll by an ally that shares the hand's space (it still has to prepare to help as normal for the Aid reaction). This attempt automatically succeeds. If the crawling hand has a similar ability, like partner in crime, it still gains only 1 reaction and can choose how to spend it.
+Undead
+Source Book of the Dead pg. 40
+Your familiar is undead. It has negative healing and is immune to death effects, disease, poison, and unconscious. It's destroyed at 0 HP.
+PFS Standard
+Cullitox Shardling
+Earth Elemental 
+Source Rage of Elements pg. 42
+Required Number of Abilities 3
+Granted Abilities burrower, elemental (earth only), speech
+
+A cullitox shardling is a younger, smaller version of cullitox. When acting as a familiar, a shardling's hunger for crystals is sated by magic, turning an urgent need into a mere interest.
+Crystal Scent
+Source Rage of Elements pg. 42
+A cullitox can sense crystals or gems within 60 feet (12sq) as if using the scent ability.
+PFS Standard
+Dweomercat Cub
+Legacy Content
+Beast 
+Source PFS Guide pg. 122
+Required Number of Abilities 4
+Granted Abilities darkvision, scent, speech
+
+Pathfinder agent Arianrhod Thriceborn, an adherent of the Eldest Magdh, raised a litter of these intelligent mystical felines from the First World. Dweomercat cubs are curious and love exploring ley lines and traveling the world. At only 1 foot (0.2sq) tall and weighing 15 pounds, dweomercat cubs are smaller than their egos and curiosity imply.
+Alter Dweomer
+[one-action]
+Abjuration Arcane 
+Source PFS Guide pg. 122
+Frequency once per 10 minutes; Requirements The dweomercat cub was targeted by a spell or was within the area of a spell as it was cast since its last turn; Effect The dweomercat cub gains an effect related to the school of the triggering spell. Other than the damage, the effect lasts for 1d4 (2) rounds or until the dweomercat cub Dismisses the effect, whichever comes first.
+Abjuration The cub gains a +1 status bonus to AC.
+Conjuration A cloud of fog appears in a 5-foot (1sq) burst centered on a corner of the cub's space. Anything in the cloud is concealed.
+Divination The cub gains a +1 status bonus to skill checks.
+Enchantment The cub gains a +1 status bonus to saves.
+Evocation Magical feedback deals 1d6 (3) force damage for every 2 levels you have to the triggering spellcaster (basic Reflex save using your class DC or spell DC, whichever is higher).
+Illusion The cub becomes invisible. This effect ends if the cub uses a hostile action, in addition to the normal end conditions.
+Necromancy The cub gains temporary HP equal to your level.
+Transmutation The cub gains a +1 status bonus to attack rolls.
+
+Detect Magic
+Source PFS Guide pg. 123
+Your dweomercat cub can cast 1st-level detect magic as an arcane innate spell.
+PFS Standard
+Elemental Scamp
+Elemental 
+Source Rage of Elements pg. 43
+Required Number of Abilities 5
+Granted Abilities elemental, flier, speech
+
+The elementals called scamps look similar to bats, but their bodies are made primarily of elemental matter. They have large, staring eyes and small, curved fangs. . An elemental scamp familiar is a bit smaller than other scamps but makes up for it by being more mischievous. Driven by ego, scamps often take on long names with many titles and insist on being addressed in full.
+Elemental Breath
+[two-actions]
+Arcane 
+Source Rage of Elements pg. 43
+Frequency once per hour; Effect The scamp breathes elemental matter in a 10-foot (2sq) cone. Each creature in the area takes 1d6 (3) damage for every 2 levels you have, with a basic Reflex save against your class DC or spell DC, whichever is higher. The damage type depends on the type of scamp.
+Elemental Mobility
+Source Rage of Elements pg. 43
+Your scamp gains a familiar ability depending on its element. Air scamps gain flier, earth scamps gain burrower, fire scamps gain jet, metal scamps gain levitator, water scamps gain amphibious, and wood scamps gain climber.
+Scamp Elements
+Source Rage of Elements pg. 43
+An elemental scamp's element or elements are set. You choose a type of scamp and can't change the element each day. This determines the scamp's elemental traits and the damage type of their Elemental Breath. Air (air) slashing damage; earth (earth) bludgeoning damage; fire (fire) fire damage; metal (metal) slashing damage; water (water) acid damage; wood (plant, wood) poison damage.
+PFS Standard
+Elemental Wisp
+Elemental 
+Source Rage of Elements pg. 43
+Required Number of Abilities 3
+Granted Abilities accompanist, elemental, speech
+
+Wisps are tiny elementals that often act as familiars. They each usually have different personalities: air wisps are playful and capricious, earth wisps are timid but loyal, fire wisps are carefree and boisterous, metal wisps are serious and morose, water wisps are gentle and nurturing, and wood wisps are fierce and controlling.
+Elemental Mobility
+Source Rage of Elements pg. 43
+Your wisp gains a familiar ability depending on its element. Air wisps gain flier, earth wisps gain burrower, fire wisps gain jet, metal wisps gain levitator, water wisps gain amphibious, and wood wisps gain climber.
+Innate Element
+Source Rage of Elements pg. 43
+An elemental wisp's element is set. You choose the element when you gain the specific familiar and can't change it each day.
+Resonance
+Aura 
+Source Rage of Elements pg. 43
+30 feet (6sq). Your wisp vibrates at a frequency attuned to their element, resonating with and empowering all effects sharing that trait. Creatures in the area gain a +1 status bonus to damage rolls for alchemical and magical effects with the same elemental trait as your wisp. If your wisp is a wood wisp, the status bonus also applies to damage rolls for effects with the plant trait.
+PFS Standard
+Fey Dragonet
+Dragon 
+Source Player Core 2 pg. 170
+Required Number of Abilities 5
+Granted Abilities darkvision, flier, manual dexterity, speech, touch telepathy
+
+These tiny, mischievous dragons make natural allies for benevolent or capricious characters.
+Euphoric Breath
+[two-actions]
+Source Player Core 2 pg. 170
+Frequency once per hour; Effect (arcane, poison) The fey dragonet breathes euphoric gas in a 10-foot (2sq) cone. Each creature in the area must attempt a Fortitude save against your class DC or spell DC, whichever is higher. A creature that fails its save is stupefied 2 and slowed 1 for 1d4 (2) rounds; on a critical failure, the duration is 1 minute.
+PFS Standard
+Gennayn
+Elemental 
+Source Rage of Elements pg. 43
+Required Number of Abilities 5
+Granted Abilities elemental, speech
+
+Minor genies, gennayn are elementally adaptable and personable. They look like miniature humanoids with elemental energy surrounding them, and frequently carry messages or announce the arrival of their allies.
+Elemental Diplomat
+Source Rage of Elements pg. 43
+A gennayn's modifier for Diplomacy is equal to your level plus your key spellcasting attribute modifier, rather than just your level. The gennayn gets a +1 circumstance bonus to Diplomacy checks against elementals and grants you the same bonus if you're in the same space.
+Elemental Mobility
+Source Rage of Elements pg. 43
+Your gennayn gains a familiar ability depending on its element. Air gennayns gain flier, earth gennayns gain burrower, fire gennayns gain jet, metal gennayns gain levitator, water gennayns gain amphibious, and wood gennayns gain climber.
+Little Wish
+[reaction]
+Fortune 
+Source Rage of Elements pg. 43
+Frequency once per day; Effect Trigger A creature the gennayn can see that is within 60 feet (12sq) attempts a saving throw or skill check; Effect The gennayn reshapes reality in a small way to twist fate, allowing the creature to reroll the saving throw or skill check.
+PFS Standard
+Golden Ermine
+Beast 
+Source High Seas pg. 50
+Access You're from Hermea
+Required Number of Abilities 4
+Granted Abilities climber, darkvision, touch telepathy, valet
+
+The golden ermine is a small mammal with a slender, elongated body. Their white fur is soft and dense, though their golden tails are what make them stand out the most from other stoats. The ermine’s legs are short, and it has sharp claws. Its head is small, with dark eyes and a pointed nose.
+
+Stoats inhabit many different regions of Golarion, with their fur colors and markings differing based on location. These colors can range from pure white to dark brown and every color in between. The colors that they are most prized for are the hues on their tails, which appear as silver, bronze, or even gold. Unfortunately, their fur was so highly prized for making clothing that hunters began to kill them until they were almost extinct. Today, those with golden tails remain only in Hermea, where they are protected to ensure their survival.
+
+Golden ermines are regarded as symbols of good fortune. When a citizen of Promise seeks a blessing of luck to overcome a significant challenge, they visit Rortinos Forest or the Altinar Mountains, where the stoats are known to establish their dens, bringing an offering of fresh rabbit. If an ermine comes out to eat the offering, it is considered the greatest honor, bestowing the good fortune that is being sought.
+Gold Scent
+Source High Seas pg. 51
+Your golden stoat familiar gains an imprecise sense with a range of 30 feet (6sq) that enables it to smell objects made of gold.
+Twinkle Tail
+[one-action]
+Concentrate Fortune 
+Source High Seas pg. 51
+Frequency once per day; Effect The golden stoat shakes its tail and grants a good fortune boon to a willing target within 30 feet (6sq) of it. The boon allows the target to roll an attack roll or saving throw twice and use the higher result. The target chooses which roll to use the boon on before rolling. Once the target uses the boon, or after 1 minute, it fades away.
+PFS Standard
+Grindle-Drake
+Rare 
+Source Shining Kingdoms pg. 100
+PFS Note Characters from Five Kings Mountains have access to this option.
+
+Access You’re from the Five Kings Mountains.
+Required Number of Abilities 4
+Granted Abilities darkvision, skilled (perception, survival), touch telepathy
+
+Grindlegrubs have been an essential, if unglamorous, part of the Five Kings Mountains’ food system for millennia, playing an especially important role in populous cities where enormous pits of them break down all organic waste. In these pits, the large white grubs eat voraciously, breed quickly, and provide a ready source of protein up and down the food chain. The grindlegrubs within the Five Kings Mountains were specially bred millennia ago to enhance their size and other favorable traits. This domesticated breed of grindlegrub evolved to grow to enormous sizes and eventually metamorphosize into nigh-useless large black flies too heavy to fly. Knowledge of the origins of grindlegrubs and their original forms was lost to time as the creatures’ usefulness in their modified state proved invaluable to all settlements in the region.
+
+Centuries ago, Ylivsach Taarghan, a young scholar at the Tar-Kazmukh arcane library undertook a deep study of grindlegrubs, encouraging their metamorphosis under conditions both magical and mundane in an attempt to recreate the grindlegrubs of old. With the right combination of arcane energy and a sulfurous steam vent for incubation, Ylivsach succeeded in bringing back the scaly, foot-long creatures with bright orange and red hues as well as six legs, pointy tails, and sharp beaks. Naming these creatures grindle-drakes, Ylivsach provoked controversy with her discovery, from those who insist that these creatures aren’t related to drakes to those who insist that they aren’t metamorphosed grindlegrubs. To this day, grindle-drakes are bred in Tar-Kazmukh and sometimes gifted to friends of the Blue Warders.
+Forage
+[two-actions]
+Concentrate Manipulate 
+Source Shining Kingdoms pg. 100
+Frequency once per 10 minutes; Effect A grindle-drake is adept at finding sustenance for itself in almost any environment. The grindle-drake recovers a number of Hit Points equal to half your level.
+Sure and Steady
+[two-actions]
+Concentrate Detection Primal 
+Source Shining Kingdoms pg. 100
+When placing all six legs on any ground or on stone flooring, a grindle-drake can extract knowledge about the surface under its feet in a 10-foot (2sq) emanation in all directions. This knowledge can include whether the ground is enchanted, hollow, treacherous, or otherwise different than it appears. The grindle-drake can then communicate this information through touch telepathy.
+PFS Standard
+Homunculus
+Construct 
+Source Player Core 2 pg. 171
+Required Number of Abilities 6
+Granted Abilities construct, darkvision, manual dexterity, poison reservoir
+
+Homunculi are tiny servitor constructs created by a crafter to serve as a spy, scout, messenger, or assistant. A homunculus is crafted using a drop of its creator’s blood in addition to any other components used in crafting its body.
+Blood Link
+Source Player Core 2 pg. 171
+(mental) A homunculus is telepathically linked to its creator using their shared blood as a conduit, allowing it to share information back and forth at a range of 1,500 feet (300sq), including its master’s knowledge and everything the homunculus hears. If you become unconscious and dying, your homunculus senses the waning power in your blood, allowing it to automatically act on the next turn as if you Commanded it. If the homunculus is destroyed, the master takes 2d10 (11) mental damage.
+Porter
+Source Player Core 2 pg. 171
+You can choose for your homunculus to have either item delivery or valet.
+PFS Limited
+House Drake
+Legacy Content
+Uncommon Dragon 
+Source Shadows at Sundown pg. 53
+Required Number of Abilities 6
+Granted Abilities darkvision, flier, manual dexterity, speech
+
+House drakes are loyal and friendly, but prefer to be treated as equals rather than pets.
+Breath Weapon
+[one-action]
+Arcane Conjuration Mental 
+Source Shadows at Sundown pg. 53
+The house drake breathes a 10-foot (2sq) cone of silver mist. Each creature in the area must attempt a Will save against your class DC or spell DC, whichever is higher. A creature that fails its save is stupefied 2 for 1 round. The house drake can't use Breath Weapon or Silver Infusion for 1d4 (2) rounds.
+Silver Infusion
+[two-actions]
+Arcane Transmutation 
+Source Shadows at Sundown pg. 53
+Your house drake breathes on one of your weapons. Until the start of your next turn, that weapon counts as silver instead of its normal material for any physical damage it deals. The house drake can't use Breath Weapon or Silver Infusion for 1d4 (2) rounds.
+Tenacious Mind
+Source Shadows at Sundown pg. 53
+Once per day, as long as your house drake took no actions on the previous round, you gain the following.
+Ferocious Will [reaction] (abjuration, arcane, mental) Trigger You succeed at a saving throw against a magical mental effect; Effect You send a blast of magical feedback at the effect's source, dealing 2d6 (7) mental damage (basic Will save against your class DC or spell DC, whichever is higher) to that creature. On a failed save, the creature is also slowed 1 for 1 round.
+PFS Limited
+Imp
+Fiend Unholy 
+Source Player Core 2 pg. 171
+Required Number of Abilities 7
+Granted Abilities darkvision, flier, manual dexterity, resistance (poison), skilled (deception), speech, touch telepathy
+
+Imp familiars pretend to be subservient in order to trick their master into losing their soul or finding an early grave.
+Fiendish Temptation
+[one-action]
+Source Player Core 2 pg. 171
+Frequency once per day; Effect (concentrate, divine, fortune, unholy) The imp offers a non-fiend within 15 feet (3sq) a bargain, granting a boon of good luck if the creature accepts. The boon lasts for 1 hour once accepted. Once during the hour, the creature can roll an attack roll or saving throw twice and use the higher result. If the creature dies while the boon is in place, the imp decides where the creature’s soul travels. This typically makes the soul bound for eternity in the imp’s home plane, and the creature is unable to be raised or resurrected except by the wish ritual or similar magic.
+Imp Invisibility
+Source Player Core 2 pg. 171
+Frequency once per hour; Effect Once per hour, your imp familiar can cast invisibility on itself as a divine innate spell.
+PFS Standard
+Kinnars
+Uncommon Celestial 
+Source Tian Xia Character Guide pg. 124
+Required Number of Abilities 6
+Granted Abilities darkvision, independent, lifelink, manual dexterity, speech
+
+The kinnari seats herself, pressing an instrument of gourds and strings to her shoulder. The kinnara stands ready, with his tail upright, preparing for his beloved’s rhythm. Kinnars are half-human, half-songbird lovers who sing, dance, and perform for and with each other, forever accompanying each other in their arts. Severance creates suffering, and neither can stay apart from the other else they both become heartbroken and die. While most kinnar pairings serving as familiars include a female kinnari and male kinnara, kinnar pairings of different genders aren’t uncommon. Kinnar familiars have access to all of their familiar abilities regardless of the genders of the kinnars.
+Dazzling Show
+[two-actions]
+Source Tian Xia Character Guide pg. 124
+Frequency once per minute; Effect Your kinnara flashes his brilliant feathers. Each creature within a 30-foot (6sq) emanation must attempt a Will save against your class DC or spell DC, whichever is higher, or be dazzled for 2 rounds.
+Soul Bond
+Source Tian Xia Character Guide pg. 124
+Your kinnars’ spirits are intrinsically linked. While they’re two beings, they’re still considered a single creature, act as a single creature, use normal familiar statistics, and are subject to all of the normal effects that come with being a single creature. Their linked spirits allow them to stave off attacks against their mind. If your kinnars are subjected to a mental effect that allows a saving throw, they roll twice and take the higher result; this is a fortune effect.
+Vina Song
+[two-actions]
+Source Tian Xia Character Guide pg. 124
+Frequency once per hour; Effect Your kinnari elegantly plays her instrument. Each creature within a 30-foot (6sq) emanation must attempt a Will save against your class DC or spell DC, whichever is higher, or be fascinated for 1 round. A kinnar can use this ability again on the next round to continue the song and force affected creatures to attempt another Will save; on a failure, a creature is fascinated for an additional round. Once the kinnar stops playing, they can’t use this ability again for 1 hour. A creature that succeeds at any save or has its fascination broken is temporarily immune to that kinnar’s Vina Song for 24 hours. Kinnars are immune to this ability.
+PFS Standard
+Lantern Wisp
+Construct 
+Source Tian Xia Character Guide pg. 125
+Required Number of Abilities 6
+Granted Abilities construct, flier, kindling, resistance (fire and cold), tough
+
+Lantern wisps appear as colorful, hand-made lanterns aimlessly floating around in the dark of the night, seemingly always with its flame lit in full. They house harmless, little wisps that have settled into forgotten children’s playthings.
+Stunning Flare
+[one-action]
+Source Tian Xia Character Guide pg. 125
+Frequency once per 10 minutes; Effect Your lantern wisp unleashes a large burst of flame, casting an unnaturally bright light. Each creature within a 15-foot (3sq) emanation must attempt a Fortitude save against your class DC or spell DC, whichever is higher, or be blinded for 1 round and then dazzled for 2 rounds after.
+PFS Standard
+Makhluk Wayang
+Construct 
+Source Tian Xia Character Guide pg. 125
+Required Number of Abilities 8
+Granted Abilities construct, manual dexterity, play dead, speech, tough, versatile form
+
+Makhluk wayangs are shadow puppets, pieces of show and tell made animate, carrying no more than the personalities they were crafted to inhabit. Unlike the wayang people, your familiar is a shadowy incorporeal being without a body of its own. A makhluk wayang possesses a simple puppet made of leather or, sometimes, from thick parchment.
+Shadow Projection
+[one-action]
+Source Tian Xia Character Guide pg. 125
+Your makhluk wayang projects its shadow into a larger silhouette of itself, allowing it to grasp things outside of its obvious reach. It increases its reach to 10 feet (2sq) for the purposes of taking non-hostile Interact actions until the end of your turn.
+PFS Standard
+Mockingfey
+Uncommon Fey 
+Source Rival Academies pg. 45
+Required Number of Abilities 4
+Granted Abilities flier, independent, speech
+
+Mockingfey are tiny fey with the heads of humanoids and the bodies of colorful parrots. Though they’re mischievous and unruly, mockingfeys are very loyal to those they consider friends. They can speak and understand language, but typically communicate in pantomime instead, as they find verbal speech restrictive.
+
+Some spellcasters ally with mockingfey as familiars, as they’re highly curious and keen—if distractable— students. Cobyslarni students and faculty, being used to the bizarre nature of the First World, are more tolerant than most of a mockingfey’s antics, and the little creatures are a common sight flitting around the school’s towers. Naturally, any pranks a mockingfey pulls on a student’s rivals are merely the unsanctioned work of an excitable familiar.
+
+Cobyslarni representatives have found their familiars’ antics are less appreciated by the students of other schools. In part, this is because a small or feathered student doesn’t seem out of place among the Traveling Academy’s student body. Even without that confusion, many Cobyslarni students are finding they must teach their mockingfey familiars the most difficult lessons of all: when not to insult people and who to leave alone.
+Gibe
+[one-action]
+Concentrate Illusion Mental Occult Visual 
+Source Rival Academies pg. 45
+Frequency once per round; Effect The mockingfey takes on the imperfect, illusory appearance of a creature it can see within 60 feet (12sq), pantomiming their mannerisms in a derisive fashion. This illusion doesn’t make the mockingfey look any larger and lasts until the end of your next turn. The creature must attempt a Will save against your class DC or spell DC, whichever is higher. Regardless of the result, the creature is temporarily immune for 1 minute.
+Success The creature is unaffected.
+Failure The creature is off-guard until the start of your next turn, as it’s distracted by your familiar’s taunts.
+Critical Failure The creature is off-guard until the end of your next turn.
+PFS Standard
+Mood Cloud
+Air Elemental 
+Source Rage of Elements pg. 42
+Required Number of Abilities 3
+Granted Abilities elemental (air only), flier
+
+This air elemental is little more than a tiny cloud with just enough internality to have emotions. Elemental scholars believe mood clouds to be related to despairing palls, though far less evolved.
+Emote
+[one-action]
+Source Rage of Elements pg. 42
+Frequency once per round; Effect The cloud of sentiment changes the expression on its miniature face. It prepares to Aid you on a skill check for a skill matching its expression: Deception for an inscrutable expression, Diplomacy for a friendly expression, or Intimidation for an angry expression. It gains a reaction this round, which it can use only to Aid you in this way. It automatically succeeds at its check to Aid you with the skill or automatically critically succeeds if you're a master of the skill in question.
+PFS Standard
+Nosoi
+Legacy Content
+N Monitor Psychopomp 
+Source Grand Bazaar pg. 35
+Required Number of Abilities 5
+Granted Abilities darkvision, flier, manual dexterity, speech
+
+A nosoi's physical appearance is that of a bird—usually a crow, sparrow, or whippoorwill—though it wears a funerary mask that accentuates its beak. Nosois measure about 1 foot (0.2sq) in length but are unusually heavy, weighing between 10 and 15 pounds.
+Haunting Melody
+[two-actions]
+Auditory Concentrate Divine Enchantment Incapacitation Mental 
+Source Grand Bazaar pg. 35
+Frequency once per hour; Effect The nosoi croons an entrancing song. Each living or undead creature within a 60-foot (12sq) emanation must attempt a Will save against your class DC or spell DC, whichever is higher, or be fascinated for 1 round. A nosoi can use a 2-action activity, which has the auditory, concentrate, divine, enchantment, and mental traits, to force affected creatures to attempt another Will save; on a failure, they are fascinated for an additional round. A creature that succeeds at any save or has its fascination broken is temporarily immune for 24 hours. Despite being a mental effect, this ability affects mindless undead. Psychopomps are immune to this ability.
+Nosoi Resistance
+Source Grand Bazaar pg. 35
+A nosoi has resistance to negative and poison damage equal to half your level.
+PFS Standard
+Old Friend
+Legacy Content
+Incorporeal Spirit Undead 
+Source Book of the Dead pg. 40
+Required Number of Abilities 4
+Granted Abilities flier
+
+Sometimes, the spirit of a cherished pet returns from the Boneyard to continue aiding its beloved owner. These tiny animal ghosts tend to be bound to anchors such as favorite toys, collars, or carved representations of who they were in life. An old friend is less likely to be evil than other undead familiars, as is its master.
+Anchored Incorporeality
+Source Book of the Dead pg. 40
+While most ghosts are bound to the site where they died or were buried, some instead find themselves bound to specific items, such as a particular piece of jewelry, article of clothing, pet's collar, or a stone from a building in which it dwelled. These items, known as anchors, were important to the ghost in life, or critical to the events of their death and haunting.
+
+A creature with anchored incorporeality has the incorporeal trait, meaning it can move through physical creatures and such creatures can move through it. It can't attempt Strength-based checks (such as Grapple) against corporeal creatures and corporeal creatures can't attempt such checks against it. Though incorporeal, a creature with anchored incorporeality can travel no more than 60 feet (12sq) from its anchor and must maintain line of effect to the anchor. This typically prevents it from moving through walls. Unlike many other incorporeal creatures, a creature with anchored incorporeality doesn't have resistance to all damage or immunity to precision damage.
+
+A character with an animal companion or familiar that has anchored incorporeality can transfer the anchor to a new item with a special ritual. This requires spending 1 week in concert with the companion to create a new anchor. A character who knows this technique might be able to adapt it to transfer a ghost's Site Bound ability (or similar restriction) to tie it to an anchor instead of a place.
+Invisibility
+Source Book of the Dead pg. 40
+Once per hour, your familiar can cast 2nd-level invisibility on itself as a divine innate spell.
+Undead
+Source Book of the Dead pg. 40
+Your familiar is undead. It has negative healing and is immune to death effects, disease, poison, and unconscious. It's destroyed at 0 HP.
+PFS Standard
+Pipefox
+Beast 
+Source Player Core 2 pg. 171
+Required Number of Abilities 5
+Granted Abilities climber, darkvision, second opinion, skilled (one skill of your choice), speech
+
+A pipefox is a tiny magical fox with a thin, limbless body that is about a foot long. Pipefoxes are secretive, shy, evasive, and love to acquire knowledge.
+Scholarly Linguist
+Source Player Core 2 pg. 171
+Thanks to its innate erudition, your pipefox speaks and understands all languages you know (instead of just one) as well as one common language you don’t know.
+PFS Limited
+Polong
+Legacy Content
+Incorporeal Undead 
+Source Book of the Dead pg. 40
+Required Number of Abilities 8
+Granted Abilities flier, lifelink, skilled (society) , speech, spellcasting
+
+Polongs are wicked, invisible spirits created from the blood of murder victims, bound to glass bottles, and fed with the blood of their master. They're often used to possess and sicken their master's enemies. Polongs can't be found or acquired, only created, a process that can take up to two weeks. If a polong's bottle is ever destroyed, or if its master fails to provide its daily feeding of blood, the polong withers and dies.
+Anchored Incorporeality
+Source Book of the Dead pg. 40
+Anchor must be a bottle.
+
+While most ghosts are bound to the site where they died or were buried, some instead find themselves bound to specific items, such as a particular piece of jewelry, article of clothing, pet's collar, or a stone from a building in which it dwelled. These items, known as anchors, were important to the ghost in life, or critical to the events of their death and haunting.
+
+A creature with anchored incorporeality has the incorporeal trait, meaning it can move through physical creatures and such creatures can move through it. It can't attempt Strength-based checks (such as Grapple) against corporeal creatures and corporeal creatures can't attempt such checks against it. Though incorporeal, a creature with anchored incorporeality can travel no more than 60 feet (12sq) from its anchor and must maintain line of effect to the anchor. This typically prevents it from moving through walls. Unlike many other incorporeal creatures, a creature with anchored incorporeality doesn't have resistance to all damage or immunity to precision damage.
+
+A character with an animal companion or familiar that has anchored incorporeality can transfer the anchor to a new item with a special ritual. This requires spending 1 week in concert with the companion to create a new anchor. A character who knows this technique might be able to adapt it to transfer a ghost's Site Bound ability (or similar restriction) to tie it to an anchor instead of a place.
+Polong Possession
+[two-actions]
+Incapacitation Mental Necromancy Occult Possession 
+Source Book of the Dead pg. 40
+The polong attempts to possess an adjacent corporeal creature. The creature must attempt a Will save against your class DC or spell DC, whichever is higher. On a failure, the polong merges into the creature's body for 1 minute (24 hours on a critical failure). The polong can observe through the creature's senses but is unable to control the creature. The possessed creature is drained 1 while the possession lasts. While possessing a creature, a polong can ignore the distance and line of effect limitation from its anchored incorporeality ability; when the possession ends, it immediately returns to the bottle if it's beyond range.
+Undead
+Source Book of the Dead pg. 40
+Your familiar is undead. It has negative healing and is immune to death effects, disease, poison, and unconscious. It's destroyed at 0 HP.
+PFS Standard
+Poppet
+Construct 
+Source Player Core 2 pg. 171
+Required Number of Abilities 1
+Granted Abilities construct
+
+Endlessly modifiable, poppet familiars made of wood and wicker are among the most basic construct familiars available to Pathfinder agents across the globe.
+Flammable
+Source Player Core 2 pg. 171
+Your poppet’s components make it particularly vulnerable to fire. It gains weakness to fire equal to your level. You can use one familiar ability to reinforce the poppet’s construction, removing this weakness for the day.
+PFS Standard
+Royal Gull
+Beast 
+Source High Seas pg. 51
+Access You're from Hermea
+Required Number of Abilities 2
+Granted Abilities flier, speech
+
+The royal gull is a medium-sized bird with multicolored plumage and a golden beak. When it flaps its wings, its feathers release fine iridescent dust, leaving a shiny trail wherever it flies.
+
+Adult royal gulls inhabit the rocky coastal areas of Hermea where they can easily find a wide variety of fish, which are their primary food source. However, royal gull chicks are unable to eat fish, and for their first year feed only on numchryes, a shrub-like fruit found only in the Rortinos Forest. This unique diet contributes to the vibrant colors of their plumage. During mating season, males fly in flocks over Promise, creating the illusion of moving rainbows as their fluttering wings release iridescent dust over the city. During this time, tailors and other artisans work quickly to collect this iridescent dust, as they can infuse it within dyes to create unique lustrous effects that can be used throughout the year.
+Fascinating Flutter
+[two-actions]
+Illusion Manipulate Visual 
+Source High Seas pg. 51
+Frequency once per hour; Effect The royal gull flaps its wings releasing iridescent dust in a 10-foot (2sq) cone. Each creature in the area must attempt a Will save against your class DC or spell DC, whichever is higher. A creature that fails its save is dazzled for 1 round; on a critical failure, the duration is 1 minute.
+PFS Standard
+Shadow Familiar
+Legacy Content
+Uncommon Shadow 
+Source Secrets of Magic pg. 229
+Access you're a shadowcaster
+Required Number of Abilities 7
+Granted Abilities darkvision, manual dexterity, master's form, resistance (cold and negative), shadow step
+
+Some spellcasters and ritualists don't just summon and bind a familiar, but instead transform their own shadow into a familiar. These casters can be identified by their lack of a shadow regardless of the level of light in the area and by the strange muted appearance of any article of clothing or jewelry they wear. Occasionally mistaken for vampires or other undead by the cautious or superstitious, these spellcasters nonetheless find the trade worth it in exchange for the unique abilities their shadow familiar can possess.
+
+Shadow familiars are a type of specific familiar. While all shadowcasters have access to these familiars, there are other paths to learn the proper magic to obtain a shadow familiar.
+Become Shadow
+[one-action]
+Shadow Transmutation 
+Source Secrets of Magic pg. 229
+The shadow familiar transforms its body into barely tangible shadow. It gains resistance to all damage (except force) equal to half your level but can't use any actions requiring a physical form. The familiar can also slip through gaps at least 2 inches wide, or 1 inch wide if it Squeezes. It can use this action again to return to its normal form.
+
+This action has the trait matching your tradition of magic, or occult if you aren't a spellcaster.
+Slink In Shadows
+Source Secrets of Magic pg. 229
+The shadow familiar can Hide or end its Sneak in a creature's or object's shadow.
+Steal Shadow
+[one-action]
+Necromancy 
+Source Secrets of Magic pg. 229
+Frequency once per 10 minutes; Effect The shadow familiar makes a melee attack with an attack roll modifier equal to your spell attack roll modifier. If the Strike is successful, the target is enfeebled 1 and its shadow disappears. After 24 hours, the enfeebled condition ends, and they regain their shadow once more. Any effect that reduces or removes the enfeebled condition restores their shadow as well.
+
+This action has the trait matching your tradition of magic, or occult if you aren't a spellcaster.
+PFS Standard
+Shikigami
+Construct 
+Source Tian Xia Character Guide pg. 125
+Required Number of Abilities 6
+Granted Abilities construct, flier, kindling, play dead, tough, versatile form
+
+Shikigami are small spirits typically summoned and bound to a paper figure, so confined to carry out the deeds and embody the will of their masters. More often than not, the naivete of these amateur practitioners of esoteric magics means they’ll find themselves at the mercy of their own shikigami.
+Flatten
+Source Tian Xia Character Guide pg. 125
+Your familiar can flatten itself to the width of a sheet of paper, easily fitting through the smallest of cracks and gaps. So long as a door or other obstacle has a gap that can fit a sheet of paper, your familiar can move through it without needing to Squeeze.
+Mass-Produced
+Source Tian Xia Character Guide pg. 125
+If your shikigami dies, you can rebind its spirit to another paper doll during your next daily preparations.
+Seal-Bearer
+Source Tian Xia Character Guide pg. 125
+During your daily preparations, you can inscribe a symbol or seal upon your shikigami that corresponds to the air, earth, fire, metal, water, or wood element. If you use the shikigami’s kindling ability that day, it applies to a spell that deals damage with the relevant trait to the chosen element, instead of only the fire trait.
+PFS Standard
+Spellslime
+Ooze 
+Source Player Core 2 pg. 171
+Required Number of Abilities 4, and you must be able to cast spells using spell slots
+Granted Abilities climber, darkvision, tough
+
+These friendly, colorful oozes congeal from the essences left over from casting spells. They are extremely loyal.
+Magic Scent
+Source Player Core 2 pg. 171
+Your spellslime familiar gains an imprecise sense with a range of 30 feet (6sq) that enables it to smell magic of the same tradition as your own.
+Ooze Defense
+Source Player Core 2 pg. 171
+Your spellslime familiar is easy to hit, but it lacks weak points. It is immune to critical hits and precision damage, but its AC is only 10 + your level (instead of an AC equal to yours).
+Slime Rejuvenation
+Source Player Core 2 pg. 171
+Your spellslime familiar gains the focused rejuvenation ability, but it recovers 2 Hit Points per level when you Refocus instead of 1.
+Spirit Guide
+Rare Beast Spirit 
+Source Gatewalkers (Hardcover) pg. 241
+Required Number of Abilities 3
+Granted Abilities independent, lifelink, speech
+
+The spirit guide is a specific familiar you can gain during this adventure. Spirit guide familiars typically take the form of cunning guides or nimble guides.
+Bound to Mortal
+Source Gatewalkers (Hardcover) pg. 241
+Your familiar gains unique benefits from its bond to you. Your familiar gains an additional 10 Hit Points and can make an either a jaws or claws unarmed attack using your normal melee attack bonus. You choose whether it has a jaws or claws unarmed attack when you first gain the spirit guide as your familiar. If it has a jaws unarmed attack, the attack deals 1d6 (3) piercing damage and is in the brawling group. If you choose the claws unarmed attack, it deals 1d4 (2) slashing damage, has the agile trait, and is in the brawling group.
+Spiritual Recall
+[reaction]
+Magical Occult 
+Source Gatewalkers (Hardcover) pg. 241
+Frequency once per day; Trigger An attack would reduce your familiar to 0 Hit Points; Effect You use your bond to rescue your familiar. The familiar survives the attack with 1 Hit Point remaining and becomes incorporeal until the end of your next turn.
+PFS Limited
+Sweet Beasts (Chocolate Mouse)
+Legacy Content
+Uncommon N Beast 
+Source Wake the Dead #3 pg. 25
+Required Number of Abilities 3
+Granted Abilities fast movement, scent
+
+The ways of wizards are strange and mysterious, and nowhere is this more obvious than in the arcane predilection for animating random pieces of candy and using them as familiars. The Winter Witches of Irrisen are known for weaving sparrows or nightingales from gingerbread, while in Arcadia, sorcerers mold mice from spiced chocolate. Most famous, however, are the hard candy beetles of Nex, though a few radical scholars claim that they are in fact a demi-natural species, a product of the Mana Wastes' wild magic. Most mages dismiss such wild claims, however.
+Sorcerous Sweets
+Source Wake the Dead #3 pg. 25
+During your daily preparations, your sweetened familiar conducts an unusual little ritual. Your familiar find a small non-magical object (a flower or piece of fallen fruit by preference, but a pebble or even a coin will do in a pinch) and then does a curious ritual dance around—gingerbread sparrows hop and chirp, while hard candy beetles turndle in increasingly complex geometric patterns and chocolate mice make arcane sigils with their paws. At the rite's conclusion, the object turns into a piece of candy, usually of the same sort as the familiar. The candy is an item with the arcane, consumable and transmutation traits. Anyone who eats the candy as an Interact action gains a +1 item bonus to Deception, Diplomacy, and Performance checks for 1 hour (this increases to +2 at level 9, and +3 at level 17). The candy maintains its enchantment until your next daily preparations.
+PFS Limited
+Sweet Beasts (Gingerbread Sparrow)
+Legacy Content
+Uncommon N Beast 
+Source Wake the Dead #3 pg. 25
+Required Number of Abilities 3
+Granted Abilities flier, independent
+
+The ways of wizards are strange and mysterious, and nowhere is this more obvious than in the arcane predilection for animating random pieces of candy and using them as familiars. The Winter Witches of Irrisen are known for weaving sparrows or nightingales from gingerbread, while in Arcadia, sorcerers mold mice from spiced chocolate. Most famous, however, are the hard candy beetles of Nex, though a few radical scholars claim that they are in fact a demi-natural species, a product of the Mana Wastes' wild magic. Most mages dismiss such wild claims, however.
+Sorcerous Sweets
+Source Wake the Dead #3 pg. 25
+During your daily preparations, your sweetened familiar conducts an unusual little ritual. Your familiar find a small non-magical object (a flower or piece of fallen fruit by preference, but a pebble or even a coin will do in a pinch) and then does a curious ritual dance around—gingerbread sparrows hop and chirp, while hard candy beetles turndle in increasingly complex geometric patterns and chocolate mice make arcane sigils with their paws. At the rite's conclusion, the object turns into a piece of candy, usually of the same sort as the familiar. The candy is an item with the arcane, consumable and transmutation traits. Anyone who eats the candy as an Interact action gains a +1 item bonus to Deception, Diplomacy, and Performance checks for 1 hour (this increases to +2 at level 9, and +3 at level 17). The candy maintains its enchantment until your next daily preparations.
+PFS Limited
+Sweet Beasts (Hard Candy Beetle)
+Legacy Content
+Uncommon N Beast 
+Source Wake the Dead #3 pg. 25
+Required Number of Abilities 3
+Granted Abilities burrower, tremorsense
+
+The ways of wizards are strange and mysterious, and nowhere is this more obvious than in the arcane predilection for animating random pieces of candy and using them as familiars. The Winter Witches of Irrisen are known for weaving sparrows or nightingales from gingerbread, while in Arcadia, sorcerers mold mice from spiced chocolate. Most famous, however, are the hard candy beetles of Nex, though a few radical scholars claim that they are in fact a demi-natural species, a product of the Mana Wastes' wild magic. Most mages dismiss such wild claims, however.
+Sorcerous Sweets
+Source Wake the Dead #3 pg. 25
+During your daily preparations, your sweetened familiar conducts an unusual little ritual. Your familiar find a small non-magical object (a flower or piece of fallen fruit by preference, but a pebble or even a coin will do in a pinch) and then does a curious ritual dance around—gingerbread sparrows hop and chirp, while hard candy beetles turndle in increasingly complex geometric patterns and chocolate mice make arcane sigils with their paws. At the rite's conclusion, the object turns into a piece of candy, usually of the same sort as the familiar. The candy is an item with the arcane, consumable and transmutation traits. Anyone who eats the candy as an Interact action gains a +1 item bonus to Deception, Diplomacy, and Performance checks for 1 hour (this increases to +2 at level 9, and +3 at level 17). The candy maintains its enchantment until your next daily preparations.
+PFS Standard
+Talking Head
+Legacy Content
+Undead 
+Source Book of the Dead pg. 40
+Required Number of Abilities 3
+Granted Abilities cantrip connection, skilled (your choice of arcana, occultism, or one kind of lore), speech
+
+Similar to beheaded, these disembodied, reanimated heads (with or without skin) retain some of their arcane wisdom, making for invaluable study partners. However, they also tend to be mouthy, opinionated, or downright obnoxious with their constant chattering, leading some annoyed masters to sew their mouths shut in punishment.
+Heads Will Roll
+Source Book of the Dead pg. 40
+Unless its master gives the talking head the flier ability, a talking head is able to move only by rolling along the ground, reducing its speed to 15 feet (3sq). Alternatively, a creature can, as a single action, kick or throw the head 30 feet (6sq). This can't be used as an attack; the head bounces harmlessly off anything it hits.
+Undead
+Source Book of the Dead pg. 40
+Your familiar is undead. It has negative healing and is immune to death effects, disease, poison, and unconscious. It's destroyed at 0 HP.
+PFS Standard
+Tapir Sage
+Uncommon Beast 
+Source Tian Xia Character Guide pg. 125
+Required Number of Abilities 6
+Granted Abilities darkvision, kinspeech, speech, toolbearer, valet
+
+Tapir sages are intelligent creatures that desire to protect the natural world. They carry large rattan baskets on their backs.
+Pot of Tea
+Source Tian Xia Character Guide pg. 125
+Your tapir sage is trained in the art of herbal medication and can prepare a pot of healing tea. Once per day, your familiar can spend 10 minutes to brew fine tea leaves and herbs. The tapir sage must focus on the tea during this time—if it performs any other action, the tea is ruined, though the tapir sage can start over again. Once the pot of tea is brewed, the tapir sage can serve two cups of tea with each of the below actions; each time, it gives 1 cup to an adjacent ally, and it drinks 1 cup itself. The three infusions must be poured and offered in order (for example, the tapir sage can’t serve the second infusion until it has served the first). The tea remains good for 1 hour after brewing; if not drunk by this point, the pot goes cold, and any remaining tea loses its power.
+First Infusion [two-actions] The infusion restores a number of Hit Points equal to 1d8 (4) times half your level (minimum 1d8 (4)) and grants a +4 circumstance bonus to the next saving throw against disease or poison attempted within 24 hours.
+Second Infusion [two-actions] The infusion restores a number of Hit Points equal to 1d4 (2) times half your level (minimum 1d4 (2)) and grants a +2 circumstance bonus to the next saving throw against disease or poison attempted within 24 hours.
+Third Infusion [two-actions] The infusion grants temporary Hit Points equal to your level for 1 hour.
+
+PFS Standard
+Wildtwig
+Beast 
+Source High Seas pg. 51
+Access You're from Hermea
+Required Number of Abilities 6
+Granted Abilities darkvision, plant, plant form, resistance (poison), speech, tough
+
+This canine is unique, as its fur is made of soft leaves, rather than hair. Wildtwigs also have two wooden horns protruding from their head, which curve as they grow with age, similar to those of a ram. The color of their body changes with the seasons; in spring and summer they are vibrant shades of green, with vibrant flowers spotting their fur, whereas in the autumn and winter their fur changes to more muted shades of browns, reds, and oranges. No matter the season, a single, yellow-spotted, red peach grows from one of their horns, fruit that is believed to provide healing powers to those who eat it.
+
+Wildtwigs are only found within on Hermea. In fact, their existence was unknown until Mengkare visited Two Tree Island. Wildtwigs spend their lives near trees, helping them grow as their shedding leaves provide them with essential nutrients during the seasons when they need them most. Today, it is common to find wildtwigs in the shade of the island’s two main trees, changing their body tones as they do so. Additionally, on days Mengkare was on the island, a pair of wildtwigs could always be found at his side.
+Fruity Ambrosia
+Healing 
+Source High Seas pg. 51
+The peach growing from a wildtwig’s horn is magical, tasting like the favorite fruit of the one who consumes it, providing them some temporary rejuvenation. A single fruit lasts for 8 hours after picked. When consumed as an Interact action, the peach provides temporary Hit Points equal to the creature’s level for 1 hour. Eating a second fruit within an hour provides no benefits, instead making the creature sickened 1 for 10 minutes. It takes 10 minutes for the wildtwig to grown another, and during this time, they must remain calm and focused on producing the fruit; they are unable to perform any other actions.
+
