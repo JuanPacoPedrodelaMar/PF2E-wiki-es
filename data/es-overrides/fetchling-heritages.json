@@ -1,0 +1,22 @@
+{
+ "heritages:Bright Fetchling": {
+  "name": "Fetchling luminoso",
+  "description": "<p>Tu cuerpo demuestra que la sombra no puede existir sin luz. Quizá tus ojos brillan con más intensidad o tus venas palpitan ocasionalmente con luz. Emites luz tenue en un radio de 5 pies a tu alrededor. Puedes activar o suprimir esta capacidad con una acción de Mantener. Además, puedes obligar a fragmentos de tu sombra a brillar e incluso a solidificarse parcialmente, lo que te permite lanzar @UUID[Compendium.pf2e.spells-srd.Item.Light] y @UUID[Compendium.pf2e.spells-srd.Item.Shield] como trucos ocultistas innatos. Los trucos se potencian a un rango de conjuro igual a la mitad de tu nivel, redondeado hacia arriba.</p>"
+ },
+ "heritages:Deep Fetchling": {
+  "name": "Fetchling profundo",
+  "description": "<p>Tus predecesores habitaron las regiones más profundas y traicioneras del Inframundo. Quizá proyectes una sombra más densa, tengas el pulso más lento o encuentres consuelo en el abrazo de la oscuridad. Obtienes resistencia al frío o al vacío igual a la mitad de tu nivel (mínimo 1), a tu elección cuando obtienes esta herencia.</p>"
+ },
+ "heritages:Liminal Fetchling": {
+  "name": "Fetchling liminal",
+  "description": "<p>Procedes de un linaje de fetchlings con una conexión más estrecha con el Plano Etéreo y el Inframundo, y compartes la afinidad de esos reinos con lo intermedio y lo invisible. Obtienes un bonificador +1 por circunstancia para localizar criaturas @UUID[Compendium.pf2e.conditionitems.Item.Undetected]{no detectadas} a 60 pies o menos cuando usas la acción Buscar. Tu prueba plana para designar como objetivo a criaturas @UUID[Compendium.pf2e.conditionitems.Item.Concealed]{ocultas} es @Check[flat|dc:3] en lugar de CD 5, y tu prueba plana para designar como objetivo a criaturas no detectadas es @Check[flat|dc:9] en lugar de CD 11.</p>"
+ },
+ "heritages:Resolute Fetchling": {
+  "name": "Fetchling resuelto",
+  "description": "<p>Tus antepasados llevan mucho tiempo lidiando con lo horrible, ya sea en el Inframundo o en cualquier otro lugar, y has heredado su fortaleza mental. Cuando obtienes un éxito en una tirada de salvación contra un efecto de emoción, obtienes un éxito crítico en su lugar.</p>"
+ },
+ "heritages:Wisp Fetchling": {
+  "name": "Fetchling vaporoso",
+  "description": "<p>La exposición de tus antepasados al Inframundo provocó grandes cambios físicos. Tu pelo o tu piel a veces parecen incorpóreos, y eres más menudo y ágil que otros fetchlings. Eres Pequeño en lugar de Mediano. Obtienes el rango de competencia entrenado en Acrobacias, la dote de habilidad @UUID[Compendium.pf2e.feats-srd.Item.Quick Squeeze] y un bonificador +1 por circunstancia a las pruebas de Acrobacias para [[/act tumble-through]]. Si fueras a ser entrenado automáticamente en Acrobacias (por tu trasfondo o tu clase, por ejemplo), en su lugar pasas a ser entrenado en una habilidad de tu elección.</p>"
+ }
+}

@@ -52,14 +52,16 @@ HERITAGE_RENAMES = {"Tejedor de Jotunborn": "Jotunborn Tejedor", "Sabio Nacido d
                     "Nacido de los gigantes saltaplanos": "Jotunborn Saltaplanos", "Guerrero de Jotunborn": "Jotunborn Guerrero",
                     "Guardián de Jotunborn": "Jotunborn Guardián"}
 NAME_OVERRIDES = {"Sprite": "Duende", "Fleshwarp": "Carnidisforme", "Awakened Animal": "Animal consciente"}   # ascendencias (nombre en inglés)
-TRAIT_OVERRIDES = {"fleshwarp": "Carnidisforme", "jotunborn": "Jotunborn", "awakened-animal": "Animal consciente", "sprite": "Duende"}
+TRAIT_DESC_OVERRIDES = {"Fetchling": "Una criatura con este rasgo es miembro de la ascendencia fetchling. Los fetchlings fueron humanos en otro tiempo, pero generaciones de vida en el Inframundo los han transformado."}
+TRAIT_OVERRIDES = {"fetchling": "Fetchling", "fleshwarp": "Carnidisforme", "jotunborn": "Jotunborn", "awakened-animal": "Animal consciente", "sprite": "Duende"}
 TEXT_FIXES = [(re.compile(r"\b([Nn])acid([oa])s de los gigantes\b"), lambda m: "Jotunborn"),
               (re.compile(r"\b[Nn]acid[oa] de los gigantes\b"), lambda m: "Jotunborn"),
               (re.compile(r"\b([Aa])nimal(es)? despertad([oa])s?\b"), lambda m: m.group(1) + ("nimales conscientes" if m.group(2) else "nimal consciente")),
               (re.compile(r"\b([Cc])arnedisforme(s?)\b"), lambda m: m.group(1) + "arnidisforme" + m.group(2)),
               (re.compile(r"\b([Ll]os|[Uu]nos|[Ee]stos|[Ll]as|[Uu]nas) ([Cc]arnidisforme)\b"), lambda m: m.group(1) + " " + m.group(2) + "s"),
               (re.compile(r"\bLocathah\b"), lambda m: "Athamaru"), (re.compile(r"\blocathah\b"), lambda m: "athamaru"),
-              (re.compile(r"\bDromaars\b"), lambda m: "Dromaar")]
+              (re.compile(r"\bDromaars\b"), lambda m: "Dromaar"),
+              (re.compile(r"\b([Mm])uñecote(s?)\b"), lambda m: m.group(1) + "uñeco" + m.group(2))]
 FLESHWARP_FIX = re.compile(r"\b([Mm])odelad([oa])(s?)\b")
 
 def fix_text(t, fleshwarp=False):
@@ -86,6 +88,7 @@ def fix_names(t, fleshwarp=False):
     return fix_text(t, fleshwarp)
 
 ACTIONS_GLYPH = {"one-action": "◆", "two-actions": "◆◆", "three-actions": "◆◆◆", "reaction": "↺", "free-action": "◇"}
+VH_PARENTS = {"aiuvarin": ["elf"], "dromaar": ["orc"]}   # herencias versátiles que también usan las dotes de otra ascendencia
 RESERVED_SLUGS = {"index", "aptitudes", "especificos", "dotes", "avance", "especializados"}
 GROUP_LABEL = {"feat": "category", "equipment": "type", "npc": "pack"}
 
@@ -432,8 +435,13 @@ class I18n:
             except Exception as ex:
                 print("Glosario de la comunidad no cargado:", ex)
         self._build_variants(en_lang or {})
+        # Traducciones corregidas a mano (tienen prioridad sobre el texto de la comunidad): clave «compendio:Nombre en inglés»
+        self.overrides = {}
+        for f in sorted(glob.glob(os.path.join(HERE, "data", "es-overrides", "*.json"))):
+            self.overrides.update(load_json(f, {}) or {})
         self.trait_es = {k[5:]: v for k, v in (self.lang_es.get("PF2E") or {}).items() if k.startswith("Trait") and isinstance(v, str) and not k.startswith("TraitDescription")}
         self.trait_desc_es = {k[16:]: v for k, v in (self.lang_es.get("PF2E") or {}).items() if k.startswith("TraitDescription") and isinstance(v, str)}
+        self.trait_desc_es.update(TRAIT_DESC_OVERRIDES)
 
     def _add(self, en, es, weight, cat):
         en, es = (en or "").strip(), (es or "").strip()
@@ -599,6 +607,11 @@ class Wiki:
         return self.t.term(en, label_es)
 
     def bab(self, e, doc=None):
+        b = self._bab(e, doc)
+        ov = self.t.overrides.get(f'{"journals" if (doc or e["doc"]).get("type") == "journal" else e["pack"]}:{(doc or e["doc"])["name"]}')
+        return dict(b, **ov) if ov else b
+
+    def _bab(self, e, doc=None):
         """Entrada de la traducción de la comunidad, normalizada a {name, description, ...}."""
         doc = doc or e["doc"]
         if doc.get("type") == "journal":
@@ -1209,6 +1222,7 @@ class Wiki:
                     self.leads[id(t)].append(e)
             self.pre_links[id(e)] = links
         self.link_archetypes()
+        self.anc_by_slug = {(e["doc"]["system"].get("slug") or slugify(e["doc"]["name"])): e for e in self.entries if e["section"] == "ascendencias"}
         cls_slugs = {e["doc"]["system"].get("slug") or slugify(e["doc"]["name"]) for e in self.entries if e["section"] == "clases"}
         pass
         self.anc_feats, self.cls_feats, self.heritages = defaultdict(list), defaultdict(list), defaultdict(list)
@@ -1798,14 +1812,19 @@ Datos del sistema pf2e para Foundry VTT; traducción al español del proyecto co
         flag = "" if ok else '<p class="pending">Texto original en inglés, pendiente de traducción.</p>'
         note = ('<p class="note-box"><b>Nota:</b> «Naari» es el nombre actual de la herencia versátil previamente llamada «Ifrit». '
                 'Ambos nombres se refieren a la misma herencia.</p>') if doc["name"] == "Naari" else ""
-        feats = self.anc_feats.get(slugify(doc["name"]), [])
+        feats = list(self.anc_feats.get(slugify(doc["name"]), []))
+        parents = [(a, self.anc_by_slug.get(a)) for a in VH_PARENTS.get(slugify(doc["name"]), [])]
+        for a, pe in parents:
+            if pe:
+                feats += [x for x in self.anc_feats.get(a, []) if x not in feats]
+        parent_note = ("<p class=\"note-box\">Esta herencia también puede elegir las dotes de la ascendencia " + " y ".join(self.link(pe) for a, pe in parents if pe) + ".</p>") if any(pe for a, pe in parents) else ""
         lead = sorted(self.leads.get(id(e), []), key=lambda x: self.norm(x["name_es"]))
         tabs = ([("detalles", "Detalles")] + ([("guia", "Guía")] if guide.strip() else []) + ([("dotes", "Dotes")] if feats else [])
                 + ([("{ROOT}ascendencias/dotes-universales.html", "Dotes universales")] if self.universal else []) + [("herencias", "Herencias")])
         detalles = (f'<section id="detalles">{self.traits_html(s)}{self.meta(e)}<hr class="rule">{flag}{note}'
                     + (f'<div class="desc"{lang}>{self.enrich(head)}</div>' if head.strip() else "") + "</section>")
         guia = (f'<section id="guia">{self.bar("Guía", "secbar")}<div class="desc"{lang}>{self.enrich(guide)}</div></section>' if guide.strip() else "")
-        dotes = (f'<section id="dotes">{self.bar("Dotes de " + esc(e["name_es"]), "secbar")}{self.feat_table(feats)}</section>' if feats else "")
+        dotes = (f'<section id="dotes">{self.bar("Dotes de " + esc(e["name_es"]), "secbar")}{parent_note}{self.feat_table(feats)}</section>' if feats else "")
         req = (f'<p class="minireq"><b>Dotes que requieren {esc(e["name_es"])}:</b> ' + ", ".join(self.link(x) for x in lead) + "</p>") if lead else ""
         en = "" if e["name_es"] == doc["name"] else f'<small class="en" lang="en">{esc(doc["name"])}</small>'
         herencias = (f'<section id="herencias">{self.bar("Herencias", "secbar")}<section class="sub"><h3 class="subbar">{esc(e["name_es"])}{en}</h3>'

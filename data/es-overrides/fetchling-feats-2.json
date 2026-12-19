@@ -1,0 +1,34 @@
+{
+ "feats-srd:Shadow's Assault": {
+  "name": "Asalto de la sombra",
+  "description": "<p>Tu sombra asalta a tus enemigos. Puedes lanzar @UUID[Compendium.pf2e.spells-srd.Item.Shadow Blast] como conjuro ocultista innato de rango 5 una vez al día. A nivel 17, tu <em>explosión de sombra</em> se potencia a rango 6.</p>"
+ },
+ "feats-srd:Skirt the Light": {
+  "name": "Bordear la luz",
+  "description": "<p>Puedes viajar por la frontera entre el Universo y el Inframundo e incluso llevar a otros contigo. Puedes lanzar @UUID[Compendium.pf2e.spells-srd.Item.Umbral Journey] como conjuro ocultista innato una vez al día.</p>"
+ },
+ "feats-srd:Umbra Ally": {
+  "name": "Aliado umbral",
+  "description": "<p><strong>Frecuencia</strong> una vez por hora</p><hr /><p>Sean cuales sean las condiciones de luz, tu sombra empieza a bailar alrededor de tus enemigos, desconcertando su capacidad de defenderse. Hasta el inicio de tu siguiente turno, tu sombra se desplaza rápidamente alrededor de tus enemigos y te proporciona flanqueo contra todos los enemigos que estén a tu alcance. Flanquear con tu sombra equivale a flanquear con un aliado, por lo que está sujeto a efectos como la visión periférica total o el rasgo de clase Negar ventaja.</p>"
+ },
+ "feats-srd:Become as Shadow": {
+  "name": "Convertirse en sombra",
+  "description": "<p><strong>Frecuencia</strong> una vez al día</p><hr /><p>Al aprovechar tu conexión ancestral con el Inframundo, tu forma corpórea se transforma en materia de sombra. Durante 1 minuto, te vuelves tan inmaterial como una sombra. Obtienes el rasgo incorporal y resistencia 10 a todo el daño excepto el de fuerza, el de espíritu y el de los Golpes con armas que tengan la propiedad toque fantasmal; duplica esta resistencia contra el daño no mágico. Sin embargo, siempre que estés en una zona de luz brillante, estás @UUID[Compendium.pf2e.conditionitems.Item.Enfeebled]{debilitado 3} y @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard]{desprevenido}; no puedes eliminar estas condiciones mientras permanezcas en luz brillante. Puedes Disipar esta aptitud para volver a tu forma sólida.</p>"
+ },
+ "feats-srd:Pierce the Light": {
+  "name": "Atravesar la luz",
+  "description": "<p>Rasgas el velo entre el Universo y su sombra. Puedes lanzar @UUID[Compendium.pf2e.spells-srd.Item.Interplanar Teleport] dos veces por semana como conjuro ocultista innato que solo puede designarte a ti como objetivo; solo puedes viajar al Universo o al Inframundo, y tu cuerpo sirve como componente de foco.</p>"
+ },
+ "feats-srd:Hefting Shadow": {
+  "name": "Sombra portadora",
+  "description": "<p>Tu sombra puede contener objetos. Puedes Interactuar con tu sombra para guardar o recuperar objetos, igual que con un contenedor mundano (es decir, gastas dos acciones de Interactuar en total para guardar y luego recuperar el objeto, por ejemplo). Tu sombra puede contener 2 de Impedimenta en objetos, que no cuentan para la Impedimenta que llevas encima. Los objetos permanecen sólidos, pero adquieren una pátina sombría mientras están guardados de este modo. Aunque los objetos están en tu sombra y pueden detectarse con normalidad, obtienes un bonificador +2 por circunstancia a las pruebas de Sigilo para Ocultar un objeto, a menos que alguien sepa que debe revisar tu sombra en busca de objetos.</p>"
+ },
+ "feats-srd:Sculpt Shadows": {
+  "name": "Esculpir sombras",
+  "description": "<p>Convences a las sombras cercanas para que adopten la forma de un arma sencilla o de una herramienta u objeto sencillo, usando un diminuto fragmento de tu sombra para hacerlo sólido; al hacerlo, pierdes 1 Punto de Golpe. Solo puedes crear armas comunes de nivel 0 no consumibles, o equipo de aventurero sin piezas intrincadas, texto escrito ni otros componentes complicados. El objeto dura hasta que se use para una única actividad, hasta que vuelvas a Esculpir sombras o durante 1 minuto, lo que ocurra primero. Cuando termina la duración, el objeto se disipa y recuperas el Punto de Golpe perdido, a menos que el objeto estuviera Roto o Destruido. Como el objeto contiene un pequeño fragmento de tu sombra, no puedes recuperar el Punto de Golpe perdido hasta que el objeto se disipe.</p>"
+ },
+ "feats-srd:Shadow Sight": {
+  "name": "Visión de sombra",
+  "description": "<p><strong>Frecuencia</strong> una vez por hora</p><hr /><p>Recurres a tu conexión con el Inframundo para ver a través de todo salvo la oscuridad más profunda. Obtienes visión en la oscuridad mayor durante 1 minuto.</p>"
+ }
+}

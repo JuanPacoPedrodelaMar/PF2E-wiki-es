@@ -1,0 +1,42 @@
+{
+ "feats-srd:Fetchling Lore": {
+  "name": "Saber de fetchling",
+  "description": "<p>Has aprendido lecciones oscuras sobre tus congéneres fetchlings. Eres entrenado en Ocultismo y Sigilo. Si fueras a ser entrenado automáticamente en una de esas habilidades (por tu trasfondo o tu clase, por ejemplo), en su lugar pasas a ser entrenado en una habilidad de tu elección.</p><p>También obtienes la dote @UUID[Compendium.pf2e.feats-srd.Item.Additional Lore] para Saber del Inframundo.</p>"
+ },
+ "feats-srd:Hard to Fool": {
+  "name": "Difícil de engañar",
+  "description": "<p>Estás acostumbrado a ver a través de la oscuridad cambiante y de la magia desconcertante. Obtienes un bonificador +1 por circunstancia a las pruebas de Percepción contra ilusiones, así como a las salvaciones de Voluntad contra ilusiones y efectos de sombra.</p>"
+ },
+ "feats-srd:Shadow Blending": {
+  "name": "Fusión con las sombras",
+  "description": "<p><strong>Desencadenante</strong> Una criatura intenta una prueba plana para designarte como objetivo mientras estás @UUID[Compendium.pf2e.conditionitems.Item.Concealed]{oculto} o @UUID[Compendium.pf2e.conditionitems.Item.Hidden]{escondido} debido a luz tenue u oscuridad.</p><hr /><p>Atraes las sombras hacia ti para crear un manto. Aumenta en 2 la CD de la prueba plana.</p>"
+ },
+ "feats-srd:Shrouded Magic": {
+  "name": "Magia velada",
+  "description": "<p>Elige un truco de la lista de conjuros ocultistas. Puedes lanzar este truco a voluntad como conjuro ocultista innato, potenciado a un rango de conjuro igual a la mitad de tu nivel, redondeado hacia arriba.</p>"
+ },
+ "feats-srd:Shrouded Mien": {
+  "name": "Semblante velado",
+  "description": "<p>Estás acostumbrado a lidiar con situaciones peligrosas y criaturas siniestras. Pasas a ser entrenado en Engaño (o en otra habilidad de tu elección, si ya eras entrenado en Engaño) y obtienes como dote adicional la dote de habilidad @UUID[Compendium.pf2e.feats-srd.Item.Lengthy Diversion].</p>"
+ },
+ "feats-srd:Slink": {
+  "name": "Escabullirse",
+  "description": "<p>Atraviesas la penumbra con la velocidad de la oscuridad. Puedes moverte 5 pies más cuando realizas la acción [[/act sneak]], hasta tu Velocidad. Además, mientras sigas usando acciones de Movimiento furtivo y tengas éxito en tu prueba de Sigilo, no pasas a estar observado si terminas una acción de Movimiento furtivo con luz tenue u oscuridad, siempre que tengas cobertura o cobertura mayor, o estés @UUID[Compendium.pf2e.conditionitems.Item.Concealed]{oculto} al final de tu turno.</p>"
+ },
+ "feats-srd:Clever Shadow": {
+  "name": "Sombra astuta",
+  "description": "<p>Puedes realizar acciones sencillas de Interactuar con tu sombra, como abrir una puerta que no esté cerrada con llave. Todo con lo que interactúe tu sombra debe estar a tu alcance. Tu sombra no puede realizar acciones que requieran una destreza manual considerable, incluida cualquier acción que requiera una prueba para llevarse a cabo, y no puedes usarla para sostener objetos.</p>"
+ },
+ "feats-srd:Extinguish Light": {
+  "name": "Extinguir la luz",
+  "description": "<p><strong>Frecuencia</strong> una vez cada 10 minutos</p><hr /><p>Envuelves en sombra una única fuente de luz desatendida situada a 120 pies o menos y no mayor que una antorcha. Cualquier fuente de luz no mágica que designes como objetivo se apaga automáticamente. Para las fuentes de luz mágicas, haz una prueba para contrarrestar usando tu modificador de Fortaleza o de Latrocinio contra la CD del objetivo. Tu rango de contrarrestar es igual a la mitad de tu nivel, redondeado hacia arriba. Contrarrestar con éxito la fuente de luz suprime durante 1 minuto su capacidad de producir luz, pero no otros efectos. Si estás en luz tenue u oscuridad cuando Extingues la luz, su alcance es de 240 pies.</p>"
+ },
+ "feats-srd:Lightless Litheness": {
+  "name": "Flexibilidad sin luz",
+  "description": "<p>Tu cuerpo es casi tan flexible como tu sombra. Cuando sufres un fallo crítico al Escurrirte, obtienes un fallo en su lugar. Además, cuando obtienes un éxito en una prueba de Escapar, obtienes un éxito crítico en su lugar; si obtienes un éxito crítico, puedes dar un Paso en lugar de una Zancada de hasta 5 pies.</p>"
+ },
+ "feats-srd:Shadowy Disguise": {
+  "name": "Disfraz sombrío",
+  "description": "<p>Te envuelves en sombra para cambiar tu apariencia. Puedes lanzar @UUID[Compendium.pf2e.spells-srd.Item.Illusory Disguise] como conjuro ocultista innato de rango 1 una vez al día. Este conjuro obtiene el rasgo sombra.</p>"
+ }
+}
